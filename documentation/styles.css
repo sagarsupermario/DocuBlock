@@ -292,6 +292,7 @@ figcaption b { color: var(--muted); font-weight: 400; flex: none; }
   margin: 32px 0 12px;
 }
 .figure-row .frame { aspect-ratio: 3 / 4; }
+.figure-row.square .frame { aspect-ratio: 1 / 1; }
 .figure-row + figcaption { margin-bottom: 36px; }
 
 /* ── Prompt viewer: click a model, read its annotated system prompt ── */
