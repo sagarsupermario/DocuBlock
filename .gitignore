@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+
+# Kept locally, not published: recording and motion tooling, unused media,
+# and examples other than Email reader and Demo video maker.
+demo-film/
+demo-video/
+video.mp4
+examples/*
+!examples/email-reader.txt
+!examples/demo-video-maker.txt

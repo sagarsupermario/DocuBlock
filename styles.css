@@ -1,6 +1,6 @@
 /* ── Design tokens ── */
 :root {
-    --font:            "neue-haas-grotesk-text", sans-serif;
+    --font:            "Helvetica Neue", Helvetica, Arial, sans-serif;
     --ease:            0.15s ease;
     --ease-spring:     0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -15,6 +15,7 @@
     --icon:            #8B8B8B;
     --border-muted:    #C1C1C1;
     --danger:          #FF1D33;
+    --conn-focus-width: 2.25px;   /* highlighted arrow, and the outline on the cards it joins */
 }
 
 /* ── Media width ── */
@@ -106,25 +107,24 @@ h6.white-background {
     width: 24px;
     height: 24px;
     border-radius: 6px;
-    animation: logoColorCycle 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation: logoColorCycle 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes logoColorCycle {
-    0%    { background-color: #FF5096; }
-    7.14% { background-color: #FF1D33; }
-    14.3% { background-color: #FF5922; }
-    21.4% { background-color: #FF7A27; }
-    28.6% { background-color: #FFB300; }
-    35.7% { background-color: #FFEE00; }
-    42.9% { background-color: #C1F62E; }
-    50.0% { background-color: #00DB69; }
-    57.1% { background-color: #00E4D9; }
-    64.3% { background-color: #81EEFF; }
-    71.4% { background-color: #00A6FF; }
-    78.6% { background-color: #7758FF; }
-    85.7% { background-color: #C552FF; }
-    92.9% { background-color: #FF76F8; }
-    100%  { background-color: #FF5096; }
+    0%     { background-color: #FF5096; }
+    7.69%  { background-color: #FF1D33; }
+    15.38% { background-color: #FF7A27; }
+    23.08% { background-color: #FFB300; }
+    30.77% { background-color: #FFEE00; }
+    38.46% { background-color: #C1F62E; }
+    46.15% { background-color: #00DB69; }
+    53.85% { background-color: #00E4D9; }
+    61.54% { background-color: #81EEFF; }
+    69.23% { background-color: #00A6FF; }
+    76.92% { background-color: #7758FF; }
+    84.62% { background-color: #C552FF; }
+    92.31% { background-color: #FF76F8; }
+    100%   { background-color: #FF5096; }
 }
 
 #main {
@@ -458,7 +458,7 @@ h6.white-background {
 .prompt-text {
     font-family: var(--font);
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.25;
     font-size: 28px;
     color: var(--black);
     outline: none;
@@ -745,6 +745,994 @@ h6.white-background {
     color: var(--black);
 }
 
+/* ── Add menu (block kinds) — same dark list as the sidebar dropdown ── */
+.add-prompt-btn.is-active {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.add-menu {
+    position: fixed;
+    z-index: 900;
+    width: 260px;
+    background: var(--surface-dark);
+    border-radius: 6px;
+    list-style: none;
+    padding: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    animation: menuEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes menuEnter {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.add-menu li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.1s ease;
+}
+
+.add-menu li:hover,
+.add-menu li:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.add-menu-swatch {
+    width: 12px;
+    height: 12px;
+    margin-top: 1px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    background-color: var(--kind-color);
+}
+
+.add-menu-swatch.is-prompt {
+    background-color: var(--white);
+}
+
+.add-menu-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.add-menu-label {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--white);
+}
+
+.add-menu-hint {
+    font-family: var(--font);
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--text-muted);
+}
+
+/* ── Input blocks (text / file / URL) ── */
+.prompt-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kind-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: var(--kind-color);
+    flex-shrink: 0;
+}
+
+.prompt-block.input-block {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.prompt-text.input-text {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.file-drop {
+    flex: 1;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px dashed var(--border-muted);
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color var(--ease), background-color var(--ease);
+}
+
+.file-drop:hover,
+.file-drop.is-dragover {
+    border-color: var(--kind-color);
+    background-color: var(--canvas-bg);
+}
+
+.file-drop-empty,
+.file-drop-filled {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.file-drop-empty[hidden],
+.file-drop-filled[hidden] {
+    display: none;
+}
+
+.file-drop-empty h3 {
+    font-size: 14px;
+}
+
+.file-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+}
+
+.file-preview img {
+    max-width: 100%;
+    max-height: 140px;
+    border-radius: 4px;
+    display: block;
+}
+
+.file-preview.is-text {
+    width: 100%;
+    max-height: 120px;
+    overflow: hidden;
+    background-color: var(--canvas-bg);
+    border-radius: 4px;
+    padding: 8px;
+    text-align: left;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+            mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.file-preview pre {
+    font-family: var(--font);
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--black);
+}
+
+.file-badge {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: var(--kind-color);
+    color: var(--black);
+    font-weight: 500;
+}
+
+.file-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 100%;
+}
+
+.file-name {
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.text-input.url-field {
+    height: 40px;
+    font-size: 14px;
+}
+
+.input-note {
+    line-height: 1.4;
+}
+
+.input-note.is-warning {
+    color: var(--danger);
+}
+
+/* ── Run controls — bottom centre, same group style as export/zoom ── */
+#run-controls {
+    position: absolute;
+    bottom: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background-color: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
+    user-select: none;
+    display: flex;
+    align-items: center;
+}
+
+#run-controls button {
+    background: none;
+    border: none;
+    color: var(--icon);
+    height: 32px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color var(--ease), color var(--ease);
+}
+
+#run-controls button + button {
+    border-left: 1px solid var(--surface-hover);
+}
+
+#run-controls button:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    color: var(--black);
+}
+
+#run-controls #run-btn {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+#run-controls #run-btn:hover:not(:disabled) {
+    background-color: var(--surface-dark);
+    color: var(--white);
+}
+
+#run-controls button:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+#run-status {
+    padding: 0 12px;
+    color: var(--icon);
+    white-space: nowrap;
+    border-left: 1px solid var(--surface-hover);
+    line-height: 32px;
+}
+
+#run-status:empty {
+    display: none;
+}
+
+/* ── Prompt block: tools button, stage line, footer ── */
+.tools-btn,
+.checks-btn {
+    height: 22px;
+    padding: 0 8px;
+    background-color: var(--surface);
+    color: var(--icon);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.tools-btn:hover,
+.tools-btn.is-active,
+.checks-btn:hover,
+.checks-btn.is-active {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.block-stage {
+    padding: 2px 4px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.block-stage::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text-faint);
+    flex-shrink: 0;
+}
+
+.block-stage[data-state="running"]          { color: var(--black); }
+.block-stage[data-state="running"]::before  { background-color: var(--black); animation: stagePulse 1s ease-in-out infinite; }
+.block-stage[data-state="done"]::before     { background-color: #00DB69; }
+.block-stage[data-state="error"]            { color: var(--danger); }
+.block-stage[data-state="error"]::before    { background-color: var(--danger); }
+.block-stage[hidden]                        { display: none; }
+
+@keyframes stagePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.35; transform: scale(0.7); }
+}
+
+.prompt-wrapper[data-run-state="skipped"] .prompt-block { opacity: 0.55; }
+
+.prompt-block:has(.block-footer) {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Footer: hand-off toggle and loop limit, right-aligned */
+.block-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Header: title, then the tools this agent may call */
+.prompt-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.prompt-header-left .prompt-title {
+    flex-shrink: 1;
+    min-width: 48px;
+}
+
+.prompt-header-left .tool-chips {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.prompt-header-left .tool-chips:empty {
+    display: none;
+}
+
+.block-footer.is-empty {
+    display: none;
+}
+
+.tool-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.tool-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 4px;
+    background-color: var(--surface);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.tool-chip h6 {
+    color: var(--black);
+}
+
+.tool-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--icon);
+}
+
+.tool-chip.is-called {
+    animation: toolCalled 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tool-chip.is-called .tool-chip-dot {
+    background-color: #00DB69;
+}
+
+@keyframes toolCalled {
+    0%   { background-color: var(--black); transform: scale(1.06); }
+    40%  { background-color: var(--black); }
+    100% { background-color: var(--surface); transform: scale(1); }
+}
+
+.tool-chip.is-called h6 {
+    animation: toolCalledText 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toolCalledText {
+    0%, 40% { color: var(--white); }
+    100%    { color: var(--black); }
+}
+
+.tool-chips.is-unsupported .tool-chip {
+    opacity: 0.45;
+    text-decoration: line-through;
+}
+
+.tool-chips.is-unsupported::after {
+    content: "This model didn't use tools";
+    font-family: var(--font);
+    font-size: 12px;
+    letter-spacing: .5px;
+    color: var(--danger);
+}
+
+.tool-require {
+    color: var(--icon);
+}
+
+.block-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.branch-control,
+.loop-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.branch-control[hidden],
+.loop-control[hidden] {
+    display: none;
+}
+
+/* Matches the Tools button: 22px tall, 8px padding, 12px label, 4px corners.
+   Doubled class so it beats the Settings panel's .segmented button (32px), declared later. */
+.segmented.segmented--mini {
+    border-radius: 4px;
+}
+
+.segmented.segmented--mini button {
+    height: 22px;
+    padding: 0 8px;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.stepper button {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: none;
+    color: var(--icon);
+    font-family: var(--font);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.stepper button:hover {
+    background-color: var(--surface-hover);
+    color: var(--black);
+}
+
+.stepper .export-label {
+    min-width: 16px;
+    text-align: center;
+    color: var(--black);
+}
+
+/* Menu headings, dividers and checkable rows (menu.js) */
+.tools-menu {
+    width: 280px;
+}
+
+.add-menu .menu-heading {
+    cursor: default;
+    padding: 6px 10px 4px;
+}
+
+.add-menu .menu-heading:hover {
+    background: none;
+}
+
+.add-menu .menu-divider {
+    height: 1px;
+    padding: 0;
+    margin: 4px 6px;
+    background-color: rgba(255, 255, 255, 0.12);
+    cursor: default;
+}
+
+.menu-check {
+    width: 12px;
+    height: 12px;
+    margin-top: 1px;
+    border-radius: 3px;
+    border: 1.5px solid var(--text-muted);
+    flex-shrink: 0;
+    transition: background-color var(--ease), border-color var(--ease);
+}
+
+.add-menu li[aria-checked="true"] .menu-check {
+    background-color: #00DB69;
+    border-color: #00DB69;
+}
+
+
+/* ── Output pills — the black label pill, grown into a step record ── */
+.out-pill {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: max-content;
+    min-width: 220px;
+    max-width: 480px;
+    padding: 10px 12px;
+    background-color: var(--black);
+    color: var(--white);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    cursor: default;
+    animation: pillEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pillEnter {
+    from { opacity: 0; filter: blur(4px); translate: 0 8px; }
+    to   { opacity: 1; filter: blur(0);   translate: 0 0; }
+}
+
+.out-pill[data-state="error"]   { background-color: var(--danger); }
+.out-pill[data-state="waiting"],
+.out-pill[data-state="stopped"] { opacity: 0.75; }
+
+.pill-head,
+.pill-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pill-head h6,
+.pill-foot h6 {
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.pill-head .pill-label {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.out-pill[data-state="error"] .pill-head h6,
+.out-pill[data-state="error"] .pill-foot h6 {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.pill-foot[hidden],
+.pill-steps[hidden] {
+    display: none;
+}
+
+/* Steps */
+.pill-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pill-step summary {
+    list-style: none;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin: 0 -4px;
+    transition: background-color var(--ease);
+}
+
+.pill-step summary::-webkit-details-marker { display: none; }
+.pill-step summary:hover { background-color: rgba(255, 255, 255, 0.08); }
+.pill-step.is-plain { padding: 2px 0; }
+
+.step-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.step-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform var(--ease);
+}
+
+.pill-step .step-head h6 {
+    color: rgba(255, 255, 255, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.pill-step .step-label { flex: 0 1 auto; }
+.pill-step .step-result { flex: 1 1 auto; color: #00DB69; }
+.pill-step .step-result.is-error { color: #FF6B7A; }
+.pill-step.is-accent .step-head h6 { color: var(--white); font-weight: 500; }
+.pill-step.is-accent .step-icon { color: var(--white); }
+.pill-step.is-muted .step-head h6 { color: var(--text-muted); white-space: normal; }
+
+.step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 0 8px 18px;
+}
+
+.step-section-title {
+    margin-top: 2px;
+}
+
+.step-body pre {
+    font-family: var(--font);
+    font-size: 11px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: rgba(255, 255, 255, 0.82);
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 4px;
+    padding: 8px;
+    max-height: 240px;
+    overflow: auto;
+}
+
+/* Output */
+.pill-output.md {
+    max-height: 132px;           /* ~6 lines of 14px text */
+    overflow: hidden;
+}
+
+.pill-output.md.is-clipped {
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+            mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+.out-pill.is-expanded .pill-output.md {
+    max-height: 440px;
+    overflow: auto;
+}
+
+.pill-expand {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.pill-expand[hidden] { display: none; }
+.pill-expand h6 { color: var(--white); text-decoration: underline; text-underline-offset: 2px; }
+
+.pill-error h6 {
+    color: var(--white);
+    line-height: 1.45;
+    white-space: normal;
+}
+
+/* Thinking dots */
+.pill-dots {
+    display: flex;
+    gap: 5px;
+    padding: 4px 0;
+}
+
+.pill-dots .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--white);
+    animation: dotBounce 1.2s ease-in-out infinite;
+}
+
+.pill-dots .dot:nth-child(2) { animation-delay: 0.15s; }
+.pill-dots .dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dotBounce {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30%           { opacity: 1;   transform: translateY(-3px); }
+}
+
+/* Markdown on black */
+.md {
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--white);
+    word-break: break-word;
+}
+
+.md > :first-child { margin-top: 0; }
+.md > :last-child  { margin-bottom: 0; }
+.md p, .md ul, .md ol, .md pre, .md blockquote, .md table { margin: 0 0 0.6em; }
+
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
+    font-family: var(--font);
+    color: var(--white);
+    font-weight: 500;
+    letter-spacing: 0;
+    margin: 0.8em 0 0.3em;
+}
+
+.md h1 { font-size: 18px; }
+.md h2 { font-size: 16px; }
+.md h3, .md h4, .md h5, .md h6 { font-size: 14px; }
+.md ul, .md ol { padding-left: 18px; }
+.md li + li { margin-top: 0.2em; }
+.md a { color: var(--white); text-underline-offset: 2px; }
+.md strong { font-weight: 600; }
+
+.md code {
+    font-family: var(--font);
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+    padding: 1px 4px;
+}
+
+.md pre {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 8px 10px;
+    overflow-x: auto;
+}
+
+.md pre code { background: none; padding: 0; }
+
+.md blockquote {
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+    padding-left: 10px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.md table { border-collapse: collapse; font-size: 13px; }
+.md th, .md td { border: 1px solid rgba(255, 255, 255, 0.2); padding: 4px 8px; text-align: left; }
+.md hr { border: none; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 0.8em 0; }
+
+/* ── Header nav + settings button ── */
+#nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Settings sits in the run bar (bottom centre); it takes the bar's button style. */
+#run-controls #settings-btn {
+    gap: 7px;
+}
+
+#settings-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--danger);
+    flex-shrink: 0;
+    transition: background-color var(--ease);
+}
+
+#settings-status-dot.is-ready {
+    background-color: #00DB69;
+}
+
+/* ── Modal (shares the welcome card's look) ── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(238, 238, 238, 0.5);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-overlay.is-closing {
+    animation: welcomeExit 0.3s ease forwards;
+}
+
+.modal-card {
+    background-color: var(--white);
+    border-radius: 6px;
+    padding: 24px;
+    width: 480px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    animation: promptEnter 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.modal-header,
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.modal-header .delete-btn {
+    background: none;
+    border: none;
+}
+
+.modal-footer h6 {
+    line-height: 1.4;
+    flex: 1;
+}
+
+.modal-footer h6[data-kind="ok"]    { color: #00A852; }
+.modal-footer h6[data-kind="error"] { color: var(--danger); }
+
+/* ── Form fields ── */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.field-row {
+    display: flex;
+    gap: 12px;
+}
+
+.provider-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.provider-fields[hidden] {
+    display: none;
+}
+
+.field-note {
+    line-height: 1.4;
+}
+
+.field-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.field-check input {
+    accent-color: var(--black);
+    width: 14px;
+    height: 14px;
+}
+
+.text-input {
+    height: 32px;
+    padding: 0 10px;
+    background-color: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+    outline: none;
+    width: 100%;
+    transition: border-color var(--ease), background-color var(--ease);
+}
+
+.text-input:hover {
+    background-color: var(--surface-hover);
+}
+
+.text-input:focus {
+    background-color: var(--white);
+    border-color: var(--text-muted);
+}
+
+.text-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Segmented control — same shape as the zoom / export button groups */
+.segmented {
+    display: flex;
+    background-color: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.segmented button {
+    height: 32px;
+    padding: 0 12px;
+    background: none;
+    border: none;
+    color: var(--icon);
+    cursor: pointer;
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.segmented button + button {
+    border-left: 1px solid var(--surface-hover);
+}
+
+.segmented button:hover {
+    background-color: var(--surface-hover);
+    color: var(--black);
+}
+
+.segmented button[aria-checked="true"] {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.pill-btn {
+    height: 32px;
+    padding: 0 12px;
+    background-color: var(--surface);
+    color: var(--icon);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.pill-btn:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    color: var(--black);
+}
+
+.pill-btn:disabled {
+    cursor: progress;
+    opacity: 0.6;
+}
+
 /* ── Scrollbars ── */
 ::-webkit-scrollbar         { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track   { background: transparent; }
@@ -775,6 +1763,12 @@ h6.white-background {
     font-weight: inherit;
 }
 
+/* ── Unfilled blanks in a phrase, e.g. "[criteria, e.g. …]" (see blanks.js) ── */
+::highlight(unfilled-blank) {
+    background-color: var(--black);
+    color: var(--white);
+}
+
 /* ── Connection label DOM node ── */
 .conn-label-node {
     position: absolute;
@@ -790,27 +1784,6 @@ h6.white-background {
     width: fit-content;
 }
 
-.conn-label-node.editing {
-    background-color: var(--white);
-    border-color: var(--text-muted);
-    cursor: text;
-}
-
-.conn-label-node .conn-label-text {
-    color: var(--white);
-    white-space: nowrap;
-}
-
-.conn-label-node.editing .conn-label-text {
-    color: var(--black);
-}
-
-.conn-label-node .conn-label-text[contenteditable="true"],
-.conn-label-node .conn-label-text[contenteditable="true"]:focus {
-    outline: none;
-    border: none;
-    box-shadow: none;
-}
 
 /* ── Dragging chip clone ── */
 .chip-drag-clone {
@@ -822,3 +1795,415 @@ h6.white-background {
     opacity: 0.96;
     transition: none;
 }
+
+/* ── Out-of-date outputs (block edited after it ran) ── */
+.out-pill[data-stale="true"] {
+    opacity: 0.45;
+    transition: opacity var(--ease);
+}
+
+.out-pill[data-stale="true"]:hover {
+    opacity: 0.85;
+}
+
+.out-pill[data-stale="true"] .pill-status {
+    color: var(--white);
+}
+
+.block-stage[data-state="stale"]          { color: var(--icon); }
+.block-stage[data-state="stale"]::before  { background-color: transparent; border: 1.5px solid var(--icon); width: 4px; height: 4px; }
+
+/* ── Arrows: roles, run state, tracing ── */
+#connections-svg .conn-group {
+    transition: opacity var(--ease);
+}
+
+/* Data flowing into the block that's running now */
+#connections-svg .conn-group.is-flowing .conn-vis {
+    stroke-dasharray: 6 5;
+    animation: connFlow 0.6s linear infinite;
+}
+
+@keyframes connFlow {
+    to { stroke-dashoffset: -11; }
+}
+
+/* A route the model didn't choose, or an arrow into/out of a skipped block */
+#connections-svg .conn-group.is-inactive { opacity: 0.22; }
+
+/* Tracing: hovering a block or arrow dims the rest */
+#canvas.has-conn-focus #connections-svg .conn-group:not(.is-focus):not(.role-result) { opacity: 0.28; }
+#canvas.is-edge-focus  #connections-svg .conn-group:not(.is-focus):not(.role-result) { opacity: 0.12; }
+#canvas.has-conn-focus #connections-svg .conn-group.is-focus { opacity: 1; }
+#connections-svg .conn-group.is-focus .conn-vis { stroke-width: var(--conn-focus-width); }
+
+
+.prompt-wrapper.is-linked .prompt-block {
+    box-shadow: 0 0 0 var(--conn-focus-width) var(--surface);   /* same grey as the edge-dot ring */
+}
+
+.prompt-block {
+    transition: box-shadow var(--ease);
+}
+
+
+/* ── Edge cases: long titles, long text, wide output ── */
+.prompt-header .prompt-title {
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.prompt-header .prompt-title-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.prompt-header-right {
+    flex-shrink: 0;
+}
+
+.prompt-header {
+    gap: 12px;
+}
+
+/* Long prompts scroll inside their block instead of stretching the row forever */
+.prompt-text {
+    overflow-wrap: anywhere;
+    max-height: 1120px;
+    overflow-y: auto;
+}
+
+.prompt-text.input-text {
+    max-height: 640px;
+}
+
+.md table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.md img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.pill-group > .step-body {
+    padding-left: 0;
+    gap: 2px;
+}
+
+
+/* Tables keep whole words and scroll sideways instead of breaking "Region" into "Regio / n" */
+.md table {
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.md th {
+    white-space: nowrap;
+}
+
+.tool-require,
+.tool-chips.is-unsupported::after {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ── Settings: model properties ── */
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--surface);
+}
+
+.section-title {
+    color: var(--black);
+    font-weight: 500;
+}
+
+.field-inline {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.text-input.input-number {
+    max-width: 140px;
+}
+
+.field-row .text-input.input-number {
+    max-width: none;
+}
+
+.segmented button:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+}
+
+.segmented button:disabled:hover {
+    background: none;
+    color: var(--icon);
+}
+
+/* ── Empty project: a single + to add the first block ── */
+.empty-start {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    animation: promptEnter 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.empty-start .add-first-btn {
+    width: 48px;
+    height: 48px;
+}
+
+.empty-start .add-first-btn:hover,
+.empty-start .add-first-btn.is-active {
+    background-color: var(--black);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+/* ── Code steps: work done by code, not a model ──
+   A plain white card like every other block; the header's grey marker and
+   "Code step" label say what it is. Linked, it takes the shared grey ring. */
+.prompt-wrapper--step .prompt-block {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.prompt-text.step-text {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    max-height: 640px;
+}
+
+.step-sample-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--surface);
+}
+
+.step-sample-label { color: var(--text-muted); }
+
+.step-sample {
+    font-family: var(--font);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--black);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 200px;
+    overflow-y: auto;
+    outline: none;
+    min-height: 1.5em;
+}
+
+.step-sample:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-faint);
+    pointer-events: none;
+}
+
+
+/* ── Test cases: the case switcher, checks and their dots ── */
+#run-controls #case-btn .export-label {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#run-controls #case-btn.has-case { color: var(--black); }
+
+.check-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.check-dots:empty { display: none; }
+
+.check-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--surface-hover);
+    cursor: help;
+    transition: opacity var(--ease);
+}
+
+.check-dot.is-pass  { background-color: #00DB69; }
+.check-dot.is-fail  { background-color: var(--danger); }
+.check-dot.is-skip  { background-color: transparent; box-shadow: inset 0 0 0 1.5px var(--border-muted); }
+.check-dot.is-stale { opacity: 0.35; }
+
+
+.checks-menu, .case-menu { width: 260px; }
+
+.add-menu li.is-disabled { cursor: default; opacity: 0.45; }
+.add-menu li.is-disabled:hover { background: none; }
+
+.menu-remove {
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 3px;
+    background: none;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.menu-remove:hover { background-color: rgba(255, 255, 255, 0.12); color: var(--white); }
+
+.menu-field {
+    margin-top: 6px;
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    font-family: var(--font);
+    font-size: 12px;
+    outline: none;
+}
+
+.menu-field:focus { border-color: rgba(255, 255, 255, 0.5); }
+
+.add-menu-label[contenteditable="true"] {
+    outline: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+    padding: 0 2px;
+}
+
+.checks-menu .add-menu-text,
+.case-menu .add-menu-text { flex: 1; }
+
+/* Reference toggle on input blocks: the same every run, or per run */
+.ref-btn {
+    height: 22px;
+    padding: 0 8px;
+    background-color: var(--surface);
+    color: var(--icon);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.ref-btn:hover { color: var(--black); }
+.ref-btn[aria-pressed="true"] { background-color: var(--black); color: var(--white); }
+
+/* Fill-in form inside a menu item (checks with several blanks) */
+.menu-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.menu-form .menu-field { margin-top: 0; }
+
+select.menu-field { appearance: none; cursor: pointer; }
+
+textarea.menu-field {
+    resize: vertical;
+    min-height: 96px;
+    line-height: 1.4;
+}
+
+.menu-form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.menu-form-note { color: var(--danger); }
+
+.menu-add {
+    height: 22px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--white);
+    color: var(--black);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.menu-add:hover { background-color: var(--surface); }
+
+.add-menu { overflow-y: auto; overscroll-behavior: contain; }
+
+/* ── Arrow labels: one black box per arrow (canvas/contracts.js) ── */
+.arrow-label {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-width: 240px;
+    padding: 3px 7px;
+    white-space: normal;
+    cursor: pointer;
+    transition: opacity var(--ease), box-shadow var(--ease);
+}
+
+.arrow-label h6 { margin: 0; }
+.arrow-label h6:empty { display: none; }
+.arrow-label .arrow-mode { color: var(--white); }
+.arrow-label .arrow-carries {
+    color: var(--text-muted);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* "All at once" is the default: shown only while the arrow is open. */
+.arrow-label.is-plain:not(.is-open) .arrow-mode { display: none; }
+.arrow-label.is-placeholder .arrow-mode,
+.arrow-label.is-plain .arrow-mode { color: var(--text-muted); }
+
+/* Nothing to say: no label, but it still marks where the arrow's panel opens. */
+.arrow-label.is-empty:not(.is-open) { visibility: hidden; pointer-events: none; }
+
+.arrow-label.is-open { box-shadow: 0 0 0 var(--conn-focus-width) var(--surface); }
+.arrow-label.is-inactive { opacity: 0.35; }
+#canvas.has-conn-focus .arrow-label:not(.is-focus) { opacity: 0.3; }
+
+/* The arrow's panel */
+.arrow-menu { width: 260px; }
+
+.add-menu li.menu-field-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    cursor: default;
+}
+
+.add-menu li.menu-field-row:hover { background: none; }
+.menu-field-row .menu-field { margin-top: 0; }
+.add-menu li.is-danger .add-menu-label { color: var(--danger); }

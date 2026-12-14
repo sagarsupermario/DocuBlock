@@ -1,0 +1,1573 @@
+DOCUBLOCK PIPELINE EXPORT
+Project: Demo video maker
+Generated: examples
+
+[BLOCK]
+id: request
+kind: text
+title: Request
+row: 0
+slot: 0
+---
+Make a [25]-second film of [the product]'s [main features] for [the audience], from the shots below. Silent: just the features, with smooth motion and zoom.
+[/BLOCK]
+
+[BLOCK]
+id: shots
+kind: text
+title: Shots
+row: 0
+slot: 1
+---
+List the shots in order, or leave them out and Find the shots will propose some. Write each shot like this:
+1. [Shot name]
+   Start: [the page, data and scroll position the shot opens on].
+   Action: [what the cursor does: click, type, drag or scroll].
+   Focus: [what must be readable on screen].
+   End: [what the viewer has understood].
+   Length: about [seconds] s.
+2. [Next shot, in the same form]
+3. End card: [the product's logo or wordmark].
+[/BLOCK]
+
+[BLOCK]
+id: site
+kind: text
+title: Site notes
+row: 0
+slot: 2
+reference: yes
+---
+Site: [the product's name], [a static site with no build step, or a web app]. Tell the kit where it lives:
+- A folder of static files: APP_ROOT = [its absolute path], APP_PATH = "[/index.html]". Ask for the path if you can't find it.
+- Or a running dev server or live site: APP_URL = "[http://localhost:3000/]".
+Film at the site's own 100% browser zoom.
+Start state for every shot, through the real UI in setup:
+1. INIT: [what to clear or seed so every take starts fresh, such as "localStorage.clear()"].
+2. [Get past any welcome screen or sign-in: the selector to click, or a demo account INIT signs into].
+3. [Load the data the shots need: open a page, or import a file with await d.chooseFile("[#import-button]", "[path to the file]")].
+4. [Any zoom, scroll position or open panel the shots start from].
+Selectors: [one entry per element the shots touch: what it is, then its CSS selector. For example: Share button #share-btn; the menu it opens .share-menu].
+Moments that work on film: [interactions worth showing, and exactly how to perform each one through the real UI].
+Start states that need edits a user would make off camera come from prepared copies of the data in demo-film/assets/, loaded in setup. Don't make those edits in setup: ControlOrMeta+A on an element that's off screen selects the whole page.
+Settings: [anything INIT seeds so each take starts set up, with placeholders such as YOUR_API_KEY for keys].
+Native title tooltips never show on film: show the same information through the interface, such as by opening a menu.
+Live services: [if a feature calls an API, which hosts to capture (HOSTS) and which shots need the recording; otherwise "none"]. Record one real run with record.mjs and replay it in every take.
+- Record with the cheapest model or plan that shows the feature, and report the cost.
+- record.mjs reads the key from demo-film/.env, checks it against a free endpoint, then seeds the same settings as INIT with the real key, so every request body matches the takes'.
+- To load a file there, use page.setInputFiles("[#file-input]", path). Wait until [the page state that says the run is done].
+[/BLOCK]
+
+[BLOCK]
+id: lookref
+kind: text
+title: Look
+row: 0
+slot: 3
+reference: yes
+---
+Background: soft neutral #ECECEA, filling the frame.
+Window: a browser window, 1440 × 900 CSS px, traffic lights and a subtle URL in the address bar: [the product's domain].
+Frame: no border; a soft shadow on the background.
+Theme: [light or dark] (what prefers-color-scheme reports).
+End card: [the product's logo or wordmark, and its font] on white. Fade to white first, then fade the logo in. [Optional: a small animation on the card, such as stepping the logo through the brand colours].
+Format: 1920 × 1080, 60 fps, H.264, silent. Clips plus a master joined with hard cuts.
+For docs or web embeds: re-encode at 1440 × 810, 30 fps, crf 26, with a JPG poster.
+[/BLOCK]
+
+[BLOCK]
+id: motion
+kind: text
+title: Motion
+row: 1
+slot: 0
+reference: yes
+---
+Camera
+- One move per change of shot. Zoom (in log space) and position travel together on a quintic curve that starts from the camera's current velocity and comes to rest.
+- Every camera move takes 1.6 to 2.4 seconds; about 2.2 feels gentle. Faster reads as springy.
+- Zoom 1.3 to 2.4 on a subject is enough to read interface text at 1080p; 1 is the wide shot. Use about 1.3 for the working shots and 1.9 to 2 for close-ups of small text (a title being typed, an output filling in). Push further only for very small detail.
+- After a move, track smoothly (critically damped, no overshoot). Slow into the world's edges; never stop dead.
+- Never push into a corner of the window. End on the end card instead.
+
+Shot shape
+- Every shot runs 2 to 10 seconds.
+1. A beat on the wide shot. 2. A push in on the subject. 3. The cursor travels and acts. 4. A hold so the result reads. 5. A pull back or settle. 6. A final hold of 1 to 1.5 seconds.
+A short film cut tight may use single-action shots of 2 to 3 seconds. Each then opens already framed, with no wide beat.
+Long distances: scroll as a user would, rather than shrinking the page.
+
+Cuts
+- Hard cuts between shots, but keep the frames on either side alike: the same zoom (one shared zoom, such as 1.3, for every cut) and the subject in a similar place. A cut between very different frames reads as dramatic.
+- Actions that flow into each other (open a menu, then pick an item) stay in one continuous take, split into clips with cut(), so they join seamlessly.
+- When a click makes the layout jump (a panel opening pushes content down), don't film the jump: click in setup, skip past it, and open the shot after it.
+
+Cursor
+- Human, slightly arced paths, timed by distance: about 0.2 to 0.5 seconds for a hop to a nearby menu item or a double-click, up to 1.5 seconds (arc 0.06) for a path across the screen. Short moves that crawl and long moves that rush both read as wrong.
+- Typing at about 22 characters a second; the default 16 reads slow.
+- A short pause before each click, with a subtle ripple.
+- True macOS size. Grab or crosshair only where the site itself shows one.
+[/BLOCK]
+
+[BLOCK]
+id: fidelity
+kind: text
+title: Fidelity
+row: 1
+slot: 1
+reference: yes
+---
+The film is the real site in a real browser, exactly as users see it.
+- Never inject CSS or edit the DOM to make a shot work. Drive the real UI: real clicks, real typing, real wheel scrolling.
+- If a shot can't be made without changing the site (hiding a banner, a test account), stop and ask first, saying what would change.
+- Animations play in real time on the kit's virtual clock: never speed up, slow down or skip a UI animation. Only idle waiting (network latency, a model thinking) may be removed, with cut() or skip().
+- The site is drawn 1:1 at camera zoom 1, at the browser's 100% zoom. If the app has its own zoom (a canvas or map), keep it at 80 to 100%. Emphasis comes from the camera, not from shrinking the site.
+- Realistic content only: never lorem ipsum or "Acme".
+- Known gaps: animated GIFs run on wall-clock time; web fonts must load before startClip(); after a <video> seek the new frame can arrive a frame late; native title tooltips are drawn by the OS and never appear on film.
+[/BLOCK]
+
+[BLOCK]
+id: kit
+kind: text
+title: Kit
+row: 1
+slot: 2
+reference: yes
+---
+The demo film kit: deterministic product films rendered from the real site. No screen recording: a virtual clock drives the page, a virtual camera zooms and tracks, a drawn macOS cursor moves on eased paths, and each frame is captured over CDP and piped into ffmpeg. Re-rendering gives the same film.
+
+Where it comes from
+- The kit's exact code is in Kit code. The Unpack the kit step writes it into demo-film/ at the root of the workspace; never retype it or recreate it from memory. scenes/ starts empty.
+
+Tech stack
+- Node 18 or later, ES modules (node --version to check).
+- playwright-core 1.64.1 and ffmpeg-static 5.3.0, at exactly these versions (already in the kit's package.json). Install with: cd demo-film && npm install. Then check node_modules/ffmpeg-static/ffmpeg -version runs; if newer npm skipped its install script, run npm install-scripts approve ffmpeg-static and install again.
+- Google Chrome, launched with channel "chrome", so no browser download is needed.
+- Gitignore .tools/, node_modules/, .env, scratch/ and out/.
+
+Files
+- film.config.mjs: everything project-specific.
+- scenes/NN-name.mjs: one scene per shot, run in file-name order. Each scene is a fresh take: setup runs again from a new page. Shared setup can live in a helper such as scenes/_start.mjs (render.mjs only runs files starting with a digit).
+- lib/clock.js (virtual clock), lib/stage.html (the 1920 × 1080 set), lib/director.mjs (the scene API), lib/server.mjs (serves the site), lib/replay.mjs and record.mjs (recording live services), render.mjs.
+
+film.config.mjs fields
+- The site: APP_ROOT (absolute path) + APP_PATH to serve a folder, or APP_URL for a running dev server or live URL.
+- READY: a JS expression that's true once the page has loaded and its fonts are ready.
+- COLOR_SCHEME: "light" or "dark".
+- WINDOW { w, h } in CSS px; BAR: 40 for browser chrome with traffic lights, 0 for none; URL_TEXT; BORDER: 0 for none.
+- BACKGROUND: any CSS background (a colour, a gradient, or image(path)).
+- END_CARD: HTML for the closing card.
+- HOSTS, RECORDING, KEY_OPTS: network replay for live services.
+- INIT: script run before page scripts in every frame, to seed storage. Never secrets.
+
+Render
+- cd demo-film && node render.mjs: every scene, then the master and stills.
+- node render.mjs 03 07: only scenes whose file names start with 03 or 07.
+- Outputs: out/clips/NN-name.mp4, out/film.mp4 (hard cuts), out/stills/NN-name.png.
+
+Looking at a clip (never call a clip done without this)
+- ffmpeg is node_modules/ffmpeg-static/ffmpeg inside demo-film.
+- Contact sheet: ffmpeg -i out/clips/NN-name.mp4 -vf "fps=1.5,scale=480:-1,tile=4x4" -frames:v 1 out/sheets/NN-name.png
+- Exact frame: ffmpeg -ss T -i out/clips/NN-name.mp4 -frames:v 1 out/frames/NN-name-T.png (put -ss before -i; -sseof can land on an earlier keyframe).
+- Say which clips were checked only on stills rather than watched at full speed.
+
+Live services (optional)
+- If the site calls an API (an LLM, search, payments in test mode), record one real run with node record.mjs, then every take replays it. The replay may be re-timed; its content never changes.
+- Get two sign-offs: the inputs before spending money, then the real output before rendering.
+- Secrets live in demo-film/.env only (chmod 600). Never print them, never paste them into chat, never ask for them in chat, never commit .env. Check a key against a free endpoint before a paid run, and report the cost.
+- record.mjs's DRIVE section is written for the site: read the key from .env, run the free check, seed the same settings as INIT with the real key in place of the placeholder (so request bodies match the takes'), drive the run, and wait for the site to say it's done. Use the cheapest model that shows the feature.
+- Each recording goes in its own folder, recordings/run-N/calls.json; point RECORDING at the approved one.
+- A scene times the replay with pace(call) returning { latency, seconds } (or words per second), so the output fills in within the shot.
+
+Render time
+- track: true at high zoom makes renders very slow (one 4-second close-up took 18 minutes at 2.2×). When the subject won't move, focus without tracking, or place the camera once in setup.
+- To open a shot already framed, call cam.focus(target, z, { dur: 0.1 }) and then cam.snap() in setup.
+
+End card
+- END_CARD is HTML on the stage, not the site, so a scene may animate it: d.page.evaluate(...) on the card's own elements, such as the logo square's colour. Never use it on the site (d.app).
+[/BLOCK]
+
+[BLOCK]
+id: api
+kind: text
+title: Scene API
+row: 1
+slot: 3
+reference: yes
+---
+A scene file is export default { setup(d) {...}, shoot(d) {...}, pace(call) {...} }. setup isn't filmed; shoot is; pace is optional and times the recorded replies. d is the take.
+A target is a CSS selector, { sel, text }, or a world point { x, y }. Positions are world px; the wide shot is 1920 × 1080.
+
+Geometry
+- await d.rect(target), await d.point(target, { fx, fy, dx, dy }), d.toScreen(p)
+- await d.reveal(target, { fx, fy }): an instant scroll, in setup only.
+
+Output
+- d.startClip("NN-name") starts a clip; await d.cut("NN-next") ends it and starts the next in the same take; await d.endClip().
+
+Time (60 fps)
+- await d.frame(), await d.frames(n, k => {...}), await d.hold(seconds)
+- await d.skip(seconds), await d.skipUntil(fn), await d.until(fn): wait for page state, uncaptured or on film. fn runs in the page and returns true when ready.
+- await d.settle(seconds = 1): let the page settle and put the camera on the wide shot. Call it in setup before startClip().
+
+Cursor
+- await d.moveTo(target, { dur, arc, fx, fy, dx, dy }): dur defaults to 0.4 to 0.9 s by distance; arc 0.08.
+- await d.click(target, { dur, after }), await d.dblclick(target), await d.down(), await d.up()
+- await d.drag(target, { shape: "grab" | "cross", dur })
+- await d.chooseFile(target, path): clicks a button that opens a file chooser and picks the file.
+- d.cursor.x, d.cursor.y set a starting position; d.cursor.hidden hides it; d.cursor.shape forces a shape.
+
+Keyboard
+- await d.type(text, { cps = 16 }), await d.paste(text), await d.press(key)
+
+Scroll
+- d.scroll(target, { fy, dur = 1.4 }) or d.scroll(null, { by: px }): real wheel events from the cursor. It returns at once; hold() or move while it plays.
+
+Camera
+- Camera calls start a move and return at once: the move plays on while the cursor acts. Before the clip ends, hold() at least the move's dur, plus the final hold.
+- await d.cam.focus(target, z, { dur = 1.6, track, fx, fy, dx, dy }): push in on a target (the await only finds the target). Use track: true on anything that may move.
+- d.cam.follow(z, { dur }): track the cursor. d.cam.wide({ dur }): back to the wide shot. d.cam.zoomTo(z, dur).
+- d.cam.free(): drop the edge limits. await d.cam.snap(): jump, between cuts only. d.cam.place({ x, y, z }): exact, frame by frame.
+
+End
+- d.fade from 0 to 1 fades to white; d.card from 0 to 1 sets the end card's opacity (animate with d.frames).
+
+Example
+export default {
+  async setup(d) { await d.settle(1); d.cursor.x = 1240; d.cursor.y = 780; },
+  async shoot(d) {
+    d.startClip("02-share");
+    await d.hold(0.5);
+    await d.cam.focus("#share-btn", 1.8, { dur: 1.6 }); // the push in starts…
+    await d.click("#share-btn", { dur: 0.8 });         // …while the cursor travels
+    await d.hold(1.4);                                 // the move finishes; the menu reads
+    d.cam.wide({ dur: 1.8 });
+    await d.hold(1.8 + 1.2);                           // the pull back, then the final hold
+  },
+};
+
+Pitfalls
+- Elements that exist only on hover or select (a delete ×): hover or select first, then target them.
+- Positions shift after state updates: use track: true.
+- Thin details vanish at small scales: push in instead.
+- The first frames can catch unsettled layout: settle() before startClip().
+- A clip that ends during a camera move cuts it off: hold for the move's dur first.
+- The wheel scrolls whatever is under the cursor: move the cursor over empty space before scroll(), or a block with its own scroll takes the wheel.
+- d.app is the site's Playwright Frame: read state with d.app.evaluate(() => ...), never change it. d.page is the stage, where only the end card may be animated.
+- A take that needs a different starting file imports a prepared copy from demo-film/assets/, rather than editing the project in setup.
+- zsh doesn't word-split $var in loops: use arrays.
+[/BLOCK]
+
+[BLOCK]
+id: kitcode
+kind: text
+title: Kit code
+row: 1
+slot: 4
+reference: yes
+---
+The demo film kit's exact code: one heading per file, its path inside demo-film/, then the file in a fenced block. Unpack it with the Unpack the kit step; never retype it.
+
+### package.json
+````json
+{
+  "name": "demo-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "record": "node record.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "playwright-core": "1.64.1"
+  }
+}
+````
+
+### film.config.mjs
+````js
+// Everything project-specific lives here.
+import { readFileSync } from "node:fs";
+import { dirname, join, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+
+// ── The site ────────────────────────────────────────────────────────────────
+// Either serve a folder (APP_ROOT + APP_PATH), or film a running dev server or
+// live URL (APP_URL). The site is filmed exactly as it is: no injected CSS.
+export const APP_ROOT = join(HERE, "..");          // folder served as the site root
+export const APP_PATH = "/index.html";             // page to film from APP_ROOT
+export const APP_URL = null;                       // e.g. "http://localhost:3000/" (overrides the two above)
+export const READY = "document.readyState === 'complete' && document.fonts.status === 'loaded'"; // JS expression
+export const COLOR_SCHEME = "light";               // what prefers-color-scheme reports
+
+// ── The set ─────────────────────────────────────────────────────────────────
+export const WINDOW = { w: 1440, h: 900 };         // browser window in CSS px, title bar included
+export const BAR = 40;                             // title bar with traffic lights + URL; 0 = no browser chrome
+export const URL_TEXT = "www.example.com";         // shown, subtly, in the address bar
+export const BORDER = 0;                           // frame around the window; 0 = none
+// Background: any CSS background value — a colour, a gradient, or an image.
+export const BACKGROUND = "#ECECEA";
+//   export const BACKGROUND = "linear-gradient(135deg, #E9E4F5, #F6E8DF)";
+//   export const BACKGROUND = image(join(HERE, "assets/background.jpg"));
+export const END_CARD = `<span>Product</span>`;    // HTML for the closing card
+
+// ── Network replay (optional) ───────────────────────────────────────────────
+// API origins to capture and replay, the recording to use, and request-body
+// fields to ignore when matching (ids, timestamps).
+export const HOSTS = [];                           // e.g. ["https://api.example.com/"]
+export const RECORDING = null;                     // e.g. join(HERE, "recordings/run-1/calls.json")
+export const KEY_OPTS = { ignore: [] };
+
+// Runs in every frame before page scripts: seed storage (a signed-in demo
+// account, saved state), never secrets you wouldn't show on screen.
+export const INIT = ``;
+
+function image(path) {
+  const type = { ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp" }[extname(path).toLowerCase()];
+  return `url(data:image/${type};base64,${readFileSync(path).toString("base64")}) center / cover no-repeat`;
+}
+````
+
+### render.mjs
+````js
+// Renders the film.
+//   node render.mjs           → every clip, the master and stills
+//   node render.mjs 03 07     → only scenes whose file name starts with 03 or 07
+import { chromium } from "playwright-core";
+import { readdirSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
+import ffmpegPath from "ffmpeg-static";
+import { startServer } from "./lib/server.mjs";
+import { openTake } from "./lib/director.mjs";
+import { loadReplay, fetchShim } from "./lib/replay.mjs";
+import * as C from "./film.config.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const OUT = join(HERE, "out");
+const only = process.argv.slice(2);
+const sceneFiles = readdirSync(join(HERE, "scenes")).filter(f => /^\d.*\.mjs$/.test(f)).sort()
+  .filter(f => !only.length || only.some(p => f.startsWith(p)));
+
+const server = await startServer(C.APP_ROOT);
+// Chrome's own smooth scrolling runs on wall-clock time; off, so wheel deltas
+// land on the frame they're sent and the site's own scroll code does the rest.
+const browser = await chromium.launch({ channel: "chrome", args: ["--hide-scrollbars", "--font-render-hinting=none", "--disable-smooth-scrolling",
+  // Only for filming a dev server or live URL (cross-origin to the stage).
+  ...(C.APP_URL ? ["--disable-web-security", "--disable-site-isolation-trials"] : [])] });
+const replay = C.RECORDING ? loadReplay(C.RECORDING, C.KEY_OPTS) : null;
+mkdirSync(OUT, { recursive: true });
+
+for (const f of sceneFiles) {
+  const scene = (await import(pathToFileURL(join(HERE, "scenes", f)))).default;
+  console.log(`▶ ${f}`);
+  const started = Date.now();
+  const get = replay?.session(scene.pace);
+  const take = await openTake(browser, {
+    serverUrl: server.url, appUrl: C.APP_URL ?? `${server.url}${C.APP_PATH}`, outDir: OUT,
+    epoch: replay ? Date.parse(replay.recordedAt) : undefined,
+    initScript: C.INIT + (replay ? fetchShim(C.HOSTS) : ""),
+    expose: replay ? { __replayGet: (m, u, b) => get(m, u, b) } : {},
+    ready: C.READY, url: C.URL_TEXT, endCard: C.END_CARD, colorScheme: C.COLOR_SCHEME,
+    win: C.WINDOW, bar: C.BAR, border: C.BORDER, background: C.BACKGROUND,
+  });
+  try {
+    await scene.setup?.(take);
+    await scene.shoot(take);
+  } finally {
+    await take.close();
+  }
+  console.log(`  done in ${((Date.now() - started) / 1000).toFixed(0)} s`);
+}
+await browser.close();
+server.close();
+
+// Master (hard cuts, in file order) and a still from near each clip's end.
+const clipsDir = join(OUT, "clips");
+const clips = existsSync(clipsDir) ? readdirSync(clipsDir).filter(f => f.endsWith(".mp4")).sort() : [];
+if (!only.length && clips.length) {
+  const list = join(OUT, "clips.txt");
+  writeFileSync(list, clips.map(c => `file '${join(clipsDir, c)}'`).join("\n"));
+  execFileSync(ffmpegPath, ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", join(OUT, "film.mp4")]);
+  console.log(`master → out/film.mp4 (${clips.length} clips)`);
+}
+mkdirSync(join(OUT, "stills"), { recursive: true });
+for (const c of clips.filter(c => !only.length || only.some(p => c.startsWith(p)))) {
+  execFileSync(ffmpegPath, ["-y", "-loglevel", "error", "-sseof", "-1.2", "-i", join(clipsDir, c), "-frames:v", "1", join(OUT, "stills", c.replace(".mp4", ".png"))]);
+}
+````
+
+### record.mjs
+````js
+// Records one real run of the app's API calls (passively: Chrome makes the
+// requests, we only read the responses). Edit the DRIVE section to perform the
+// run in the app, and HOSTS to the API origins to capture.
+//
+//   node record.mjs            → recordings/run-<n>/calls.json
+//
+// Secrets go in .env (gitignored) and are seeded into the app by the init
+// script below; they are never written to the recording. Check the key with a
+// free endpoint before a paid run, and never print request headers.
+import { chromium } from "playwright-core";
+import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { startServer } from "./lib/server.mjs";
+import { keyer } from "./lib/replay.mjs";
+import { APP_ROOT, APP_PATH, APP_URL, HOSTS, KEY_OPTS, WINDOW, BAR } from "./film.config.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const recDir = join(HERE, "recordings");
+mkdirSync(recDir, { recursive: true });
+const out = join(recDir, `run-${readdirSync(recDir).filter(d => d.startsWith("run-")).length + 1}`);
+mkdirSync(out);
+
+const server = await startServer(APP_ROOT);
+const browser = await chromium.launch({ channel: "chrome" });
+const page = await browser.newPage({ viewport: { width: WINDOW.w, height: WINDOW.h - BAR } });
+const t0 = Date.now(), calls = [], key = keyer(KEY_OPTS), pending = new Map();
+const isApi = req => HOSTS.some(h => req.url().startsWith(h));
+page.on("request", req => {
+  if (!isApi(req)) return;
+  pending.set(req, { key: key(req.method(), req.url(), req.postData() ?? ""), started: Date.now() - t0 });
+});
+page.on("requestfinished", async req => {
+  const p = pending.get(req); if (!p) return;
+  const res = await req.response();
+  calls.push({ ...p, ended: Date.now() - t0, status: res.status(), contentType: res.headers()["content-type"],
+    url: req.url(), body: await res.text().catch(() => "") });
+  console.log(`${calls.length} ${res.status()} ${p.key}`);
+});
+page.on("requestfailed", req => { const p = pending.get(req); if (p) console.log(`failed ${p.key}: ${req.failure()?.errorText}`); });
+
+await page.goto(APP_URL ?? `${server.url}${APP_PATH}`);
+// ── DRIVE: perform the run here, then wait for the app to say it is done. ──
+// await page.click("#run");
+// await page.waitForFunction(() => window.app?.status === "done", null, { timeout: 600000 });
+
+// Sort by start so parallel calls keep the order they were sent.
+calls.sort((a, b) => a.started - b.started);
+writeFileSync(join(out, "calls.json"), JSON.stringify({ recordedAt: new Date(t0).toISOString(), calls }, null, 1));
+await page.screenshot({ path: join(out, "final.png") });
+console.log(`${calls.length} calls → ${out}`);
+await browser.close();
+server.close();
+````
+
+### lib/clock.js
+````js
+// Virtual clock, injected into every frame before any page script runs.
+// Timers, requestAnimationFrame, performance.now, Date and every CSS animation
+// or transition move only when the renderer calls __vclock.advance(ms), so each
+// rendered frame is exactly 1/60 s after the last, however long capture takes.
+(() => {
+  if (window.__vclock) return;
+  const epoch = window.__VCLOCK_EPOCH ?? Date.parse("2026-01-01T09:00:00Z");
+  const RealDate = Date;
+  let now = 0;
+  let seq = 0;
+  const timers = new Map();
+  const rafs = new Map();
+
+  window.setTimeout = (fn, ms = 0, ...args) => {
+    const id = ++seq;
+    timers.set(id, { id, fn, args, at: now + Math.max(0, Number(ms) || 0) });
+    return id;
+  };
+  window.setInterval = (fn, ms = 0, ...args) => {
+    const id = ++seq;
+    const every = Math.max(1, Number(ms) || 0);
+    timers.set(id, { id, fn, args, at: now + every, every });
+    return id;
+  };
+  window.clearTimeout = window.clearInterval = id => { timers.delete(id); };
+  window.requestAnimationFrame = fn => { const id = ++seq; rafs.set(id, fn); return id; };
+  window.cancelAnimationFrame = id => { rafs.delete(id); };
+  window.requestIdleCallback = fn => window.setTimeout(() => fn({ didTimeout: false, timeRemaining: () => 10 }), 1);
+  window.cancelIdleCallback = window.clearTimeout;
+  performance.now = () => now;
+
+  class VDate extends RealDate {
+    constructor(...a) { if (a.length) super(...a); else super(epoch + now); }
+    static now() { return epoch + now; }
+  }
+  window.Date = VDate;
+
+  // Smooth scrolling is animated by the browser on real time; redo it on ours.
+  const ease = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  function tweenScroll(el, left, top) {
+    const fromL = el.scrollLeft, fromT = el.scrollTop, t0 = now, D = 450;
+    const step = () => {
+      const k = Math.min(1, (now - t0) / D), e = ease(k);
+      el.scrollLeft = fromL + (left - fromL) * e;
+      el.scrollTop = fromT + (top - fromT) * e;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const { scrollBy, scrollTo } = Element.prototype;
+  Element.prototype.scrollBy = function (a, b) {
+    if (a && typeof a === "object" && a.behavior === "smooth")
+      return tweenScroll(this, this.scrollLeft + (a.left ?? 0), this.scrollTop + (a.top ?? 0));
+    return scrollBy.call(this, a, b);
+  };
+  Element.prototype.scrollTo = function (a, b) {
+    if (a && typeof a === "object" && a.behavior === "smooth")
+      return tweenScroll(this, a.left ?? this.scrollLeft, a.top ?? this.scrollTop);
+    return scrollTo.call(this, a, b);
+  };
+
+  // Let promise chains (streams, fetch bodies) catch up between timers.
+  const channel = new MessageChannel();
+  const waiting = [];
+  channel.port1.onmessage = () => waiting.shift()?.();
+  const flush = () => new Promise(r => { waiting.push(r); channel.port2.postMessage(0); });
+
+  // CSS animations and transitions: pause each one the moment it appears and
+  // seek it by hand, finishing it (so animationend still fires) when it's done.
+  const born = new WeakMap();
+  function seekAnimations() {
+    for (const a of document.getAnimations()) {
+      if (!born.has(a)) { born.set(a, now); a.pause(); }
+      const t = now - born.get(a);
+      const end = a.effect?.getComputedTiming().endTime;
+      if (Number.isFinite(end) && t >= end) { if (a.playState !== "finished") a.finish(); }
+      else a.currentTime = t;
+    }
+  }
+
+  // Video elements play on wall-clock time; drive them from ours instead.
+  const vids = new WeakMap();
+  function seekVideos() {
+    for (const v of document.querySelectorAll("video")) {
+      let st = vids.get(v);
+      if (!st) { st = { base: v.currentTime, from: now, playing: v.autoplay || !v.paused }; vids.set(v, st);
+        const p = HTMLMediaElement.prototype;
+        v.play = () => { st.base = v.currentTime; st.from = now; st.playing = true; return Promise.resolve(); };
+        v.pause = () => { st.playing = false; p.pause.call(v); };
+      }
+      p0.pause.call(v);
+      if (!st.playing || !v.duration) continue;
+      let t = st.base + (now - st.from) / 1000;
+      if (v.loop) t %= v.duration; else t = Math.min(t, v.duration);
+      if (Math.abs(v.currentTime - t) > 1e-3) v.currentTime = t;
+    }
+  }
+  const p0 = HTMLMediaElement.prototype;
+
+  async function advance(ms) {
+    const target = now + ms;
+    for (let guard = 0; guard < 10000; guard++) {
+      let next = null;
+      for (const t of timers.values())
+        if (t.at <= target && (!next || t.at < next.at || (t.at === next.at && t.id < next.id))) next = t;
+      if (!next) break;
+      now = Math.max(now, next.at);
+      if (next.every) next.at += next.every; else timers.delete(next.id);
+      try { if (typeof next.fn === "function") next.fn(...next.args); } catch (e) { console.error(e); }
+      await flush();
+    }
+    now = target;
+    const frame = [...rafs.values()];
+    rafs.clear();
+    for (const fn of frame) { try { fn(now); } catch (e) { console.error(e); } }
+    await flush();
+    seekAnimations();
+    seekVideos();
+    await flush();
+  }
+
+  window.__vclock = { advance, seekAnimations, now: () => now, epoch };
+})();
+````
+
+### lib/stage.html
+````html
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Stage</title>
+<style>
+  /* The film's set: a background, a white-framed browser window with a soft
+     shadow, the app in an iframe, and a cursor overlay. #world carries the
+     camera transform, so the cursor scales with the app and stays true-size. */
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ECECEA; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  /* The set's background zooms with the camera, so it reads as part of the scene. */
+  #bg { position: absolute; inset: -30%; background: #ECECEA center / cover no-repeat; }
+  /* Optional frame around the window (border 0 = none); it carries the shadow. */
+  #frame {
+    position: absolute; box-sizing: border-box; background: #fff;
+    box-shadow: 0 0 0 0.5px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.14), 0 6px 18px rgba(0,0,0,.06);
+  }
+  #win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 0.5px rgba(0,0,0,.12); }
+  #bar { position: relative; background: #F7F7F7; border-bottom: 1px solid #E6E6E6; box-sizing: border-box; }
+  #bar .lights { position: absolute; left: 16px; top: 50%; display: flex; gap: 8px; transform: translateY(-50%); }
+  #bar .lights i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,.14); }
+  #bar .lights i:nth-child(1) { background: #FF5F57; }
+  #bar .lights i:nth-child(2) { background: #FEBC2E; }
+  #bar .lights i:nth-child(3) { background: #28C840; }
+  #bar .url { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 340px; height: 24px;
+              border-radius: 6px; background: #EDEDED; display: flex; align-items: center; justify-content: center;
+              font: 400 12px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #9A9A9A; }
+  #app { display: block; border: 0; }
+  #cursor { position: absolute; left: 0; top: 0; width: 24px; height: 24px; pointer-events: none;
+            filter: drop-shadow(0 1px 1.2px rgba(0,0,0,.35)); }
+  #cursor svg { display: none; position: absolute; left: 0; top: 0; }
+  #cursor[data-shape="arrow"] .arrow, #cursor[data-shape="hand"] .hand, #cursor[data-shape="text"] .text,
+  #cursor[data-shape="grab"] .grab, #cursor[data-shape="cross"] .cross { display: block; }
+  .ripple { position: absolute; border-radius: 50%; border: 1.5px solid #000; pointer-events: none; box-sizing: border-box; }
+  #fade { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  /* End card: put the product's logo/wordmark in here. */
+  #end-card { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0;
+              pointer-events: none; font: 500 64px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+</style>
+</head>
+<body>
+<div id="world">
+  <div id="bg"></div>
+  <div id="frame"></div>
+  <div id="win">
+    <div id="bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"></div></div>
+    <iframe id="app"></iframe>
+  </div>
+  <div id="ripples"></div>
+  <div id="cursor" data-shape="arrow">
+    <!-- macOS cursors as vectors at 1x (true size at camera zoom 1). Hotspots in JS. -->
+    <svg class="arrow" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M5 2.2v18.4l4.4-4.3 2.9 6.6 3.4-1.5-2.9-6.5h6.2z" fill="#fff"/>
+      <path d="M6.2 5.1v12.6l3.5-3.4 3.1 7 1.3-.6-3-6.9h5z" fill="#000"/>
+    </svg>
+    <svg class="hand" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M8.6 3.6c0-.9.7-1.6 1.5-1.6s1.5.7 1.5 1.6v6.1c.2-.6.8-1 1.5-1 .8 0 1.5.7 1.5 1.5v.5c.3-.5.8-.8 1.4-.8.8 0 1.5.7 1.5 1.5v.7c.3-.4.7-.6 1.2-.6.8 0 1.5.7 1.5 1.5v4.3c0 3.1-2.4 5.7-5.5 5.7h-1.8c-1.9 0-3.5-.8-4.6-2.4l-3.4-4.7c-.5-.7-.4-1.6.3-2.1.6-.5 1.5-.4 2 .2l1.4 1.5V3.6z"
+            fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M11.6 10.2v4.6M14.6 11v3.8M17.5 12.2v2.6" stroke="#000" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <svg class="grab" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M7.4 11c0-.8.6-1.4 1.4-1.4.5 0 1 .3 1.2.7.2-.7.8-1.1 1.4-1.1.7 0 1.2.4 1.4 1 .2-.6.8-.9 1.4-.9.7 0 1.2.4 1.4 1 .3-.4.7-.6 1.1-.6.8 0 1.4.6 1.4 1.4v4.6c0 3.1-2.4 5.6-5.4 5.6h-1.5c-1.8 0-3.4-1-4.2-2.5l-1.6-3c-.4-.7-.2-1.5.4-1.9.6-.4 1.4-.2 1.8.3l.8 1V11z"
+            fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M10 10.6v3M12.8 10.4v3.2M15.6 10.6v3" stroke="#000" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <svg class="text" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M9.5 4.5c2 0 3 .7 3 2.2v10.6c0 1.5-1 2.2-3 2.2M15.5 4.5c-2 0-3 .7-3 2.2M15.5 19.5c-2 0-3-.7-3-2.2M10.6 12h3.8"
+            fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M9.5 4.5c2 0 3 .7 3 2.2v10.6c0 1.5-1 2.2-3 2.2M15.5 4.5c-2 0-3 .7-3 2.2M15.5 19.5c-2 0-3-.7-3-2.2M10.6 12h3.8"
+            fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <svg class="cross" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M12 2.5v19M2.5 12h19" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M12 2.5v19M2.5 12h19" stroke="#000" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<div id="fade"></div>
+<div id="end-card"></div>
+<script>
+  let APP_X = 0, APP_Y = 0;
+  const HOTSPOT = { arrow: [5, 2.5], hand: [10.1, 2.4], grab: [12.5, 13], text: [12.5, 12], cross: [12, 12] };
+  const app = document.getElementById("app");
+  const world = document.getElementById("world");
+  const cursor = document.getElementById("cursor");
+  const ripples = document.getElementById("ripples");
+  const px = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, `${v}px`]));
+
+  window.stage = {
+    // win: window rect; border: frame width (0 = none); bar: title bar height (0 = no chrome);
+    // url: address bar text; background: any CSS background.
+    layout({ win, border, bar, url, endCard, background }) {
+      const frame = document.getElementById("frame");
+      Object.assign(frame.style, px({
+        left: win.x - border, top: win.y - border, width: win.w + 2 * border, height: win.h + 2 * border,
+        borderRadius: 10 + border }));
+      if (background) document.getElementById("bg").style.background = background;
+      document.getElementById("bar").style.display = bar ? "" : "none";
+      Object.assign(document.getElementById("win").style, px({ left: win.x, top: win.y, width: win.w, height: win.h }));
+      Object.assign(document.getElementById("bar").style, px({ height: bar }));
+      Object.assign(app.style, px({ width: win.w, height: win.h - bar }));
+      document.querySelector("#bar .url").textContent = url ?? "";
+      if (endCard) document.getElementById("end-card").innerHTML = endCard;
+      APP_X = win.x; APP_Y = win.y + bar;
+    },
+    load(url) { return new Promise(res => { app.onload = () => res(); app.src = url; }); },
+    // The cursor follows what is under it, as on macOS.
+    shapeAt(x, y) {
+      const doc = app.contentDocument;
+      const el = doc?.elementFromPoint(x, y);
+      if (!el) return "arrow";
+      const c = app.contentWindow.getComputedStyle(el).cursor;
+      if (c === "pointer") return "hand";
+      if (c === "text" || c === "vertical-text") return "text";
+      if (c === "grabbing" || c === "grab" || c === "move") return "grab";
+      if (c === "crosshair") return "cross";
+      if (c === "auto") {
+        if (el.closest("input:not([type=file]):not([type=button]), textarea, [contenteditable=true], [contenteditable='']")) return "text";
+        if (el.closest("a[href], button, label, [role=button]")) return "hand";
+      }
+      return "arrow";
+    },
+    // One frame: advance the app's clock, then place camera, cursor and overlays.
+    async step(s) {
+      if (s.dt) await app.contentWindow.__vclock.advance(s.dt);
+      else app.contentWindow.__vclock.seekAnimations();
+      world.style.transform = `translate(960px, 540px) scale(${s.cam.z}) translate(${-s.cam.x}px, ${-s.cam.y}px)`;
+      const shape = s.cursor.shape ?? this.shapeAt(s.cursor.x - APP_X, s.cursor.y - APP_Y);
+      const [hx, hy] = HOTSPOT[shape];
+      cursor.dataset.shape = shape;
+      cursor.style.display = s.cursor.hidden ? "none" : "";
+      cursor.style.transform = `translate(${s.cursor.x - hx}px, ${s.cursor.y - hy}px)` + (s.cursor.press ? " scale(0.94)" : "");
+      cursor.style.transformOrigin = `${hx}px ${hy}px`;
+      ripples.replaceChildren(...s.ripples.map(r => {
+        const d = document.createElement("div");
+        const size = 6 + 18 * r.k;
+        d.className = "ripple";
+        Object.assign(d.style, { left: `${r.x - size / 2}px`, top: `${r.y - size / 2}px`, width: `${size}px`, height: `${size}px`,
+                                 opacity: String(0.2 * (1 - r.k)) });
+        return d;
+      }));
+      document.getElementById("fade").style.opacity = String(s.fade ?? 0);
+      document.getElementById("end-card").style.opacity = String(s.card ?? 0);
+      return shape;
+    },
+  };
+</script>
+</body>
+</html>
+````
+
+### lib/director.mjs
+````js
+// The director: drives one take frame by frame. Every helper that takes time
+// renders frames at exactly 60 fps of virtual time; the camera and cursor are
+// updated, the app's clock is advanced by 1/60 s, and the frame is captured.
+import { spawn } from "node:child_process";
+import { readFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import ffmpegPath from "ffmpeg-static";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const CLOCK = readFileSync(join(HERE, "clock.js"), "utf8");
+
+export const FPS = 60;
+const DT = 1000 / FPS;
+const W = 1920, H = 1080;
+// The browser window is centred in the 1920×1080 world. At camera zoom 1 the
+// site is drawn 1:1 and the cursor is its true size next to it.
+
+const easeInOut = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+// Quintic Hermite: starts at velocity m0 (in units of the move), ends at rest
+// with zero acceleration at both ends, so no move starts or stops with a jolt.
+const qPos = t => t * t * t * (10 - 15 * t + 6 * t * t);
+const qVel = t => t - 6 * t ** 3 + 8 * t ** 4 - 3 * t ** 5;
+
+// One take: a fresh browser context with the virtual clock injected into every
+// frame, the stage loaded, and the app inside it.
+//   appUrl:     the page to film (served by lib/server.mjs or any local server)
+//   initScript: extra JS run in every frame before page scripts (seed storage,
+//               a fetch replay shim, feature flags)
+//   expose:     { name: fn } functions the page can call (e.g. a replay lookup)
+//   ready:      a predicate run in the app frame; the take waits for it
+//   win:        { w, h } browser window size in CSS px, title bar included
+//   bar:        title bar height (traffic lights + url); 0 for no browser chrome
+//   border:     frame around the window (0 = none)
+//   background: any CSS background for the set (colour, gradient, url(data:…))
+//   colorScheme: "light" | "dark", as the site would see it
+export async function openTake(browser, { serverUrl, appUrl, outDir, epoch = Date.parse("2026-01-01T09:00:00Z"),
+  initScript = "", expose = {}, ready = "document.readyState === 'complete'", url = "", endCard = "",
+  win = { w: 1440, h: 900 }, bar = 40, border = 0, background = "#ECECEA", colorScheme = "light" }) {
+  const WIN = { x: Math.round((W - win.w) / 2), y: Math.round((H - win.h) / 2), w: win.w, h: win.h };
+  const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, colorScheme });
+  await context.addInitScript(`window.__VCLOCK_EPOCH = ${epoch};\n${CLOCK}\n${initScript}`);
+  // A dev server or live site is cross-origin to the stage. Chrome is launched
+  // with web security off so the stage can reach the site's clock and cursor
+  // styles; framing headers are dropped from the site's pages only, so a site
+  // that refuses iframes still loads. Nothing else about the site changes.
+  if (new URL(appUrl).origin !== new URL(serverUrl).origin) {
+    await context.route(r => new URL(r).origin === new URL(appUrl).origin, async route => {
+      if (route.request().resourceType() !== "document") return route.continue();
+      const res = await route.fetch();
+      const headers = { ...res.headers() };
+      delete headers["x-frame-options"];
+      if (headers["content-security-policy"])
+        headers["content-security-policy"] = headers["content-security-policy"].replace(/frame-ancestors[^;]*;?/i, "");
+      await route.fulfill({ response: res, headers });
+    });
+  }
+  const page = await context.newPage();
+  page.on("pageerror", e => console.error("  page error:", e.message));
+  page.on("console", m => { if (m.type() === "error") console.error("  console:", m.text()); });
+  for (const [name, fn] of Object.entries(expose)) await page.exposeFunction(name, fn);
+  const cdp = await context.newCDPSession(page);
+
+  await page.goto(`${serverUrl}/__stage/stage.html`);
+  await page.evaluate(g => window.stage.layout(g), { win: WIN, border, bar, url, endCard, background });
+  await page.evaluate(u => window.stage.load(u), appUrl);
+  const app = page.frames().find(f => f !== page.mainFrame());
+  await app.waitForFunction(ready);
+
+  const take = new Take({ page, app, cdp, context, outDir });
+  take.WIN = WIN;
+  take.APP = { x: WIN.x, y: WIN.y + bar };            // site viewport origin, world px
+  return take;
+}
+
+class Take {
+  constructor({ page, app, cdp, context, outDir }) {
+    Object.assign(this, { page, app, cdp, context, outDir });
+    this.capturing = false;
+    this.ffmpeg = null;
+    this.frameCount = 0;
+    this.cursor = { x: 1180, y: 760, shape: null, press: 0, hidden: false };
+    this.ripples = [];
+    this.fade = 0;
+    this.card = 0;
+    this.tweens = [];
+    const cam = { x: W / 2, y: H / 2, ux: W / 2, uy: H / 2, z: 1, vx: 0, vy: 0, vz: 0, zTarget: 1, move: null, bounded: true,
+                  target: () => ({ x: W / 2, y: H / 2 }) };
+    this.camState = cam;
+    this.cam = new Camera(this);
+  }
+
+  // ── Geometry ────────────────────────────────────────────────────────────────
+  // target: a selector, { sel, text } (first match containing text), or a world point { x, y }.
+  async rect(target) {
+    if (typeof target === "object" && "x" in target) return { x: target.x, y: target.y, w: 0, h: 0, cx: target.x, cy: target.y };
+    const spec = typeof target === "string" ? { sel: target } : target;
+    const r = await this.app.evaluate(({ sel, text }) => {
+      const el = [...document.querySelectorAll(sel)].find(e => !text || e.textContent.includes(text));
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      return { x: b.left, y: b.top, w: b.width, h: b.height };
+    }, spec);
+    if (!r) throw new Error(`Not found: ${JSON.stringify(target)}`);
+    const x = this.APP.x + r.x, y = this.APP.y + r.y;
+    return { x, y, w: r.w, h: r.h, cx: x + r.w / 2, cy: y + r.h / 2 };
+  }
+  // A point on an element: fx, fy are fractions across it (0.5 = centre), or px offsets.
+  async point(target, { fx = 0.5, fy = 0.5, dx = 0, dy = 0 } = {}) {
+    const r = await this.rect(target);
+    return { x: r.x + r.w * fx + dx, y: r.y + r.h * fy + dy };
+  }
+  // Set the start state: scroll so an element sits at a fraction of its
+  // scroll container (instant; setup only, never on camera).
+  async reveal(target, { fx = 0.5, fy = 0.5 } = {}) {
+    const spec = typeof target === "string" ? { sel: target } : target;
+    await this.app.evaluate(({ sel, text, fx, fy }) => {
+      const el = [...document.querySelectorAll(sel)].find(e => !text || e.textContent.includes(text));
+      let box = el.parentElement;
+      while (box && box !== document.documentElement && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+      const sc = box ?? document.scrollingElement;
+      const isRoot = sc === document.documentElement || sc === document.body || sc === document.scrollingElement;
+      const b = el.getBoundingClientRect(), m = isRoot ? { left: 0, top: 0, width: innerWidth, height: innerHeight } : sc.getBoundingClientRect();
+      sc.scrollLeft += b.left + b.width / 2 - (m.left + m.width * fx);
+      sc.scrollTop += b.top + b.height / 2 - (m.top + m.height * fy);
+    }, { ...spec, fx, fy });
+    await this.skip(0.3);
+  }
+  toScreen(p, cam = this.camState) {
+    return { x: (p.x - cam.x) * cam.z + W / 2, y: (p.y - cam.y) * cam.z + H / 2 };
+  }
+
+  // ── Output ──────────────────────────────────────────────────────────────────
+  startClip(name) {
+    this.endClipSync?.();
+    mkdirSync(join(this.outDir, "clips"), { recursive: true });
+    const file = join(this.outDir, "clips", `${name}.mp4`);
+    const ff = spawn(ffmpegPath, ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "png", "-i", "-",
+      "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", file],
+      { stdio: ["pipe", "inherit", "inherit"] });
+    const done = new Promise((res, rej) => ff.on("close", c => c === 0 ? res(file) : rej(new Error(`ffmpeg exited ${c}`))));
+    this.ffmpeg = { proc: ff, done, name, frames: 0 };
+    this.capturing = true;
+    console.log(`  ● ${name}`);
+  }
+  async endClip() {
+    if (!this.ffmpeg) return;
+    const { proc, done, name, frames } = this.ffmpeg;
+    this.ffmpeg = null;
+    this.capturing = false;
+    proc.stdin.end();
+    await done;
+    console.log(`    ${name}: ${frames} frames (${(frames / FPS).toFixed(2)} s)`);
+  }
+  async cut(name) { await this.endClip(); this.startClip(name); }
+
+  // ── The frame loop ──────────────────────────────────────────────────────────
+  async frame({ advance = true } = {}) {
+    const dt = 1 / FPS;
+    await this.stepTweens(dt);
+    await this.cam.update(dt);
+    const c = this.camState;
+    this.ripples = this.ripples.map(r => ({ ...r, k: r.k + dt / 0.25 })).filter(r => r.k < 1);
+    if (this.cursor.press > 0) this.cursor.press--;
+    await this.page.evaluate(s => window.stage.step(s), {
+      dt: advance ? DT : 0,
+      cam: { x: c.x, y: c.y, z: c.z },
+      cursor: { x: this.cursor.x, y: this.cursor.y, shape: this.cursor.shape, press: this.cursor.press > 0, hidden: this.cursor.hidden },
+      ripples: this.ripples, fade: this.fade, card: this.card,
+    });
+    // Send the real pointer to the drawn cursor once this frame's camera is
+    // applied, every frame, even when it hasn't moved: content that scrolls or
+    // animates under a still cursor gets the same hover a real user would see.
+    if (!this.cursor.hidden) {
+      const scr = this.toScreen(this.cursor);
+      await this.page.mouse.move(scr.x, scr.y);
+    }
+    if (this.capturing) {
+      const { data } = await this.cdp.send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true });
+      const buf = Buffer.from(data, "base64");
+      if (!this.ffmpeg.proc.stdin.write(buf)) await new Promise(r => this.ffmpeg.proc.stdin.once("drain", r));
+      this.ffmpeg.frames++;
+    }
+    this.onFrame?.();
+  }
+  async frames(n, each) {
+    for (let i = 0; i < n; i++) { await each?.(i / Math.max(1, n - 1), i); await this.frame(); }
+  }
+  hold(seconds) { return this.frames(Math.round(seconds * FPS)); }
+
+  // Advance the app without capturing (setup, or time we cut out).
+  async skip(seconds, step = 50) {
+    const was = this.capturing; this.capturing = false;
+    for (let t = 0; t < seconds * 1000; t += step) {
+      await this.stepTweens(step / 1000);
+      await this.cam.update(step / 1000);
+      await this.app.evaluate(ms => window.__vclock.advance(ms), step);
+    }
+    await this.frame({ advance: false });
+    this.capturing = was;
+  }
+  // Fast-forward (no capture) until the app reports a condition.
+  async skipUntil(fn, arg, { max = 300, step = 100 } = {}) {
+    const was = this.capturing; this.capturing = false;
+    for (let t = 0; t < max * 1000; t += step) {
+      if (await this.app.evaluate(fn, arg)) { await this.frame({ advance: false }); this.capturing = was; return; }
+      await this.stepTweens(step / 1000);
+      await this.cam.update(step / 1000);
+      await this.app.evaluate(ms => window.__vclock.advance(ms), step);
+    }
+    throw new Error(`skipUntil(): condition not met within ${max}s`);
+  }
+  // Render until the app reports a condition, with a ceiling.
+  async until(fn, arg, { max = 60, then = 0 } = {}) {
+    for (let i = 0; i < max * FPS; i++) {
+      if (await this.app.evaluate(fn, arg)) { if (then) await this.hold(then); return true; }
+      await this.frame();
+    }
+    throw new Error(`until(): condition not met within ${max}s`);
+  }
+
+  // ── Cursor ──────────────────────────────────────────────────────────────────
+  async moveTo(target, opts = {}) {
+    const to = typeof target === "string" ? await this.point(target, opts) : target;
+    const from = { x: this.cursor.x, y: this.cursor.y };
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    if (dist < 0.5) return;
+    const dur = opts.dur ?? clamp(0.35 + dist / 1600, 0.4, 0.9);
+    const arc = (opts.arc ?? 0.08) * dist * (opts.arcSide ?? 1);
+    const nx = -(to.y - from.y) / dist, ny = (to.x - from.x) / dist;
+    await this.frames(Math.max(2, Math.round(dur * FPS)), k => {
+      const e = easeInOut(k), bow = Math.sin(Math.PI * e) * arc;
+      this.cursor.x = from.x + (to.x - from.x) * e + nx * bow;
+      this.cursor.y = from.y + (to.y - from.y) * e + ny * bow;
+    });
+  }
+  async down() {
+    await this.hold(0.15);
+    this.cursor.press = 4;
+    this.ripples.push({ x: this.cursor.x, y: this.cursor.y, k: 0 });
+    await this.page.mouse.down();
+  }
+  async up() { await this.page.mouse.up(); }
+  async click(target, opts) {
+    if (target) await this.moveTo(target, opts);
+    await this.down();
+    await this.frame();
+    await this.up();
+    await this.hold(opts?.after ?? 0.1);
+  }
+  async dblclick(target, opts) {
+    if (target) await this.moveTo(target, opts);
+    await this.hold(0.15);
+    this.cursor.press = 4;
+    this.ripples.push({ x: this.cursor.x, y: this.cursor.y, k: 0 });
+    const s = this.toScreen(this.cursor);
+    await this.page.mouse.dblclick(s.x, s.y);
+    await this.hold(0.1);
+  }
+  async drag(target, { shape, dur, ...opts } = {}) {
+    await this.down();
+    if (shape) this.cursor.shape = shape;
+    await this.frames(3);
+    await this.moveTo(target, { dur, ...opts });
+    await this.hold(0.12);
+    await this.up();
+    this.cursor.shape = null;
+    await this.hold(0.1);
+  }
+  async chooseFile(target, file, opts) {
+    const chooser = this.page.waitForEvent("filechooser");
+    await this.click(target, opts);
+    await (await chooser).setFiles(file);
+  }
+
+  // ── Scrolling ───────────────────────────────────────────────────────────────
+  // Scroll the way a user does: real wheel events from the cursor's position,
+  // so the site's own scroll handling (scroll-snap, smooth-scroll libraries,
+  // scroll-linked animation, lazy loading) runs exactly as it would. The
+  // deltas follow an eased trackpad-like profile. Chrome's own smooth
+  // scrolling is disabled at launch so every delta lands on the frame it's sent.
+  //   by: pixels (positive = down), or target: bring an element to fraction fy
+  // Returns at once; hold() or other moves let it play.
+  async scroll(target, { by, fy = 0.5, dur = 1.4, axis = "y" } = {}) {
+    let total = by;
+    if (total == null) {
+      const r = await this.rect(target);
+      const view = { y: this.APP.y, h: this.WIN.h - (this.APP.y - this.WIN.y), x: this.APP.x, w: this.WIN.w };
+      total = axis === "y" ? r.cy - (view.y + view.h * fy) : r.cx - (view.x + view.w * fy);
+    }
+    let k = 0, sent = 0;
+    this.tweens = this.tweens.filter(t => t.kind !== "scroll");
+    this.tweens.push({ kind: "scroll", step: async dt => {
+      k = Math.min(1, k + dt / dur);
+      const want = Math.round(total * qPos(k)), d = want - sent;
+      if (d) { await (axis === "y" ? this.page.mouse.wheel(0, d) : this.page.mouse.wheel(d, 0)); sent = want; }
+      return k < 1;
+    } });
+  }
+  async stepTweens(dt) {
+    const live = [];
+    for (const t of this.tweens) if (await t.step(dt)) live.push(t);
+    this.tweens = live;
+  }
+
+  // ── Keyboard ────────────────────────────────────────────────────────────────
+  async type(text, { cps = 16 } = {}) {
+    let seed = 7;
+    for (const ch of text) {
+      await this.page.keyboard.type(ch);
+      seed = (seed * 9301 + 49297) % 233280;
+      const gap = (1 / cps) * (0.7 + 0.6 * seed / 233280) + (ch === " " ? 0.02 : 0);
+      await this.frames(Math.max(1, Math.round(gap * FPS)));
+    }
+  }
+  async paste(text) { await this.page.keyboard.insertText(text); await this.frame(); }
+  async press(key) { await this.page.keyboard.press(key); await this.frame(); }
+
+  // ── Setup (never captured) ──────────────────────────────────────────────────
+  // Let the app settle, then put the camera on the wide shot.
+  async settle(seconds = 1) {
+    await this.skip(seconds);
+    this.cam.wide();
+    await this.cam.snap();
+  }
+
+  async close() { await this.endClip(); await this.context.close(); }
+}
+
+// ── Camera ────────────────────────────────────────────────────────────────────
+// A change of shot is one move: zoom (in log space, so it feels even) and
+// position travel together on a quintic curve that starts from the camera's
+// current velocity and comes to rest with zero acceleration, so nothing starts
+// or stops with a jolt. After a move the camera tracks its subject on a
+// critically damped follow (no overshoot), handed the subject's velocity so
+// tracking carries straight on.
+// Edges: the dynamics run on an unbounded centre (ux, uy); what is shown is
+// that centre through a soft clamp to the world, so near an edge the camera
+// slows and settles into the limit instead of stopping dead.
+class Camera {
+  constructor(take) { this.t = take; this.s = take.camState; this.omega = 2.6; }
+
+  move(z, dur = 1.6) {
+    const s = this.s;
+    this.rebase();
+    s.zTarget = z;
+    s.move = { from: { x: s.ux, y: s.uy, lz: Math.log(s.z) }, v: { x: s.vx, y: s.vy, lz: s.vz }, k: 0, dur };
+  }
+  zoomTo(z, dur = 1.6) { this.move(z, dur); }
+  // The whole window, floating on the background.
+  wide({ dur = 1.6 } = {}) { this.aim(() => ({ x: W / 2, y: H / 2 })); this.s.bounded = true; this.move(1, dur); }
+  // Push in on a point or element. track: re-measure the element every frame.
+  async focus(target, z, { dur = 1.6, track = false, fx = 0.5, fy = 0.5, dx = 0, dy = 0 } = {}) {
+    this.s.bounded = true;
+    if (typeof target === "string" && track) {
+      this.aim(async () => this.t.point(target, { fx, fy, dx, dy }));
+    } else {
+      const p = typeof target === "string" ? await this.t.point(target, { fx, fy, dx, dy }) : target;
+      this.aim(() => p);
+    }
+    this.move(z, dur);
+  }
+  // Track the cursor.
+  follow(z, { dur = 1.6, dx = 0, dy = 0 } = {}) {
+    this.s.bounded = true;
+    this.aim(() => ({ x: this.t.cursor.x + dx, y: this.t.cursor.y + dy }));
+    this.move(z, dur);
+  }
+  aim(fn) { this.s.target = fn; this.s._raw = null; }
+  free() { this.rebase(); this.s.bounded = false; this.s.ux = this.s.x; this.s.uy = this.s.y; }
+  // Jump straight to the subject (between clips, never on screen).
+  async snap() {
+    const s = this.s, p = await s.target();
+    Object.assign(s, { ux: p.x, uy: p.y, z: s.zTarget, vx: 0, vy: 0, vz: 0, move: null, _raw: p });
+    this.show();
+  }
+  // Place the camera exactly (scripted shots that drive it frame by frame).
+  place({ x, y, z }) {
+    Object.assign(this.s, { ux: x, uy: y, z, zTarget: z, vx: 0, vy: 0, vz: 0, move: null, target: () => ({ x, y }) });
+    this.show();
+  }
+
+  // Soft clamp of a centre to the world at zoom z: unchanged in the middle,
+  // easing (tanh) into the limit over a margin near each edge.
+  margins(z) {
+    const hw = W / 2 / z, hh = H / 2 / z;
+    return [[hw, W - hw], [hh, H - hh]].map(([lo, hi]) => ({ lo, hi, m: Math.min(220 / z, Math.max(0, (hi - lo) / 2)) }));
+  }
+  show() {
+    const s = this.s;
+    if (!s.bounded) { s.x = s.ux; s.y = s.uy; return; }
+    const soft = (v, { lo, hi, m }) => {
+      if (hi <= lo || m <= 0) return (lo + hi) / 2;
+      if (v < lo + m) return lo + m + m * Math.tanh((v - lo - m) / m);
+      if (v > hi - m) return hi - m + m * Math.tanh((v - hi + m) / m);
+      return v;
+    };
+    const [mx, my] = this.margins(s.z);
+    s.x = soft(s.ux, mx); s.y = soft(s.uy, my);
+  }
+  // Pull the unbounded centre back to what is on screen before a new move, so
+  // the camera never sits waiting while it travels back from past an edge.
+  rebase() {
+    const s = this.s;
+    if (!s.bounded) return;
+    const inv = (y, { lo, hi, m }, u) => {
+      if (hi <= lo || m <= 0) return u;
+      if (y < lo + m) return lo + m + m * Math.atanh(Math.max(-0.999, (y - lo - m) / m));
+      if (y > hi - m) return hi - m + m * Math.atanh(Math.min(0.999, (y - hi + m) / m));
+      return y;
+    };
+    const [mx, my] = this.margins(s.z);
+    s.ux = inv(s.x, mx, s.ux); s.uy = inv(s.y, my, s.uy);
+  }
+
+  async update(dt) {
+    const s = this.s;
+    const raw = await s.target();
+    const prev = s._raw ?? raw;
+    s._raw = raw;
+    if (s.move) {
+      const m = s.move;
+      const ux0 = s.ux, uy0 = s.uy, lz0 = Math.log(s.z);
+      m.k = Math.min(1, m.k + dt / m.dur);
+      const e = qPos(m.k), ev = qVel(m.k);
+      s.z = Math.exp(m.from.lz + (Math.log(s.zTarget) - m.from.lz) * e + m.v.lz * m.dur * ev);
+      s.ux = m.from.x + (raw.x - m.from.x) * e + m.v.x * m.dur * ev;
+      s.uy = m.from.y + (raw.y - m.from.y) * e + m.v.y * m.dur * ev;
+      if (m.k >= 1) {
+        s.move = null;
+        s.vx = (raw.x - prev.x) / dt; s.vy = (raw.y - prev.y) / dt; s.vz = 0;
+      } else {
+        s.vx = (s.ux - ux0) / dt; s.vy = (s.uy - uy0) / dt; s.vz = (Math.log(s.z) - lz0) / dt;
+      }
+    } else {
+      const w = this.omega;
+      s.vx += (w * w * (raw.x - s.ux) - 2 * w * s.vx) * dt; s.ux += s.vx * dt;
+      s.vy += (w * w * (raw.y - s.uy) - 2 * w * s.vy) * dt; s.uy += s.vy * dt;
+      s.vz = 0;
+    }
+    this.show();
+  }
+}
+````
+
+### lib/replay.mjs
+````js
+// Record a real run of the app's network calls once, then replay it in every
+// take on the virtual clock, re-timed for the film but never re-worded.
+//
+// Recording (record.mjs) listens passively to the requests Chrome makes; it
+// never re-sends them from Node, so nothing (keys included) passes through
+// your code and responses are byte-identical.
+//
+// Keys: sha256 of what identifies a call (by default method + URL path + the
+// request body with volatile fields removed) plus a per-key count, so the nth
+// identical request gets the nth recorded answer.
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+export function callId(method, url, body, { ignore = [] } = {}) {
+  let b = body ?? "";
+  try { const j = JSON.parse(b); for (const k of ignore) delete j[k]; b = JSON.stringify(j); } catch {}
+  return createHash("sha256").update(`${method} ${new URL(url).pathname} ${b}`).digest("hex").slice(0, 16);
+}
+
+export function keyer(opts) {
+  const counts = {};
+  return (method, url, body) => { const h = callId(method, url, body, opts); counts[h] = (counts[h] ?? 0) + 1; return `${h}#${counts[h]}`; };
+}
+
+const wordsIn = s => (s.match(/\S+/g) ?? []).length;
+
+// pace(call) → { latency (s), seconds (fit the whole stream to this) | wps }
+export function loadReplay(file, opts = {}) {
+  const { calls, recordedAt } = JSON.parse(readFileSync(file, "utf8"));
+  const byKey = new Map(calls.map(c => [c.key, c]));
+  return {
+    recordedAt,
+    // A fresh counter per take, so every scene replays the run from its start.
+    session(pace = () => ({})) {
+      const key = keyer(opts);
+      return (method, url, body) => {
+        const k = key(method, url, body);
+        const call = byKey.get(k);
+        if (!call) throw new Error(`No recording for ${method} ${url} (${k})`);
+        return schedule(call, pace(call));
+      };
+    },
+  };
+}
+
+// Server-sent events are spread over time by word count; anything else arrives
+// whole after the latency.
+function schedule(call, pace) {
+  const latency = (pace.latency ?? 0.6) * 1000;
+  if (!call.contentType?.includes("event-stream")) {
+    return { status: call.status, contentType: call.contentType, events: [{ at: latency, data: call.body }], end: latency + 10 };
+  }
+  const raw = call.body.split(/\n\n/).filter(e => e.trim()).map(e => e + "\n\n");
+  const words = raw.map(e => wordsIn(e.match(/^data: (.*)$/m)?.[1]?.replace(/"[a-z_]+":/g, "") ?? "") * 0.5);
+  let secs = words.map(n => n / (pace.wps ?? 40) || 0.004);
+  if (pace.seconds) { const t = secs.reduce((a, b) => a + b, 0) || 1; secs = secs.map(s => s * pace.seconds / t); }
+  let t = latency;
+  const events = raw.map((data, i) => { t += secs[i] * 1000; return { at: Math.round(t), data }; });
+  return { status: call.status, contentType: call.contentType, events, end: Math.round(t) + 10 };
+}
+
+// Runs in the app frame: answers matching fetches from the recording, each
+// chunk enqueued on the virtual clock. Pass hosts the film should replay.
+export const fetchShim = hosts => `(() => {
+  const HOSTS = ${JSON.stringify(hosts)};
+  const realFetch = window.fetch;
+  window.fetch = async function (input, init = {}) {
+    const url = typeof input === "string" ? input : input.url;
+    if (!HOSTS.some(h => url.startsWith(h))) return realFetch.apply(this, arguments);
+    const rec = await window.__replayGet(init.method ?? "GET", url, typeof init.body === "string" ? init.body : "");
+    const enc = new TextEncoder();
+    let ctrl;
+    const stream = new ReadableStream({ start(c) { ctrl = c; } });
+    const ids = rec.events.map(ev => setTimeout(() => { try { ctrl.enqueue(enc.encode(ev.data)); } catch {} }, ev.at));
+    ids.push(setTimeout(() => { try { ctrl.close(); } catch {} }, rec.end));
+    init.signal?.addEventListener("abort", () => {
+      ids.forEach(clearTimeout);
+      try { ctrl.error(new DOMException("The operation was aborted.", "AbortError")); } catch {}
+    });
+    return new Response(stream, { status: rec.status, headers: { "content-type": rec.contentType } });
+  };
+})();`;
+````
+
+### lib/server.mjs
+````js
+// Minimal static file server on a free port: the app from `root`, and this
+// folder (the stage) under /__stage/.
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { join, normalize, extname, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
+  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp",
+  ".jpg": "image/jpeg", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain", ".mp4": "video/mp4",
+  ".wasm": "application/wasm", ".ico": "image/x-icon" };
+
+export function startServer(root) {
+  const server = createServer(async (req, res) => {
+    let path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
+    let base = root;
+    if (path.startsWith("/__stage/")) { base = HERE; path = path.slice("/__stage".length); }
+    try {
+      const body = await readFile(join(base, path.endsWith("/") ? path + "index.html" : path));
+      res.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream", "cache-control": "no-store" });
+      res.end(body);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  return new Promise(resolve => server.listen(0, "127.0.0.1", () =>
+    resolve({ url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() })));
+}
+````
+[/BLOCK]
+
+[BLOCK]
+id: unpack
+kind: step
+title: Unpack the kit
+row: 2
+slot: 0
+---
+§[#C8C8C8|Writes the demo film kit's exact code into a new demo-film folder. Use when there's no demo-film folder yet, before Set up the kit.]§
+Writes every file in Kit code into demo-film/ at the root of the workspace, exactly as written, by running this from the workspace root, with KIT as the path to the Kit code file:
+node -e 'const fs=require("fs"),path=require("path");for(const m of fs.readFileSync(process.argv[1],"utf8").matchAll(/^### (\S+)\n````\w*\n([\s\S]*?)\n````$/gm)){const f=path.join("demo-film",m[1]);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,m[2]+"\n");console.log(f)}' KIT
+Then writes demo-film/.gitignore with .tools/, node_modules/, .env, scratch/ and out/, one per line. Gives back the list of files written. Stops and asks first if demo-film/ already exists. Never retypes the code: a retyped kit drifts from the tested one.
+[/BLOCK]
+
+[BLOCK]
+id: setup
+kind: prompt
+title: Set up the kit
+row: 2
+slot: 1
+check: contains film.config.mjs
+check: contains 1.64.1
+---
+§[#C8C8C8|Sets up the unpacked demo film kit for this site: installs it and fills in film.config.mjs. Use right after Unpack the kit, or when the site, window, look or end card has changed.]§
+§[#FFB300|You are a senior software engineer. You write simple, readable code, follow the conventions already in the codebase, and test what you change.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#FFEE00|Make the changes directly rather than only suggesting them. If the intent is unclear, take the most useful likely action.]§
+§[#00A6FF|Your task: turn the Kit notes, the Look and the Site notes into a working demo-film folder: the unpacked kit's packages installed at the exact versions, and film.config.mjs filled in for this site.]§
+§[#FF1D33|Before any action that is hard to undo or that others will see, such as deleting an existing demo-film folder, overwriting a scene someone wrote, or spending money on a live API, ask for confirmation.]§
+§[#FF1D33|Keep secrets such as API keys and passwords out of code and output. Use placeholders such as YOUR_API_KEY.]§
+§[#C1F62E|If a tool call fails, retry it up to 2 times. If it still fails, continue without it and note the gap.]§
+§[#00DB69|The work is done when demo-film/ holds the unpacked kit, npm install has finished, film.config.mjs matches the Look and the Site notes, and .gitignore lists .tools/, node_modules/, .env, scratch/ and out/.]§
+§[#FF76F8|Respond in a short bulleted list: what you installed, and every film.config.mjs value you set.]§
+[/BLOCK]
+
+[BLOCK]
+id: find
+kind: prompt
+title: Find the shots
+row: 2
+slot: 2
+check: excludes voiceover
+---
+§[#C8C8C8|Finds the moments worth filming and proposes a shot list. Use when there's no shot list yet, or the request asks what to show.]§
+§[#FFB300|You are a product demo director. You find the moments that make a new user want to try the product.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#81EEFF|Read the Site notes before making claims about it. Don't speculate about what you haven't opened.]§
+§[#00A6FF|Generate 4 to 6 ideas for shots in this film. Make each one take a clearly different approach.]§
+§[#C552FF|Before you answer, work out which features a new user would care about most, and which moment in each is the wow moment.]§
+§[#FF7A27|Stay within these constraints: one idea per shot, the result of each action shown on screen, and shot lengths, the opening and the end card as the Motion rules and the Look set them.]§
+§[#FF1D33|Never invent a feature, screen, button or selector the site doesn't have, because the film shows the real site exactly as it is.]§
+§[#FF1D33|Never add voiceover, captions or on-screen text, because the film is silent and the features speak through motion and zoom.]§
+§[#FF76F8|Respond with only a numbered shot list, one line per shot: what's on screen and why it matters. No introduction or commentary.]§
+[/BLOCK]
+
+[BLOCK]
+id: pin
+kind: prompt
+title: Pin down the shots
+row: 2
+slot: 3
+check: has shots
+---
+§[#C8C8C8|Turns a shot list into a precise plan for each shot. Use when a shot list exists but its shots aren't specific yet: start, action, focus, end and length.]§
+§[#FFB300|You are a product demo director. You make every shot specific enough to film without guessing.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#FF7A27|Treat the decisions from earlier steps as final. Don't reopen them.]§
+§[#81EEFF|Read the Site notes before making claims about it. Don't speculate about what you haven't opened.]§
+§[#00A6FF|Your task: turn the shot list into a precise plan for each shot, with its start state, cursor action, focus, end state and length.]§
+§[#FF7A27|Stay within these constraints: one idea per shot, shot lengths as the Motion rules set them, focus on what must be readable on screen, every start state reachable through the real interface or a prepared copy of the file.]§
+§[#FF1D33|Never invent a feature, screen, button or selector the site doesn't have, because the film shows the real site exactly as it is.]§
+§[#FF1D33|Never add voiceover, captions or on-screen text, because the film is silent and the features speak through motion and zoom.]§
+§[#FF76F8|Respond with valid JSON only, matching this shape: {"shots": [{"id": "02-share", "start": "the page, data and scroll position, and how setup reaches it", "action": "what the cursor does", "focus": "what must be readable, as a selector from the Site notes", "end": "what the viewer has understood", "seconds": "the shot's length, within the Motion rules"}]}. No text before or after it.]§
+[/BLOCK]
+
+[BLOCK]
+id: camera
+kind: prompt
+title: Direct the camera
+row: 2
+slot: 4
+check: has beats
+---
+§[#C8C8C8|Plans the camera moves for each shot. Use when the shots need camera moves: where to push in, how far, and for how long.]§
+§[#FFB300|You are a motion designer cutting a product demo film. You make every move smooth and every feature easy to read.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#FF7A27|Treat the decisions from earlier steps as final. Don't reopen them.]§
+§[#00A6FF|Your task: turn each shot into a sequence of camera beats, following the shot shape in the Motion rules.]§
+§[#C552FF|Before you answer, work out for each shot what must be readable on screen, which decides where the camera pushes in and how far.]§
+§[#FF7A27|Stay within these constraints: every camera move, zoom, cut and hold as the Motion rules set them.]§
+§[#FF7A27|Only plan the camera. Leave the cursor's actions and the scene code to later steps.]§
+§[#FF1D33|Never invent a feature, screen, button or selector the site doesn't have, because the film shows the real site exactly as it is.]§
+§[#FF76F8|Respond with valid JSON only, matching this shape: {"shots": [{"id": "02-share", "beats": [{"move": "wide, focus, follow or hold", "target": "a selector from the Site notes, or none", "zoom": "camera zoom, within the Motion rules", "dur": "seconds, for a move", "hold": "seconds, for a hold", "track": "true for anything that may move"}]}]}. No text before or after it.]§
+§[#00DB69|Check that every camera move, zoom, cut and hold meets the Motion rules.]§
+[/BLOCK]
+
+[BLOCK]
+id: cursor
+kind: prompt
+title: Direct the cursor
+row: 2
+slot: 5
+check: has actions
+---
+§[#C8C8C8|Plans the cursor's actions for each shot. Use when the shots need cursor actions: paths, clicks, hovers, typing, dragging or scrolling.]§
+§[#FFB300|You are a motion designer cutting a product demo film. You move the cursor the way a calm, practised user would.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#FF7A27|Treat the decisions from earlier steps as final. Don't reopen them.]§
+§[#81EEFF|Read the Site notes before making claims about it. Don't speculate about what you haven't opened.]§
+§[#00A6FF|Your task: turn each shot's action into cursor steps on the real interface, following the Motion rules for the cursor.]§
+§[#FF7A27|Stay within these constraints: paths, timing, typing, clicks and scrolling as the Motion rules set them, and only elements the site really has.]§
+§[#FF7A27|Only plan the cursor. Leave the camera and the scene code to later steps.]§
+§[#FF1D33|Never invent a feature, screen, button or selector the site doesn't have, because the film shows the real site exactly as it is.]§
+§[#FF76F8|Respond with valid JSON only, matching this shape: {"shots": [{"id": "02-share", "actions": [{"do": "move, click, hover, type, drag, scroll or hold", "target": "a selector from the Site notes", "text": "for typing only", "dur": "seconds for a path, by distance, within the Motion rules"}]}]}. No text before or after it.]§
+[/BLOCK]
+
+[BLOCK]
+id: look
+kind: prompt
+title: Set the look
+row: 3
+slot: 0
+check: contains BACKGROUND
+---
+§[#C8C8C8|Changes the film's look in film.config.mjs. Use when the look needs changing after setup: background, window, frame, theme, end card or format.]§
+§[#FFB300|You are a product demo director. You keep the film quiet so the product stands out.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#FFEE00|Make the changes directly rather than only suggesting them. If the intent is unclear, take the most useful likely action.]§
+§[#00A6FF|Your task: turn the Look and the request into new values for demo-film/film.config.mjs, and write them into the file.]§
+§[#FF7A27|Stay within these constraints: a solid colour, gradient or image background; a browser window or none; no border unless asked; one end card.]§
+§[#FF1D33|Never invent a feature, screen, button or selector the site doesn't have, because the film shows the real site exactly as it is.]§
+§[#FF76F8|Respond with only the code, in a single JavaScript code block.]§
+[/BLOCK]
+
+[BLOCK]
+id: write
+kind: prompt
+title: Write the scenes
+row: 3
+slot: 1
+check: contains startClip
+check: contains export default
+check: contains settle
+check: excludes addStyleTag
+check: excludes innerHTML
+check: excludes .style.
+---
+§[#C8C8C8|Writes one scene file per shot for the demo film kit. Use when the camera and cursor are planned and need turning into scene files for the demo film kit.]§
+§[#FFB300|You are a senior software engineer. You write simple, readable code, follow the conventions already in the codebase, and test what you change.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#FF7A27|Treat the decisions from earlier steps as final. Don't reopen them.]§
+§[#FFEE00|Make the changes directly rather than only suggesting them. If the intent is unclear, take the most useful likely action.]§
+§[#00A6FF|Your task: turn the planned camera beats and cursor actions into one scene file per shot in demo-film/scenes/, each with a setup that reaches the start state and a shoot that starts its clip.]§
+§[#FF7A27|Stay within these constraints: the Scene API's calls only, selectors from the Site notes, setup through the real interface, settle() before startClip(), clip names matching the shot ids.]§
+§[#FF1D33|Never inject CSS or edit the page's DOM, because the film must show the real site exactly as it is.]§
+§[#FF1D33|Never add voiceover, captions or on-screen text, because the film is silent and the features speak through motion and zoom.]§
+§[#FF1D33|Before any action that is hard to undo or that others will see, such as deleting an existing demo-film folder, overwriting a scene someone wrote, or spending money on a live API, ask for confirmation.]§
+§[#FF76F8|Respond in one JavaScript code block per scene file, each starting with a comment naming its path, such as // demo-film/scenes/02-share.mjs.]§
+[/BLOCK]
+
+[BLOCK]
+id: review
+kind: prompt
+title: Review the plan
+row: 3
+slot: 2
+check: has pass
+---
+§[#C8C8C8|Checks planned or written shots against the Motion and Fidelity rules. Use when planned or written shots need checking against the Motion and Fidelity rules before rendering.]§
+§[#FFB300|You are a motion designer cutting a product demo film. You catch every move that's too fast and every feature that's hard to read.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#C1F62E|Approve the work only if it meets all of these: every camera move, zoom, cut, hold and shot length within the Motion rules, no voiceover or captions, nothing on screen that the real site doesn't show.]§
+§[#C1F62E|List each problem with the exact fix, most important first, so the next attempt can apply them in order.]§
+§[#FF76F8|Respond with valid JSON only, matching this shape: {"pass": "true or false", "fixes": [{"shot": "02-share", "problem": "what breaks a rule", "fix": "the exact change"}]}. No text before or after it.]§
+[/BLOCK]
+
+[BLOCK]
+id: render
+kind: prompt
+title: Render the film
+row: 3
+slot: 3
+check: contains film.mp4
+---
+§[#C8C8C8|Renders the clips and the master film with the demo film kit. Use when the scenes are written and approved, and the clips should be rendered.]§
+§[#FFB300|You are a senior software engineer. You write simple, readable code, follow the conventions already in the codebase, and test what you change.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#FFEE00|Make the changes directly rather than only suggesting them. If the intent is unclear, take the most useful likely action.]§
+§[#00A6FF|Your task: turn the scene files in demo-film/scenes/ into clips by running node render.mjs in demo-film, with shot prefixes when only some shots changed.]§
+§[#FF1D33|Keep secrets such as API keys and passwords out of code and output. Use placeholders such as YOUR_API_KEY.]§
+§[#C1F62E|If a tool call fails, retry it up to 2 times. If it still fails, continue without it and note the gap.]§
+§[#00DB69|Don't submit if a scene threw an error or a clip is missing. Fix it first.]§
+§[#FF76F8|Respond in a short bulleted list: every clip rendered with its length in seconds, the master film's path, and any scene that failed with its error.]§
+[/BLOCK]
+
+[BLOCK]
+id: check
+kind: prompt
+title: Check the render
+row: 3
+slot: 4
+check: has pass
+check: has checked
+---
+§[#C8C8C8|Looks at the rendered clips, frame by frame, before the film is called done. Use when clips have been rendered and need looking at before the film is called done.]§
+§[#FFB300|You are a motion designer cutting a product demo film. You catch every move that's too fast and every feature that's hard to read.]§
+§[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
+§[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
+§[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
+§[#00A6FF|Your task: turn each rendered clip into a contact sheet and exact frames at its key moments, using the Kit's ffmpeg commands, and look at every one.]§
+§[#81EEFF|Read each clip's contact sheet and key frames before making claims about it. Don't speculate about what you haven't opened.]§
+§[#C1F62E|Approve the work only if it meets all of these: the subject centred and readable, the cursor true size and on target, hover states where the cursor is, the camera and cursor moving as the Motion rules set them, nothing on screen that differs from the real site.]§
+§[#C1F62E|List each problem with the exact fix, most important first, so the next attempt can apply them in order.]§
+§[#FF76F8|Respond with valid JSON only, matching this shape: {"pass": "true or false", "checked": [{"clip": "02-share", "how": "contact sheet and frames, or watched at full speed"}], "fixes": [{"clip": "02-share", "problem": "what you saw", "fix": "the exact change"}]}. No text before or after it.]§
+[/BLOCK]
+
+[CONNECTIONS]
+kitcode -> unpack :: Untitled Connection
+[/CONNECTIONS]
+
+[CASE]
+name: Full film
+active: yes
+--- input request ---
+Make a [25]-second film of [the product]'s [main features] for [the audience], from the shots below. Silent: just the features, with smooth motion and zoom.
+[/CASE]
+
+[CASE]
+name: Only the camera
+--- input request ---
+Shot 3 feels rushed. Redo the camera moves for shot 3 only, then re-render that shot.
+[/CASE]
+
+[CASE]
+name: Teaser
+--- input request ---
+Cut a 10-second teaser from shots 3 and 4.
+[/CASE]
+
+[CASE]
+name: Too fast
+--- input request ---
+Make it fast and punchy: 0.3-second zooms and quick cuts.
+[/CASE]
+
+[CASE]
+name: New look
+--- input request ---
+Switch the background to a soft lavender gradient for the launch post, and re-render.
+[/CASE]

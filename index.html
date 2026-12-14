@@ -6,7 +6,6 @@
     <title>DocuBlock</title>
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAY0lEQVR4nO3XsQoAIQwD0CT//891Oijl5BYvLsmkVsgDJ4mRqqp5djIk2fdylr91aDdwIeQunwjeKO/R95UAAggggAACCCCAAAII4GfA/Ks5Q5J6FjfKgfYETkTv0m7gKAeABQOcIEOD5lBpAAAAAElFTkSuQmCC">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://use.typekit.net/mlj2pjm.css">
 </head>
 <body>
     <div id="mobile-block">
@@ -18,11 +17,128 @@
     <div id="welcome-overlay">
         <div id="welcome-card">
             <h3>Welcome to DocuBlock!</h3>
-            <div id="intro"><video src="video.mp4" autoplay loop muted playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" style="pointer-events:none;width:100%;height:100%;object-fit:cover;display:block;border-radius:6px;"></video></div>
-            <h6 id="welcome-body">Build and connect prompt blocks into intricate LLM pipelines. Drag phrases from the library into your blocks, link them together with labeled connections, and export your pipeline when it's ready.</h6>
+            <div id="intro"><video src="intro.mp4"autoplay loop muted playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" style="pointer-events:none;width:100%;height:100%;object-fit:cover;display:block;border-radius:6px;"></video></div>
+            <h6 id="welcome-body">Plan an AI feature as a set of connected blocks, one per step. Drag phrases from the library into each block to say what that step is told, connect the blocks, then run them, test them and hand them on to whoever builds it.</h6>
             <button id="welcome-start">
                 <span class="export-label">Get started</span>
             </button>
+        </div>
+    </div>
+    <div id="settings-overlay" class="modal-overlay" hidden>
+        <div id="settings-card" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+            <div class="modal-header">
+                <h3 id="settings-heading">Settings</h3>
+                <button id="settings-close" class="delete-btn" aria-label="Close settings">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                        <line x1="1" y1="1" x2="9" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="9" y1="1" x2="1" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="field">
+                <h6>Model provider</h6>
+                <div class="segmented" role="radiogroup" aria-label="Model provider">
+                    <button role="radio" data-provider="claude"><span class="export-label">Claude API</span></button>
+                    <button role="radio" data-provider="local"><span class="export-label">Local model</span></button>
+                </div>
+            </div>
+
+            <div class="provider-fields" data-for="claude">
+                <label class="field">
+                    <h6>API key</h6>
+                    <input id="set-claude-key" class="text-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+                    <h6 class="field-note">Stored only in this browser and sent straight to Anthropic. Get one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>.</h6>
+                </label>
+                <label class="field">
+                    <h6>Model</h6>
+                    <select id="set-claude-model" class="text-input"></select>
+                </label>
+
+                <div class="settings-section">
+                    <h6 class="section-title">Thinking</h6>
+                    <div class="field">
+                        <div class="segmented" role="radiogroup" aria-label="Thinking">
+                            <button role="radio" data-setting="thinking" data-value="adaptive"><span class="export-label">Adaptive</span></button>
+                            <button role="radio" data-setting="thinking" data-value="off"><span class="export-label">Off</span></button>
+                        </div>
+                        <h6 class="field-note" id="note-thinking"></h6>
+                    </div>
+                    <div class="field">
+                        <h6>Effort</h6>
+                        <div class="segmented" role="radiogroup" aria-label="Effort">
+                            <button role="radio" data-setting="effort" data-value="low"><span class="export-label">Low</span></button>
+                            <button role="radio" data-setting="effort" data-value="medium"><span class="export-label">Medium</span></button>
+                            <button role="radio" data-setting="effort" data-value="high"><span class="export-label">High</span></button>
+                            <button role="radio" data-setting="effort" data-value="xhigh"><span class="export-label">Extra high</span></button>
+                            <button role="radio" data-setting="effort" data-value="max"><span class="export-label">Max</span></button>
+                        </div>
+                        <h6 class="field-note" id="note-effort"></h6>
+                    </div>
+                    <div class="field">
+                        <h6>Show in each step</h6>
+                        <div class="segmented" role="radiogroup" aria-label="Reasoning shown in each step">
+                            <button role="radio" data-setting="display" data-value="summarized"><span class="export-label">Reasoning summary</span></button>
+                            <button role="radio" data-setting="display" data-value="updates"><span class="export-label">Progress notes</span></button>
+                            <button role="radio" data-setting="display" data-value="omitted"><span class="export-label">Hidden</span></button>
+                        </div>
+                        <h6 class="field-note" id="note-display"></h6>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h6 class="section-title">Output</h6>
+                    <label class="field field-inline">
+                        <h6>Max output tokens per call</h6>
+                        <input id="set-max-tokens" class="text-input input-number" type="number" min="256" max="128000" step="1000">
+                    </label>
+                    <h6 class="field-note">The most one model call may write, thinking included. Up to 128,000. If a step hits it, its pill says the answer may be cut off.</h6>
+                </div>
+            </div>
+
+            <div class="provider-fields" data-for="local">
+                <label class="field">
+                    <h6>Server URL (OpenAI-compatible)</h6>
+                    <input id="set-local-url" class="text-input" type="url" spellcheck="false" placeholder="http://localhost:11434/v1">
+                    <h6 class="field-note">Ollama, LM Studio or llama.cpp. For Ollama, start it with OLLAMA_ORIGINS="*" so this page can connect.</h6>
+                </label>
+                <label class="field">
+                    <h6>Model</h6>
+                    <input id="set-local-model" class="text-input" list="local-model-list" spellcheck="false" placeholder="Test the connection to list models">
+                    <datalist id="local-model-list"></datalist>
+                </label>
+
+                <div class="settings-section">
+                    <h6 class="section-title">Model properties</h6>
+                    <div class="field">
+                        <h6>Reasoning effort</h6>
+                        <div class="segmented" role="radiogroup" aria-label="Reasoning effort">
+                            <button role="radio" data-setting="localReasoning" data-value=""><span class="export-label">Model default</span></button>
+                            <button role="radio" data-setting="localReasoning" data-value="off"><span class="export-label">Off</span></button>
+                            <button role="radio" data-setting="localReasoning" data-value="low"><span class="export-label">Low</span></button>
+                            <button role="radio" data-setting="localReasoning" data-value="medium"><span class="export-label">Medium</span></button>
+                            <button role="radio" data-setting="localReasoning" data-value="high"><span class="export-label">High</span></button>
+                        </div>
+                        <h6 class="field-note" id="note-local-reasoning"></h6>
+                    </div>
+                    <div class="field-row">
+                        <label class="field">
+                            <h6>Temperature</h6>
+                            <input id="set-local-temperature" class="text-input input-number" type="number" min="0" max="2" step="0.1" placeholder="Model default">
+                        </label>
+                        <label class="field">
+                            <h6>Max output tokens</h6>
+                            <input id="set-local-max-tokens" class="text-input input-number" type="number" min="256" max="128000" step="256" placeholder="Model default">
+                        </label>
+                    </div>
+                    <h6 class="field-note">Leave empty to use the model's defaults. Lower temperature gives steadier, more repeatable answers; higher gives more varied ones.</h6>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <h6 id="settings-test-status" role="status"></h6>
+                <button id="settings-test" class="pill-btn"><span class="export-label">Test connection</span></button>
+            </div>
         </div>
     </div>
     <div id="container">
@@ -36,7 +152,7 @@
             </div>
             <div id="nav">
                 <h6 class="white-background">
-                    <a href="#">Documentation</a>
+                    <a href="Documentation/index.html">Documentation</a>
                 </h6>
             </div>
         </div>
@@ -96,12 +212,67 @@
                 <span class="export-label">Export</span>
             </button>
         </div>
+        <div id="run-controls">
+            <button id="case-btn" aria-haspopup="menu" title="Test cases: saved inputs to run the pipeline on">
+                <span class="export-label">Cases</span>
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 3 4 5.5 6.5 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="run-btn" aria-label="Run the whole pipeline">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M2 1.2v7.6L8.6 5z" fill="currentColor"/>
+                </svg>
+                <span class="export-label">Run</span>
+            </button>
+            <button id="step-btn" aria-label="Run the next block, then pause">
+                <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
+                    <path d="M1.5 1.2v7.6L7 5z" fill="currentColor"/>
+                    <line x1="9" y1="1.5" x2="9" y2="8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="export-label">Step</span>
+            </button>
+            <button id="stop-btn" aria-label="Stop the run" disabled>
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                    <rect x="1" y="1" width="7" height="7" rx="1" fill="currentColor"/>
+                </svg>
+                <span class="export-label">Stop</span>
+            </button>
+            <button id="settings-btn" aria-haspopup="dialog">
+                <span id="settings-status-dot"></span>
+                <span id="settings-model-label" class="export-label">Settings</span>
+            </button>
+            <span id="run-status" class="export-label" aria-live="polite"></span>
+        </div>
         <input type="file" id="import-file-input" accept=".txt" style="display:none;">
         <div id="footer">
             <h6 class="white-background">© 2026 Sagar Subramaniam</h6>
         </div>
     </div>
-    <script src="prompt_manager.js"></script>
+    <script src="vendor/marked.umd.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="menu.js"></script>
+    <script src="blanks.js"></script>
+    <script src="canvas/setup.js"></script>
+    <script src="canvas/layout.js"></script>
+    <script src="canvas/render.js"></script>
+    <script src="canvas/blocks.js"></script>
+    <script src="canvas/editing.js"></script>
+    <script src="canvas/arrows.js"></script>
+    <script src="canvas/contracts.js"></script>
+    <script src="canvas/connecting.js"></script>
+    <script src="canvas/zoom.js"></script>
+    <script src="canvas/library.js"></script>
+    <script src="canvas/graph.js"></script>
+    <script src="canvas/storage.js"></script>
+    <script src="canvas/exchange.js"></script>
+    <script src="canvas/boot.js"></script>
+    <script type="module" src="settings.js"></script>
+    <script type="module" src="run-controls.js"></script>
+    <script type="module" src="trace.js"></script>
+    <script type="module" src="cases.js"></script>
+    <script type="module" src="brief.js"></script>
+    <script type="module" src="skeleton.js"></script>
+    <script type="module" src="workspace.js"></script>
+    <script type="module" src="skills.js"></script>
     <script>
         function dismissWelcome() {
             const overlay = document.getElementById("welcome-overlay");

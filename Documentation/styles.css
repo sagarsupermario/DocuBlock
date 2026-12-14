@@ -1,0 +1,456 @@
+/* Layout: fixed section index in the left 20%, a 60% reading column centred on the page.
+   Single light theme on white, by request. Motion borrowed from DocuBlock's own UI. */
+:root {
+  /* Type matches the DocuBlock app: 14px body (the pills' markdown), 16px titles
+     at weight 500 (its h3), and 12px labels with 0.5px tracking (its h6). */
+  --size: 14px;
+  --title: 16px;
+  --label: 12px;
+  --label-track: 0.5px;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font);
+  --mono: var(--font);   /* one typeface everywhere: Helvetica Neue */
+
+  --bg: #ffffff;
+  --ink: #000000;
+  --muted: #9F9F9F;
+  --faint: #bfbfbf;
+  --surface: #eeeeee;
+  --surface-strong: #e3e3e3;
+  --rule: #e6e6e6;
+  --focus: #00a6ff;
+
+  --ease: 0.15s ease;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --sidebar-w: 20vw;
+  --column-w: 38vw;
+  --radius-figure: 16px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 48px);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  padding: 32px 24px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  font-size: var(--size);
+  line-height: 1.5;
+}
+
+/* ── Header: same size and position as the DocuBlock app ── */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: calc(48px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 24px 0;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.logo-square {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex: none;
+  animation: logoColorCycle 14s var(--spring) infinite;
+}
+
+.header-link {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--faint);
+  text-decoration: underline;
+  transition: color var(--ease);
+}
+.header-link:hover { color: var(--ink); }
+
+@keyframes logoColorCycle {
+  0%    { background-color: #FF5096; }
+  7.14% { background-color: #FF1D33; }
+  14.3% { background-color: #FF5922; }
+  21.4% { background-color: #FF7A27; }
+  28.6% { background-color: #FFB300; }
+  35.7% { background-color: #FFEE00; }
+  42.9% { background-color: #C1F62E; }
+  50.0% { background-color: #00DB69; }
+  57.1% { background-color: #00E4D9; }
+  64.3% { background-color: #81EEFF; }
+  71.4% { background-color: #00A6FF; }
+  78.6% { background-color: #7758FF; }
+  85.7% { background-color: #C552FF; }
+  92.9% { background-color: #FF76F8; }
+  100%  { background-color: #FF5096; }
+}
+
+.toc { display: flex; flex-direction: column; }
+.toc-group { margin: 0 0 1em; }
+.toc-group:last-child { margin-bottom: 0; }
+
+.toc-label {
+  font-size: var(--size);
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color var(--ease);
+}
+.toc a:hover { color: var(--ink); }
+.toc a.is-active { color: var(--ink); }
+
+.toc a.is-active .toc a.is-active .toc-dot { transform: scale(1); }
+
+@keyframes chipEnter {
+  from { opacity: 0; filter: blur(4px); transform: translateY(8px); }
+  to   { opacity: 1; filter: blur(0);   transform: translateY(0); }
+}
+
+/* ── Reading column ──────────────────────────────────── */
+.page {
+  width: var(--column-w);
+  margin-inline: auto;
+  padding-block: 128px 160px;
+}
+
+.section { padding-block: 56px 8px; }
+.section:first-child { padding-top: 0; }
+
+.eyebrow {
+  font-size: var(--label);
+  letter-spacing: var(--label-track);
+  color: var(--muted);
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; text-wrap: balance; margin: 0; }
+
+h1 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: var(--size);
+  line-height: 1.5;
+  margin: 32px 0 8px;
+}
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+strong { font-weight: 600; }
+
+.lede { font-size: var(--size); margin-top: 8px; }
+
+ul.plain { margin: 0 0 1em; padding-left: 1.1em; }
+ul.plain li { margin-bottom: 0.4em; }
+ol.steps { margin: 0 0 1em; padding-left: 1.4em; }
+ol.steps li { margin-bottom: 0.6em; padding-left: 0.2em; }
+ol.steps b { font-weight: 500; }
+
+code {
+  font-family: var(--mono);
+  font-size: var(--label);
+  background: var(--surface);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.note {
+  display: inline;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 1px 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+p.note-block { color: var(--muted); }
+p.note-block span {
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 1px 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 56px 0 0; }
+
+/* Hero meta + link */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: 0.05px;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  transition: transform var(--ease), background-color var(--ease);
+}
+.pill:hover { transform: scale(0.97); }
+.pill svg { flex: none; }
+
+/* ── Figures: rounded blank space for diagrams ───────── */
+figure { margin: 32px 0 36px; }
+
+.frame {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-figure);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.frame.tall { aspect-ratio: 4 / 3; }
+.frame.wide { aspect-ratio: 21 / 9; }
+/* A vertical clip: narrow and centred, so it isn't taller than the screen. */
+.frame.vertical { aspect-ratio: 9 / 16; max-width: 400px; margin: 0 auto; }
+
+.frame img, .frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.frame-tag {
+  font-size: var(--label);
+  letter-spacing: var(--label-track);
+  color: var(--faint);
+}
+
+figcaption {
+  font-size: var(--label);
+  letter-spacing: var(--label-track);
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+}
+figcaption b { color: var(--muted); font-weight: 400; flex: none; }
+
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 32px 0 12px;
+}
+.figure-row .frame { aspect-ratio: 3 / 4; }
+.figure-row + figcaption { margin-bottom: 36px; }
+
+/* ── Prompt viewer: click a model, read its annotated system prompt ── */
+.prompt-viewer {
+  margin: 32px 0 4px;
+  border-radius: var(--radius-figure);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.prompt-viewer-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px;
+  background: var(--surface-strong);
+}
+
+.prompt-tab {
+  font: inherit;
+  font-family: var(--font);
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: 0.05px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.prompt-tab:hover { color: var(--ink); }
+.prompt-tab.is-active { background: var(--bg); color: var(--ink); }
+
+.prompt-viewer-body { padding: 18px 20px 26px; }
+
+.annotated-prompt { margin: 0; line-height: 1.7; font-size: var(--title); }
+.annotated-prompt mark {
+  background: var(--c);
+  color: #000;
+  border-radius: 4px;
+  padding: 5px 6px;
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tag-role        { --c: #FFB300; }
+.tag-context     { --c: #7758FF; }
+.tag-constraint  { --c: #FF1D33; }
+.tag-conditional { --c: #00E4D9; }
+.tag-multistep   { --c: #C1F62E; }
+.tag-examples    { --c: #FF5096; }
+.tag-formatting  { --c: #FF76F8; }
+.tag-tone        { --c: #00A6FF; }
+
+/* A whole prompt, word for word: its own line breaks, scrolling inside the
+   viewer. Each sentence takes its DocuBlock phrase category's color; the
+   prompt's section tags stay plain. */
+.annotated-prompt--full { white-space: pre-wrap; max-height: 560px; overflow-y: auto; }
+.annotated-prompt .prompt-xml { color: var(--faint); }
+.cat-input       { --c: #FF5096; }
+.cat-context     { --c: #7758FF; }
+.cat-persona     { --c: #FFB300; }
+.cat-task        { --c: #00A6FF; }
+.cat-reasoning   { --c: #C552FF; }
+.cat-scope       { --c: #FF7A27; }
+.cat-rule        { --c: #FF1D33; }
+.cat-permission  { --c: #FFEE00; }
+.cat-uncertainty { --c: #81EEFF; }
+.cat-routing     { --c: #00E4D9; }
+.cat-description { --c: #C8C8C8; }
+.cat-loop        { --c: #C1F62E; }
+.cat-output      { --c: #FF76F8; }
+.cat-completion  { --c: #00DB69; }
+
+/* ── Tables ──────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; margin: 24px 0 28px; }
+table { width: 100%; border-collapse: collapse; font-size: var(--size); }
+th, td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 400; font-size: var(--label); letter-spacing: var(--label-track); color: var(--muted); }
+td:first-child { font-weight: 500; white-space: nowrap; }
+
+/* ── Phrase library: DocuBlock's colored chips ───────── */
+.library {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 24px 0 12px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: var(--radius-figure);
+}
+
+.chip {
+  --c: #ccc;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--c);
+  color: #000;
+  font-size: var(--size);
+  line-height: 1.4;
+  transition: filter var(--ease), transform var(--ease);
+}
+.chip:hover { filter: brightness(1.08); transform: scale(0.98) rotate(-2.5deg); }
+.chip-name { font-weight: 500; }
+.chip-q { grid-column: 1 / 3; opacity: 0.72; }
+.chip-n {
+  grid-row: 1 / 3;
+  grid-column: 3;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--label);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.library-caption { font-size: var(--label); letter-spacing: var(--label-track); line-height: 1.6; color: var(--muted); margin: 0 0 28px; }
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  height: 32px;
+  margin: 0;
+  padding: 5px 24px;
+  padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  background-color: var(--bg);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .logo-square { animation: none; background: #FF5096; }
+  .chip:hover, .pill:hover { transform: none; }
+}
+
+/* ── Narrow screens: the section index goes away ────── */
+@media (max-width: 960px) {
+  :root { --column-w: 100%; }
+  .sidebar { display: none; }
+  .header { padding-inline: 16px; }
+  .page { padding: 96px 16px 120px; }
+  .footer { padding-inline: 16px; }
+}
+
+@media (max-width: 560px) {
+  .library { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+  .figure-row { grid-template-columns: minmax(0, 1fr); }
+}
