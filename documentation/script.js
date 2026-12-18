@@ -55,23 +55,25 @@
     });
   }
 
-  // Demo clips: play only while on screen. With reduced motion, show the
-  // poster and controls instead of autoplaying.
+  // Demo clips: no controls, always looping, playing only while on screen.
+  // With reduced motion they rest on their poster.
   var clips = Array.prototype.slice.call(document.querySelectorAll(".frame video"));
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (clips.length) {
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      clips.forEach(function (v) { v.controls = true; v.preload = "metadata"; });
+  clips.forEach(function (v) {
+    v.controls = false;
+    v.loop = true;
+    v.muted = true;
+    v.disablePictureInPicture = true;
+  });
+  if (clips.length && !reduceMotion) {
+    var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (!("IntersectionObserver" in window)) {
+      clips.forEach(play);
     } else {
       var clipObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          var v = entry.target;
-          if (entry.isIntersecting) {
-            var p = v.play();
-            if (p && p.catch) p.catch(function () { v.controls = true; });
-          } else {
-            v.pause();
-          }
+          if (entry.isIntersecting) play(entry.target);
+          else entry.target.pause();
         });
       }, { threshold: 0.4 });
       clips.forEach(function (v) { clipObserver.observe(v); });

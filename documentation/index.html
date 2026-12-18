@@ -26,7 +26,6 @@
     <div class="toc-group">
       <p class="toc-label">Problem</p>
       <a href="#intro" style="--dot:#FF1D33">A black box<span class="toc-dot"></span></a>
-      <a href="#myth" style="--dot:#FF5922">The myth<span class="toc-dot"></span></a>
       <a href="#technical" style="--dot:#FFB300">How it works<span class="toc-dot"></span></a>
     </div>
     <div class="toc-group">
@@ -37,9 +36,9 @@
     </div>
     <div class="toc-group">
       <p class="toc-label">Impact</p>
-      <a href="#agency" style="--dot:#00A6FF">Poking to designing<span class="toc-dot"></span></a>
+      <a href="#agency" style="--dot:#00A6FF">Black box to process<span class="toc-dot"></span></a>
       <a href="#designers" style="--dot:#7758FF">Why designers<span class="toc-dot"></span></a>
-      <a href="#applications" style="--dot:#C552FF">Applications<span class="toc-dot"></span></a>
+      <a href="#applications" style="--dot:#C552FF">What I built<span class="toc-dot"></span></a>
       <a href="#future" style="--dot:#FF76F8">Bigger picture<span class="toc-dot"></span></a>
     </div>
     <div class="toc-group">
@@ -54,85 +53,52 @@
   <section class="section" id="overview">
     <h1 class="reveal">DocuBlock</h1>
     <p class="eyebrow reveal">Spring 2026</p>
-    <p class="lede reveal">A visual tool that breaks system prompts into blocks you can see, move, connect and edit. I built it because I kept trying to design with language models I didn't understand.</p>
+    <p class="lede reveal">DocuBlock is a design tool for the instructions behind AI models. A system prompt is usually one long block of text. DocuBlock breaks it into small blocks, like a persona, rules, permissions and context, that designers can arrange, connect and edit on a canvas. Once the structure is visible, it's much easier to see why a model responds the way it does, and to change it.</p>
+    <p class="reveal">I started building it while designing digital branding tools with Claude. Working with the model felt like a back-and-forth conversation, slow and linear, rather than a thoughtful, designed process. I kept thinking these tools could be so much more useful as systems than as machines for making things. Designers should bring what we know about culture, craft and storytelling into shaping that process, not just use a model.</p>
 
     <figure class="reveal">
-      <div class="frame"><video src="media/hero-film.mp4" poster="media/hero-film.jpg" muted loop playsinline preload="metadata" aria-label="DocuBlock in use: a new project, a block, a phrase, a renamed project, an arrow, then a run"></video></div>
+      <div class="frame"><video src="media/hero-film.mp4" poster="media/hero-film.jpg" muted loop playsinline preload="metadata" aria-label="DocuBlock in use: a new block, a phrase dragged in, the project named, an arrow drawn, a route chosen, then a run"></video></div>
       <figcaption>A new project, a block and a phrase, a name, an arrow between two steps, then the pipeline running.</figcaption>
     </figure>
-
-    <p class="reveal">What follows is how I got here: why these systems feel so hard to learn, what's actually happening inside them, and what changes when you treat a prompt as a structure instead of a paragraph.</p>
   </section>
 
   <hr>
 
   <!-- 1.1 -->
   <section class="section" id="intro">
-    <p class="eyebrow reveal">Introduction</p>
+    <p class="eyebrow reveal">Problem</p>
     <h2 class="reveal">Designing for a black box</h2>
-    <p class="reveal">I care about interaction design: how a system behaves, why it behaves that way, and how a person learns to predict it. Language models broke all three for me.</p>
-    <p class="note-block reveal"><span>Your story here: what you asked Claude to do, the first result, the small wording change you made, how the next result changed in a way you couldn't explain, and how many rounds it took.</span></p>
-    <p class="reveal">That loop is how most designers I know work with these tools. Change a word, run it again, see what happens. It feels inconsistent because, from where we sit, it is. We can see the input and the output, but not the instructions in between.</p>
+    <p class="reveal">I'm a designer who cares first about storytelling and culture. Typography, interaction and technology are how I articulate, comment on and add to that culture, whether through a tool, a site or a visual identity. I also love systematizing: taking many features and consolidating them into something simple.</p>
+    <p class="reveal">Most of the time I already knew what I wanted to make, so working with AI was a way to build something I'd already pictured. The real value, I realized, wasn't in making things for myself. It was in building for other people: a cohesive solution to their problem.</p>
+    <p class="reveal">In 2025, when I started researching this, almost every interaction I had with language models happened through a chatbot. I wanted to figure out how they could be applied beyond producing text. That's where I hit the wall: I couldn't really control how the model behaved. That was fine when I was making something for myself. It wasn't fine when I was building for someone else.</p>
+    <p class="reveal">My classmates worked the same way: change a word, run it again, see what happens. We could see what went in and what came out, but not the instructions in between.</p>
 
     <figure class="reveal">
-      <div class="frame"><video src="media/design-cycle.mp4" poster="media/design-cycle.jpg" muted loop playsinline preload="none" aria-label="The design cycle: Research, Define, Ideate, Prototype and Test in a circle of arrows. Research to Define stays dark while the later stages fade."></video></div>
-      <figcaption>The design process: research, define, ideate, prototype, test.</figcaption>
+      <div class="frame"><video src="media/design-cycle.mp4" poster="media/design-cycle.jpg" muted loop playsinline preload="none" aria-label="The design cycle: Research, Define, Ideate, Prototype and Test in a circle of arrows. Each arrow draws in turn from Research to Prototype. The arrow toward Test stalls, and Test and its arrows fade away."></video></div>
+      <figcaption>The design process: research, define, ideate, prototype, test. With an LLM as part of the solution, testing is where it breaks down.</figcaption>
     </figure>
-    <p class="reveal">Which left me with a basic question: how am I supposed to design for a system I can't understand?</p>
+    <p class="reveal">As a designer who wanted to build these AI systems, I found it hard to iterate toward a solution where an LLM might be the answer. Testing was the hardest part. Inside a chat window like Claude or ChatGPT, there's no real way to do it. Which left me with a question: how do I design something for other people when I can't control how it behaves, or properly test it?</p>
   </section>
 
   <!-- 1.2 -->
-  <section class="section" id="myth">
-    <p class="eyebrow reveal">Myth</p>
-    <h2 class="reveal">The myth</h2>
-    <p class="reveal">Part of what makes these systems hard to learn is that the people building them benefit from them seeming mysterious.</p>
-    <p class="reveal">AI is usually described by its makers in terms of scale and destiny: superintelligence, the end of work, the most important technology in history. Journalist Karen Hao, in conversation with <a href="https://www.youtube.com/watch?v=e70RT6c01M8" target="_blank" rel="noopener">Hasan Minhaj</a>, describes how that framing works in the industry's favor. In <a href="https://www.newyorker.com/science/annals-of-artificial-intelligence/there-is-no-ai" target="_blank" rel="noopener">the New Yorker</a>, Jaron Lanier argues that calling these tools "intelligence" at all hides what they are: a remix of human-made material.</p>
-    <p class="reveal">The mythology has a lineage. Marc Andreessen's <a href="https://a16z.com/the-techno-optimist-manifesto/" target="_blank" rel="noopener">Techno-Optimist Manifesto</a> (October 2023) names Filippo Tommaso Marinetti, author of the 1909 Futurist Manifesto, as one of its patron saints, and borrows a line from it about technology as a violent assault on the unknown. It also argues that any slowdown in AI development costs lives. <a href="https://www.youtube.com/watch?v=U8dcFhF0Dlk" target="_blank" rel="noopener">Adam Neely</a> traces how Futurism's love of speed and progress for its own sake runs through today's tech culture. <span class="note">Add the specific point from the video.</span></p>
-    <p class="reveal">When speed is the value, understanding is friction. AI was sold as a way to solve problems, and it has created plenty of new ones: <span class="note">pick 2–3, e.g. confident errors, homogenized output, energy use, labor and copyright disputes</span>.</p>
-    <p class="reveal">Designers don't have to accept that pace. Our job is to slow down long enough to ask what a system is for and who it serves. That starts with knowing how it works.</p>
-  </section>
-
-  <!-- 1.3 -->
   <section class="section" id="technical">
-    <p class="eyebrow reveal">Technical context</p>
-    <h2 class="reveal">How it actually works</h2>
-    <p class="reveal">A large language model (LLM) is one narrow kind of AI. AI is the broad field. Machine learning is the part of it where systems learn patterns from data instead of following hand-written rules. Deep learning uses large neural networks to do that. LLMs are deep learning models trained on huge amounts of text to do one thing: predict what comes next.</p>
+    <h2 class="reveal">How it works</h2>
 
     <figure class="reveal">
-      <div class="frame tall"><span class="frame-tag">Figure 1</span></div>
-      <figcaption><b>Fig. 1</b>Where an LLM sits: AI ⊃ machine learning ⊃ deep learning ⊃ LLMs.</figcaption>
+      <div class="frame"><img src="media/claude-system-prompt.jpg" alt="Anthropic's documentation showing the published system prompt for Claude Opus 4.5, dated January 18, 2026, on a Claude orange background" loading="lazy"></div>
+      <figcaption>Claude Opus 4.5's system prompt, published in Anthropic's docs.</figcaption>
     </figure>
 
-    <h3 class="reveal">How a word gets generated</h3>
-    <p class="reveal">An LLM doesn't write sentences. It writes tokens, small chunks of text that are often a word or part of one. At every step, it looks at everything in its context so far and produces a probability for every token it knows. Then one token is picked, added to the context, and the process repeats.</p>
-    <p class="reveal">Those probabilities come from the model's weights: billions of numbers set during training, which encode patterns in the text it was trained on. A setting called temperature controls how often the model picks a less likely token instead of the top one. That's one reason the same prompt can give different answers.</p>
+    <p class="reveal">Every conversation with a chatbot has two layers of instructions. The <b>user prompt</b> is what you type. The <b>system prompt</b> is written by the company or developer. It sits before anything you type and stays there for the whole conversation. Most people never see it, and models are trained to give it more weight than anything you say.</p>
+    <p class="reveal">I found out about system prompts while reading Claude's documentation, where Anthropic publishes theirs. What struck me was how plain they were. The rules shaping the model's behavior were just text, and the decisions in them were ones designers make every day: how something should be phrased, how it should behave, what format it should take, when it should push back.</p>
+    <p class="reveal">That changed how I thought about my branding tools. Instead of hard-coding a tool myself, I could give a model the information it needed to make better decisions from the start.</p>
 
-    <figure class="reveal">
-      <div class="frame"><span class="frame-tag">Figure 2</span></div>
-      <figcaption><b>Fig. 2</b>One step of generation: context in, a probability for each candidate token out, one token sampled.</figcaption>
-    </figure>
-
-    <h3 class="reveal">What it is, and what it isn't</h3>
-    <p class="reveal">The model is predicting likely text, not looking things up or checking its work against the world. Output that reads like reasoning is still produced one predicted token at a time. That's why it can be fluent and wrong in the same sentence, and why small wording changes can shift the result: you changed the context it's predicting from.</p>
-
-    <h3 class="reveal">System prompts and user prompts</h3>
-    <p class="reveal">Every conversation with a chatbot has two kinds of instructions in its context.</p>
-    <ul class="plain reveal">
-      <li><strong>The user prompt</strong> is what you type. You see it, you change it, it applies to that turn.</li>
-      <li><strong>The system prompt</strong> is written by the company or developer. It sits at the start of the context, before anything you type, and stays there for the whole conversation. Most users never see it.</li>
-    </ul>
-    <p class="reveal">Models are trained to give the system prompt more weight than the user's messages. So it sets the defaults for everything: who the model claims to be, its tone, what it refuses, how it formats answers, what tools it uses. When a model feels "inconsistent," a lot of what you're feeling is your prompt pushing against instructions you can't read.</p>
-
-    <figure class="reveal">
-      <div class="frame"><span class="frame-tag">Figure 3</span></div>
-      <figcaption><b>Fig. 3</b>How system and user prompts stack in the model's context, and which one persists.</figcaption>
-    </figure>
-
-    <p class="reveal">That's the design problem. The layer that shapes behavior most is the one designers can't see or touch. Today we work at the user-prompt level, by trial and error. DocuBlock moves us down a level, to the system prompt, and makes it something we can read and build.</p>
+    <p class="reveal">Writing my own was much harder than reading theirs. Starting from a blank text document is difficult, especially when you don't know what to write first. A real AI feature is also usually a workflow, with several prompts sitting alongside code, checks, tools and the environment they run in. As a set of files on my computer, I couldn't see how any of it fit together.</p>
+    <p class="reveal">I wanted a way to see the whole process, and a place to start that wasn't a blank page.</p>
 
     <figure class="reveal">
       <div class="frame wide"><video src="media/llm-layer.mp4" poster="media/llm-layer.jpg" muted loop playsinline preload="none" aria-label="Input, LLM and Output joined by arrows. The first arrow opens and a purple step slides in before the LLM, labelled: Designers can create the rules and systems which govern LLM instruction."></video></div>
-      <figcaption><b>Fig. 4</b>Input, LLM, output. DocuBlock adds a step before the model, where designers write the rules and systems that govern it.</figcaption>
+      <figcaption>Input, LLM, output. DocuBlock adds a step before the model, where designers write the rules and systems that govern it.</figcaption>
     </figure>
   </section>
 
@@ -140,19 +106,18 @@
 
   <!-- 2.1 -->
   <section class="section" id="concept">
-    <p class="eyebrow reveal">Core concept</p>
+    <p class="eyebrow reveal">Design</p>
     <h2 class="reveal">Prompts as blocks</h2>
-    <p class="reveal">The core idea is simple: a system prompt isn't one block of text. It's a set of separate instructions that happen to be written as one.</p>
-    <p class="reveal">A persona is one instruction. A rule about what not to say is another. A step-by-step process is another. Formatting is another. Written as paragraphs, they blur together. Pulled apart, each one can be read, moved, swapped, and tested on its own.</p>
-    <p class="reveal">DocuBlock makes each instruction a color-coded phrase, groups phrases into blocks, and lays blocks out on a canvas as connected steps. The architecture that was hidden in a wall of text becomes something you can see and rearrange.</p>
+    <p class="reveal">DocuBlock is inspired by LEGO and Scratch. A system prompt is usually written as one long piece of text, but inside it are separate instructions: a persona, a rule about what not to say, a step-by-step process, a formatting choice. Written as paragraphs, they blur together. As blocks, each one can be picked up, moved, swapped and tested on its own.</p>
+    <p class="reveal">The phrases came from wanting prompt writing to feel playful. You learn by making, instead of by reading other people's prompts or a guide to prompt engineering. Each phrase belongs to a color-coded category. If you don't know what to write, the categories give you bite-sized pieces you can take in at a glance, drop in, and build from.</p>
   </section>
 
   <!-- 2.2 -->
   <section class="section" id="structure">
-    <p class="eyebrow reveal">Understanding prompts through structure</p>
     <h2 class="reveal">Reading real system prompts</h2>
-    <p class="reveal">Before designing anything, I wanted to know what system prompts actually look like. Several companies have published theirs, or had them leaked, so I took four: Claude (Anthropic), ChatGPT (OpenAI), Perplexity, and Grok (xAI).</p>
-    <p class="reveal">I printed each one and annotated it by hand, marking every instruction by what it was doing rather than what it was about. <span class="note">Add: how long they were, which version of each you used, and what surprised you.</span></p>
+    <p class="reveal">Before designing anything, I wanted to see what real system prompts look like. I gathered sixteen, published or leaked, from chatbots like Claude, ChatGPT, Perplexity and Grok to agent skills and workflows. I printed every one and annotated them by hand, marking each instruction by what it was doing rather than what it was about.</p>
+
+    <p class="reveal">They varied a lot in length, but the instructions were always simple, direct and specific, and organized under headers. Reading them side by side, I saw how much they shape the way people experience these products. Grok's "fun mode" was the clearest example: adding one persona completely changed the model's behavior, and that distinct, opinionated personality drove massive brand awareness.</p>
 
     <div class="prompt-viewer reveal">
       <div class="prompt-viewer-header" role="tablist" aria-label="System prompt by model">
@@ -250,40 +215,49 @@
 </div>
       </div>
     </div>
-    <figcaption class="reveal"><b>Fig. 6</b>Two system prompts, Claude's (Claude Opus 4.5) and Grok's, shown in full, word for word, each sentence in the color of its DocuBlock phrase category; hover a sentence for its name. Click a model to switch.</figcaption>
 
-    <p class="reveal">The same handful of patterns showed up in all four, in different proportions. I grouped them into eight.</p>
+    <p class="reveal">Across the sixteen, the same kinds of instructions kept coming up, in different proportions. They became the 14 categories in DocuBlock's library, and where each one came from says something about the kind of prompt it belongs to.</p>
+    <p class="reveal">The chatbot prompts gave me Persona, Context, Reasoning, Rule, Permission, Uncertainty, Input and Output: who the model is, what it receives, and how it behaves and responds. Agents and workflows added Task, Scope, Routing, Loop and Completion: what a step does, where its result goes and how it knows it's done. Description came from agents. It tells an agent when to use a skill.</p>
 
     <figure class="reveal">
-      <div class="frame"><span class="frame-tag">Figure 7</span></div>
-      <figcaption><b>Fig. 7</b>Eight common prompt patterns.</figcaption>
+      <div class="cats">
+        <p class="cats-from">From chatbots</p>
+        <ul class="cats-list">
+          <li class="cat cat-persona"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M359.67-536.33Q312-584 312-656.67q0-72.66 47.67-120.33 47.66-47.67 120.33-47.67T600.33-777Q648-729.33 648-656.67q0 72.67-47.67 120.34-47.66 47.66-120.33 47.66t-120.33-47.66ZM140-119.67V-240q0-41 19.83-71.67Q179.67-342.33 212-358q68-32.67 134.33-48.67 66.34-16 133.67-16 67.33 0 133.33 16.34 66 16.33 134 48.33 33 15.67 52.84 46.33Q820-281 820-240v120.33H140Zm84-84h512V-240q0-14.33-6.83-25.67Q722.33-277 712.33-282q-61.66-29.67-118.16-43.17T480-338.67q-57.67 0-114.5 13.34Q308.67-312 247.67-282q-10.67 4.67-17.17 16.17-6.5 11.5-6.5 25.83v36.33Zm316-393q24-24 24-60t-24-60q-24-24-60-24t-60 24q-24 24-24 60t24 60q24 24 60 24t60-24Zm-60-60Zm0 453Z"/></svg></span><span class="cat-text"><b>Persona</b>Who is the model being?</span></li>
+          <li class="cat cat-context"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M268.67-98.67v-84h84v84h-84Zm169.66 0v-84h84v84h-84Zm170 0v-84h84v84h-84Zm169 0v-84h84v84h-84Zm0-170v-84h84v84h-84Zm0-169.66v-84h84v84h-84Zm0-170v-84h84v84h-84ZM98.67-98.67v-762.66h762.66v84H182.67v678.66h-84Z"/></svg></span><span class="cat-text"><b>Context</b>What does it know about its situation?</span></li>
+          <li class="cat cat-reasoning"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M485.16-340.33q66.84 0 114.17-43.06 47.34-43.05 47.34-104.28 0-53.66-34.56-91.5Q577.56-617 528.33-617q-44.33 0-74.83 28.33-30.5 28.34-30.5 69.08 0 17.59 6.83 34.26 6.84 16.66 20.17 31l48.33-47q-4.33-3-6.5-7.5-2.16-4.5-2.16-9.84 0-13 10.33-21.83 10.33-8.83 28.33-8.83 21.34 0 37 17.83Q581-513.67 581-486.67q0 33.8-27.17 57.23Q526.67-406 486.33-406q-49.79 0-84.23-39.67-34.43-39.66-34.43-97.72 0-30.61 11.33-58.11t32.67-48.83L363.79-698q-31.12 29.67-47.46 69.52Q300-588.62 300-544.88q0 85.55 53.67 145.05 53.67 59.5 131.49 59.5ZM231.67-71.67v-176.35Q174-301.33 142.83-371.61q-31.16-70.28-31.16-148.15 0-154.32 107.12-261.78Q325.92-889 479.88-889q127.79 0 226.87 75.61 99.07 75.6 129.25 196.06l53 213.66q5.33 20.34-7.12 36.17-12.46 15.83-33.21 15.83H769v116q0 35.5-24.58 59.75-24.59 24.25-59.42 24.25h-76v80h-84v-164h160v-200h109.33l-40-161q-24.33-91-100.5-149.66Q577.67-805 480-805q-118.27 0-201.3 82.5-83.03 82.5-83.03 200.36 0 60.96 25.06 116.39 25.06 55.42 70.94 97.08l24 22.67v214.33h-84Zm263-366.66Z"/></svg></span><span class="cat-text"><b>Reasoning</b>How should it think the problem through?</span></li>
+          <li class="cat cat-rule"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M132-82v-106h514v106H132Zm244-196L128-526l102-104 250 248-104 104Zm282-284L410-812l104-102 248 248-104 104Zm176 430L284-682l74-76 550 550-74 76Z"/></svg></span><span class="cat-text"><b>Rule</b>What must it never do?</span></li>
+          <li class="cat cat-permission"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M138.67-58.67v-260q0-33.72 25.13-58.86 25.14-25.14 58.87-25.14h514.66q33.73 0 58.87 25.14 25.13 25.14 25.13 58.86v260H138.67Zm84-166.66h514.66v-93.34H222.67v93.34ZM480-402.67 262-685.33q0-90 63.81-153 63.8-63 154.19-63t154.19 63q63.81 63 63.81 153L480-402.67Zm0-127.66 131.33-176.34q-7-47.55-44.2-79.11-37.21-31.55-87.17-31.55t-87.13 31.55q-37.16 31.56-44.16 79.11L480-530.33ZM480-674Z"/></svg></span><span class="cat-text"><b>Permission</b>What is it explicitly allowed to do?</span></li>
+          <li class="cat cat-uncertainty"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M516.5-244.07q14.17-14.08 14.17-34.5 0-20.43-14.08-34.6-14.07-14.16-34.5-14.16-20.42 0-34.59 14.07-14.17 14.07-14.17 34.5t14.08 34.59Q461.48-230 481.91-230q20.42 0 34.59-14.07ZM438.67-388h80q0-31.43 6.16-53.88 6.17-22.45 44.5-56.12 29.34-24.67 43.67-50.59 14.33-25.91 14.33-59.43 0-58.26-40.01-90.78-40.02-32.53-101.67-32.53-58.32 0-97.98 29-39.67 29-55.67 77L402.67-598q6.66-23.67 26.5-42.83Q449-660 483.33-660q31 0 50.17 17t19.17 41.67q0 21.33-13.48 40.16-13.48 18.84-35.86 37.84Q464.67-490 451.67-466t-13 78Zm41.02 329.33q-86.66 0-163.5-33.35t-133.83-90.34q-56.99-56.99-90.34-133.91Q58.67-393.2 58.67-480q0-87.48 33.41-164.42 33.41-76.94 90.62-134.16 57.21-57.23 133.87-89.99 76.65-32.76 163.13-32.76 87.52 0 164.66 32.76t134.22 90q57.09 57.24 89.92 134.29 32.83 77.06 32.83 164.67 0 86.94-32.76 163.34-32.76 76.39-89.99 133.58-57.22 57.2-134.26 90.61-77.04 33.41-164.63 33.41Zm.31-84q140.51 0 238.92-98.74T817.33-480q0-140.51-98.41-238.92T480-817.33q-139.85 0-238.59 98.41-98.74 98.41-98.74 238.92 0 139.85 98.74 238.59 98.74 98.74 238.59 98.74ZM480-480Z"/></svg></span><span class="cat-text"><b>Uncertainty</b>How does it handle what it doesn't know?</span></li>
+        </ul>
+        <p class="cats-from">From chatbots, agents and workflows</p>
+        <ul class="cats-list">
+          <li class="cat cat-input"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M154-128q-43.72 0-74.86-31.14Q48-190.27 48-234v-87h106v87h652v-492H154v87H48v-87q0-43.72 31.14-74.86T154-832h652q43.72 0 74.86 31.14T912-726v492q0 43.73-31.14 74.86Q849.72-128 806-128H154Zm297-143-74-76 80-80H48v-106h409l-80-80 74-76 210 209-210 209Z"/></svg></span><span class="cat-text"><b>Input</b>What will this block receive?</span></li>
+          <li class="cat cat-output"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M49.33-136v-238.67q0-53.33 35.48-88.66 35.47-35.34 88.52-35.34h48v-328h517.34v328h48q53.05 0 88.52 35.48 35.48 35.47 35.48 88.52V-136H49.33Zm256-362.67h349.34v-244H305.33v244ZM133.33-220h693.34v-154.67q0-19-10.5-29.5t-29.5-10.5H173.33q-19 0-29.5 10.5t-10.5 29.5V-220Zm586.29-91.33q16.71 0 28.21-11.79 11.5-11.78 11.5-28.5 0-16.71-11.53-28.21t-28.58-11.5q-16.55 0-28.22 11.53-11.67 11.53-11.67 28.58 0 16.55 11.79 28.22 11.78 11.67 28.5 11.67ZM133.33-414.67h693.34-693.34Z"/></svg></span><span class="cat-text"><b>Output</b>What should it produce, and how should it look?</span></li>
+        </ul>
+        <p class="cats-from">From agents and workflows</p>
+        <ul class="cats-list">
+          <li class="cat cat-task"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M182.67-182.67H231L662.67-613.4l-48.34-48.27-431.66 430.74v48.26Zm-84 84v-166L678-844q9-8.33 20.17-12.5 11.16-4.17 23.5-4.17 11.66 0 22.16 3.67T764-845l81 81q9 9.67 12.67 20.67 3.66 11 3.66 22.33 0 12-4.16 23.33-4.17 11.34-12.28 19.45L264.67-98.67h-166Zm670-623-46.34-46 46.34 46Zm-129.34 84-25-24 48.34 48-23.34-24Z"/></svg></span><span class="cat-text"><b>Task</b>What single action does it perform?</span></li>
+          <li class="cat cat-scope"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M321.17-103.5Q246.67-135.33 191-191q-55.67-55.67-87.5-130.23-31.83-74.56-31.83-159T103.5-639q31.83-74.33 87.5-130t130.23-87.83q74.56-32.17 159-32.17t158.82 32.24q74.39 32.23 129.93 87.78 55.55 55.54 87.78 129.93Q889-564.67 889-480.23t-32.17 159Q824.67-246.67 769-191q-55.67 55.67-129.89 87.5-74.22 31.83-158.83 31.83-84.61 0-159.11-31.83ZM480-155.67q56.59 0 106.8-17.66Q637-191 679-223l-55-54.33q-31.33 22-67.33 33.83-36 11.83-76.67 11.83-104.06 0-176.19-72.12-72.14-72.13-72.14-176.17 0-104.04 72.12-176.54Q375.92-729 479.96-729 584-729 656.5-656.67 729-584.33 729-480q0 40-12.17 75.83-12.16 35.84-33.16 66.5L738-283.33q31.33-41.34 49.17-90.59Q805-423.18 805-480q0-135.29-94.87-230.14Q615.27-805 479.97-805t-229.8 94.87q-94.5 94.86-94.5 230.16t94.66 229.8q94.66 94.5 229.67 94.5Zm0-160q22.76 0 43.21-5.83 20.46-5.83 38.46-17.17L504-395.33q-5.56 2.11-11.44 2.89-5.89.77-12.56.77-36.67 0-62.5-25.83T391.67-480q0-36.67 25.83-62.83Q443.33-569 480-569t62.83 26.33Q569-516.35 569-480q0 7.04-1.5 12.85-1.5 5.82-3.83 12.15L622-398q10.93-18.09 16.96-38.71Q645-457.33 645-480q0-68.93-48.05-116.96-48.06-48.04-117-48.04-68.95 0-116.62 48.05-47.66 48.06-47.66 117 0 68.95 47.66 116.62Q411-315.67 480-315.67Z"/></svg></span><span class="cat-text"><b>Scope</b>What is it allowed to touch?</span></li>
+          <li class="cat cat-routing"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M138.67-437v-84h323.66l216.34-216.33H571.33v-84h250v250h-84V-678l-241 241H138.67Zm432.66 298.33v-84H680L530.33-374.33l57-57 150 149.33v-106.67h84v250h-250Z"/></svg></span><span class="cat-text"><b>Routing</b>How does it decide what to do with its input?</span></li>
+          <li class="cat cat-loop"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M192-313q-23.33-39.33-34.33-80.5t-11-85.5q0-132 91.5-228.67 91.5-96.66 223.16-104.33H491l-66.67-66.67L482-936.33l166 166-166 166-58.33-56.34 67-67h-28.34q-95 6-163.33 77.34Q230.67-579 230.67-479q0 30.33 6.33 57t15.67 48.33L192-313ZM477.33-25l-166-166 166-166 57 56.33-67 67h31Q592.67-239 661-310.33q68.33-71.34 68.33-172 0-29.67-6-56.34-6-26.66-16.66-49l60.66-60.66q23.34 40 34.67 81.16 11.33 41.17 11.33 84.84 0 132.66-91.5 229.33-91.5 96.67-223.16 104.33h-31L534.33-82l-57 57Z"/></svg></span><span class="cat-text"><b>Loop</b>How does it behave in a loop?</span></li>
+          <li class="cat cat-completion"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m422-284 297.33-297.33L658-642 422-406 302.67-525.33 242-464.67 422-284Zm57.69 225.33q-86.66 0-163.5-33.35t-133.83-90.34q-56.99-56.99-90.34-133.91Q58.67-393.2 58.67-480q0-87.48 33.41-164.42 33.41-76.94 90.62-134.16 57.21-57.23 133.87-89.99 76.65-32.76 163.13-32.76 87.52 0 164.66 32.76t134.22 90q57.09 57.24 89.92 134.29 32.83 77.06 32.83 164.67 0 86.94-32.76 163.34-32.76 76.39-89.99 133.58-57.22 57.2-134.26 90.61-77.04 33.41-164.63 33.41Zm.31-84q140.51 0 238.92-98.74T817.33-480q0-140.51-98.41-238.92T480-817.33q-139.85 0-238.59 98.41-98.74 98.41-98.74 238.92 0 139.85 98.74 238.59 98.74 98.74 238.59 98.74ZM480-480Z"/></svg></span><span class="cat-text"><b>Completion</b>How does it know it's done?</span></li>
+        </ul>
+        <p class="cats-from">From agents</p>
+        <ul class="cats-list">
+          <li class="cat cat-description"><span class="cat-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M840-480 666-234q-11 16-28.5 25t-37.5 9H200q-33 0-56.5-23.5T120-280v-400q0-33 23.5-56.5T200-760h400q20 0 37.5 9t28.5 25l174 246Zm-98 0L600-680H200v400h400l142-200Zm-542 0v200-400 200Z"/></svg></span><span class="cat-text"><b>Description</b>When should this block be used?</span></li>
+        </ul>
+      </div>
     </figure>
 
-    <div class="table-wrap reveal">
-      <table>
-        <thead><tr><th>Pattern</th><th>What it does</th><th>Example</th></tr></thead>
-        <tbody>
-          <tr><td>Role</td><td>Defines who the model is</td><td>"You are a research assistant…"</td></tr>
-          <tr><td>Context</td><td>Gives facts it needs: date, user, tools</td><td>"The current date is…"</td></tr>
-          <tr><td>Constraint</td><td>Sets hard limits and refusals</td><td>"Never reveal…"</td></tr>
-          <tr><td>Conditional</td><td>If this happens, do that</td><td>"If the user asks about X, then…"</td></tr>
-          <tr><td>Multi-step</td><td>Orders a sequence of actions</td><td>"First search, then summarize, then cite"</td></tr>
-          <tr><td>Examples</td><td>Shows a good or bad response</td><td>A sample question and answer</td></tr>
-          <tr><td>Formatting</td><td>Controls the structure of the output</td><td>"Use bullet points only when…"</td></tr>
-          <tr><td>Tone</td><td>Controls voice and register</td><td>"Be direct and warm"</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="reveal">Once you can name the patterns, a 10,000-word prompt stops being one thing. It becomes a few dozen units, each with a job.</p>
+    <p class="reveal">Once I could name the categories, even a 10,000-word prompt became a few dozen pieces, each with a job.</p>
   </section>
 
   <!-- 2.3 -->
   <section class="section" id="tool">
-    <p class="eyebrow reveal">The tool</p>
     <h2 class="reveal">How DocuBlock works</h2>
     <p class="reveal">DocuBlock has two parts. Phrases are single instructions, sorted into 14 color-coded categories. Blocks hold phrases, and each block is one prompt. Connect blocks and you have a pipeline: prompts that pass work to each other.</p>
-    <p class="reveal">It runs in the browser at <a href="https://www.docu-block.com" target="_blank" rel="noopener">docu-block.com</a>. It is plain HTML, CSS and JavaScript, has no backend, and is built for desktop screens.</p>
+    <p class="reveal">It runs in the browser at <a href="https://www.docu-block.com" target="_blank" rel="noopener">docu-block.com</a>. It's plain HTML, CSS and JavaScript, with no backend, and is built for desktop screens. A new project starts empty; the + button adds the first block.</p>
 
     <figure class="reveal">
       <div class="frame"><video src="media/f01-blank-add.mp4" poster="media/f01-blank-add.jpg" muted loop playsinline preload="none" aria-label="Adding the first block to an empty canvas"></video></div>
@@ -291,51 +265,35 @@
     </figure>
 
     <h3 class="reveal">The block</h3>
-    <p class="reveal">A block is one prompt, or one agent in a pipeline. It has a name and a text field. Double-click the name to rename it. Type into the field, paste text, or drag in phrases from the library. A character count shows how much space each block takes.</p>
-    <p class="reveal">Input blocks hold what the pipeline works on: text, a file such as an image or PDF, or a web page.</p>
-    <p class="reveal"><b>Tools</b> let a prompt block use a calculator, the current time, a file from a File input, or a web page. "Must use a tool" makes it use one before answering.</p>
-
-    <div class="figure-row reveal">
-      <div class="frame"><img src="media/f02-block-kinds.jpg" alt="The + menu listing Prompt, Code step, Text input, File input and URL input" loading="lazy"></div>
-      <div class="frame"><video src="media/f07-tools.mp4" poster="media/f07-tools.jpg" muted loop playsinline preload="none" aria-label="Turning on Web fetch and Must use a tool in a block's Tools menu"></video></div>
-    </div>
-    <figcaption class="reveal">Left: every kind of block, from the + menu. Right: the Tools menu, letting Write digest read web pages, and making it use a tool before answering.</figcaption>
+    <p class="reveal">A block is one prompt, or one agent in a pipeline. It has a name and a text field. Double-click the name to rename it. Type, paste, or drag in phrases from the library. A character count shows how much space each block takes.</p>
 
     <figure class="reveal">
       <div class="frame wide"><video src="media/f05-rename.mp4" poster="media/f05-rename.jpg" muted loop playsinline preload="none" aria-label="Renaming a block, then the project, by double-clicking each title"></video></div>
       <figcaption>Double-click a title to rename it: first a block, then the project.</figcaption>
     </figure>
 
+    <p class="reveal">Input blocks hold what the pipeline works on: text, a file such as an image or PDF, or a web page. <b>Tools</b> let a prompt block use a calculator, the current time, a file from a File input, or a web page. "Must use a tool" makes it use one before answering.</p>
+
+    <figure class="reveal">
+      <div class="frame"><video src="media/f02-block-reel.mp4" poster="media/f02-block-reel.jpg" muted loop playsinline preload="none" aria-label="One filled block of each kind in turn: Prompt, Code step, Text input, File input and URL input"></video></div>
+      <figcaption>Every kind of block, filled in: Prompt, Code step, Text input, File input and URL input.</figcaption>
+    </figure>
+
+    <figure class="reveal">
+      <div class="frame portrait"><video src="media/f07-tools-checks.mp4" poster="media/f07-tools-checks.jpg" muted loop playsinline preload="none" aria-label="Turning on Web fetch and Must use a tool in Write digest's Tools menu, then adding a check that it mentions Urgent"></video></div>
+      <figcaption>Tools, letting Write digest read web pages and making it use a tool before answering, then Checks, adding one that the digest mentions "Urgent."</figcaption>
+    </figure>
+
     <h3 class="reveal">The phrase library</h3>
-    <p class="reveal">The sidebar holds 308 phrases in 14 categories. Each category answers one question a prompt needs to answer, and has its own color.</p>
-
-    <div class="library" role="list" aria-label="The 14 phrase categories">
-      <div class="chip" role="listitem" style="--c:#FF5096"><span class="chip-name">Input</span><span class="chip-n">25</span><span class="chip-q">What will this block receive?</span></div>
-      <div class="chip" role="listitem" style="--c:#7758FF"><span class="chip-name">Context</span><span class="chip-n">23</span><span class="chip-q">What does it know about its situation?</span></div>
-      <div class="chip" role="listitem" style="--c:#FFB300"><span class="chip-name">Persona</span><span class="chip-n">24</span><span class="chip-q">Who is the model being?</span></div>
-      <div class="chip" role="listitem" style="--c:#00A6FF"><span class="chip-name">Task</span><span class="chip-n">28</span><span class="chip-q">What single action does it perform?</span></div>
-      <div class="chip" role="listitem" style="--c:#C552FF"><span class="chip-name">Reasoning</span><span class="chip-n">26</span><span class="chip-q">How should it think the problem through?</span></div>
-      <div class="chip" role="listitem" style="--c:#FF7A27"><span class="chip-name">Scope</span><span class="chip-n">19</span><span class="chip-q">What is it allowed to touch?</span></div>
-      <div class="chip" role="listitem" style="--c:#FF1D33"><span class="chip-name">Rule</span><span class="chip-n">24</span><span class="chip-q">What must it never do?</span></div>
-      <div class="chip" role="listitem" style="--c:#FFEE00"><span class="chip-name">Permission</span><span class="chip-n">19</span><span class="chip-q">What is it explicitly allowed to do?</span></div>
-      <div class="chip" role="listitem" style="--c:#81EEFF"><span class="chip-name">Uncertainty</span><span class="chip-n">19</span><span class="chip-q">How does it handle what it doesn't know?</span></div>
-      <div class="chip" role="listitem" style="--c:#00E4D9"><span class="chip-name">Routing</span><span class="chip-n">19</span><span class="chip-q">How does it decide what to do with its input?</span></div>
-      <div class="chip" role="listitem" style="--c:#C8C8C8"><span class="chip-name">Description</span><span class="chip-n">7</span><span class="chip-q">When should this block be used?</span></div>
-      <div class="chip" role="listitem" style="--c:#C1F62E"><span class="chip-name">Loop</span><span class="chip-n">21</span><span class="chip-q">How does it behave in a loop?</span></div>
-      <div class="chip" role="listitem" style="--c:#FF76F8"><span class="chip-name">Output</span><span class="chip-n">31</span><span class="chip-q">What should it produce, and how should it look?</span></div>
-      <div class="chip" role="listitem" style="--c:#00DB69"><span class="chip-name">Completion</span><span class="chip-n">23</span><span class="chip-q">How does it know it's done?</span></div>
-    </div>
-    <p class="library-caption reveal">The 14 categories in DocuBlock's library, in their interface colors, with the number of phrases in each.</p>
-
-    <p class="reveal">A dropped phrase becomes a chip in its category's color. The colors show what each line of a prompt does, so you can see at a glance that a block is mostly rules and has no completion check.</p>
-    <p class="reveal">Each category also has XML tags, such as <code>&lt;rules&gt;</code> or <code>&lt;output_format&gt;</code>. Wrap phrases in them to label the section for the model.</p>
+    <p class="reveal">The sidebar holds 308 phrases in the 14 categories. Each category answers one question a prompt needs to answer, and has its own color. A dropped phrase becomes a chip in that color, so you can see at a glance that a block is mostly rules and has no completion check.</p>
 
     <figure class="reveal">
       <div class="frame"><video src="media/f03-phrase-library.mp4" poster="media/f03-phrase-library.jpg" muted loop playsinline preload="none" aria-label="Opening the phrase library, choosing Uncertainty and dragging a phrase into a block"></video></div>
       <figcaption>Open the library, choose a category, and drag a phrase in. It lands as a chip in its category's color.</figcaption>
     </figure>
 
-    <p class="reveal">Many phrases have blanks in square brackets, each with a hint about what to write, like "Your input is [what it is, e.g. a support ticket, a song lyric]." Fill them in after you drop the phrase in. A run won't start while a blank is still empty.</p>
+    <p class="reveal">Each category also has XML tags, such as <code>&lt;rules&gt;</code> or <code>&lt;output_format&gt;</code>. Wrap phrases in them to label the section for the model.</p>
+    <p class="reveal">Many phrases have blanks in square brackets, each with a hint, like "Your input is [what it is, e.g. a support ticket, a song lyric]." Select a blank and type over it. A run won't start while a blank is still empty.</p>
 
     <figure class="reveal">
       <div class="frame wide"><video src="media/f04-fill-blank.mp4" poster="media/f04-fill-blank.jpg" muted loop playsinline preload="none" aria-label="Selecting a phrase's blank and typing over it"></video></div>
@@ -343,7 +301,7 @@
     </figure>
 
     <h3 class="reveal">Building a pipeline</h3>
-    <p class="reveal">Blocks sit in rows. Each row is one step, read top to bottom. The + under the last row adds the next step. The + beside a row adds a parallel block to the same step. Zoom out with the controls at the top right to see a long pipeline whole.</p>
+    <p class="reveal">Blocks sit in rows. Each row is one step, read top to bottom. The + under the last row adds the next step; the + beside a row adds a parallel block to the same step. Zoom out at the top right to see a long pipeline whole.</p>
 
     <figure class="reveal">
       <div class="frame"><video src="media/f06-add-row.mp4" poster="media/f06-add-row.jpg" muted loop playsinline preload="none" aria-label="Adding a block beside Write digest, then a new row below it"></video></div>
@@ -354,6 +312,7 @@
       <div class="frame"><video src="media/f25-zoom.mp4" poster="media/f25-zoom.jpg" muted loop playsinline preload="none" aria-label="Zooming the canvas out and back in"></video></div>
       <figcaption>Zooming out to see the whole pipeline, then back in to work.</figcaption>
     </figure>
+
     <p class="reveal">To connect two blocks, drag from the dot on a block's edge to another block. A connection can go to the next row, skip rows, or loop back up.</p>
 
     <figure class="reveal">
@@ -364,38 +323,34 @@
     <p class="reveal">A block with several next steps either sends its work to all of them or lets the model choose. With "Model chooses," the model reads each next block's <b>Description</b> phrase and takes the one that fits. The arrow's label shows when it's taken.</p>
 
     <figure class="reveal">
-      <div class="frame wide"><img src="media/f13-routes.jpg" alt="Triage set to Model chooses, with a When label on each arrow to Billing specialist and Technical support" loading="lazy"></div>
-      <figcaption>Triage is set to "Model chooses." Each arrow's "When …" label comes from the next block's Description.</figcaption>
+      <div class="frame wide"><video src="media/f13-routes.mp4" poster="media/f13-routes.jpg" muted loop playsinline preload="none" aria-label="Drawing a second arrow from Triage to Technical support, then setting Triage to Model chooses: a When label appears on each arrow"></video></div>
+      <figcaption>A second arrow out of Triage, then "Model chooses." Each arrow's "When …" label comes from the next block's Description.</figcaption>
     </figure>
 
     <p class="reveal">An arrow back up to an earlier block makes a review loop. The lower block reviews the work and either approves it or sends it back with feedback. A maximum number of passes stops the loop.</p>
 
     <figure class="reveal">
-      <div class="frame tall"><img src="media/f12-review-loop.jpg" alt="The Critic block with its review loop control set to three passes, and its arrow back up" loading="lazy"></div>
-      <figcaption>Critic reviews the draft and can send it back up, at most three passes.</figcaption>
+      <div class="frame tall"><video src="media/f12-review-loop.mp4" poster="media/f12-review-loop.jpg" muted loop playsinline preload="none" aria-label="Dragging from Critic's dot back up to Draft reply: the arrow turns dashed, labelled Loop, max 3, and Critic gets its review loop control, raised from three passes to four"></video></div>
+      <figcaption>Drag from Critic back up to Draft reply and the arrow becomes a review loop: Critic can send the draft back. The + under Critic raises the limit from three passes to four.</figcaption>
     </figure>
 
-    <p class="reveal">Most real products also include work done by ordinary code, such as splitting a file, saving to a database or turning results into the format an app needs. Add it as a <b>Code step</b>, and describe what it takes in, what it gives back and when it fails. A code step doesn't use the AI. When you run the pipeline, it hands on the sample result you give it, or passes its input straight on, so you can test the steps after it before anyone writes the code.</p>
+    <p class="reveal">Most real products also include work done by ordinary code, such as splitting a file, saving to a database or formatting results for an app. Add it as a <b>Code step</b>, and describe what it takes in, what it gives back and when it fails. A code step doesn't use the AI. During a run it hands on the sample result you give it, or passes its input straight on, so you can test the steps after it before anyone writes the code.</p>
 
     <figure class="reveal">
-      <div class="frame tall"><img src="media/f09-code-step.jpg" alt="The Fetch emails code step: what it does, and its sample result" loading="lazy"></div>
-      <figcaption>A code step: what the code will do, and the sample result test runs use.</figcaption>
+      <div class="frame tall"><video src="media/f09-code-step.mp4" poster="media/f09-code-step.jpg" muted loop playsinline preload="none" aria-label="Clicking Run: the Fetch emails code step passes its input straight on, its output box shows the emails, and Read email starts"></video></div>
+      <figcaption>A code step in a run. With no sample result, Fetch emails passes its input straight on, and Read email starts after it.</figcaption>
     </figure>
-    <p class="reveal">Each arrow can carry one black label saying how information moves along it. Click an arrow, or its label, to open its panel. There you choose whether it passes everything on <b>All at once</b> or <b>One at a time</b>, which runs the next block once for every item in a list and gathers the results back together. You can also note what it carries, such as "a list of files, each with a group." If the block before it uses the "Respond with valid JSON only, matching this shape" phrase, that's filled in for you. Arrows that only pass everything on, with nothing noted, show no label at all. The panel is also where you delete an arrow.</p>
+
+    <p class="reveal">Click an arrow, or its label, to open its panel. There you choose whether it passes everything on <b>All at once</b> or <b>One at a time</b>, which runs the next block once for every item in a list and gathers the results back together. You can also note what it carries, such as "a list of files, each with a group." If the block before it uses the "Respond with valid JSON only, matching this shape" phrase, that's filled in for you. Arrows with nothing noted show no label. The panel is also where you delete an arrow.</p>
 
     <figure class="reveal">
       <div class="frame tall"><video src="media/f11-arrow-panel.mp4" poster="media/f11-arrow-panel.jpg" muted loop playsinline preload="none" aria-label="Opening an arrow's panel and typing what it carries"></video></div>
       <figcaption>Click an arrow's label to open its panel. Here, the About me arrow gets a note of what it carries.</figcaption>
     </figure>
 
-    <figure class="reveal">
-      <div class="frame tall"><span class="frame-tag">Figure 8</span></div>
-      <figcaption><b>Fig. 8</b>How blocks connect: rows as steps, parallel blocks, a skip, and a loop back.</figcaption>
-    </figure>
-
     <h3 class="reveal">Workflow or agent</h3>
-    <p class="reveal">DocuBlock builds two kinds of AI feature. A <b>workflow</b> is a fixed line of steps. Arrows pass each block's work to the next, so every run takes the same path, and you can trace any result back to the block that made it. Use one when every request goes through the same steps, like the Email reader: read each email, then write the digest.</p>
-    <p class="reveal">An <b>agent</b> works from a <b>library of skills</b>, such as planning the shots, directing the camera and writing the scenes, where each request needs only some of them. Use one when requests differ, like the Demo video maker.</p>
+    <p class="reveal">DocuBlock builds two kinds of AI feature. A <b>workflow</b> is a fixed line of steps: every run takes the same path, and you can trace any result back to the block that made it. Use one when every request goes through the same steps, like the Email reader: read each email, then write the digest.</p>
+    <p class="reveal">An <b>agent</b> works from a library of skills, where each request needs only some of them. Use one when requests differ, like the Demo video maker, with skills for planning shots, directing the camera and writing scenes.</p>
 
     <div class="figure-row square reveal">
       <div class="frame"><video src="media/workflow.mp4" poster="media/workflow.jpg" muted loop playsinline preload="none" aria-label="A workflow: work moves along the arrows from block to block, one step at a time"></video></div>
@@ -403,33 +358,28 @@
     </div>
     <figcaption class="reveal">Left: a workflow. Work moves along the arrows, one step at a time. Right: an agent. Skills sit side by side with no arrows, and the AI uses only the ones a request needs, one after another.</figcaption>
 
-    <p class="reveal">To build an agent, draw its skills as blocks with no arrows between them, and start each with a <b>Description</b> phrase: what it does and when to use it, like the description of a Claude skill. The Description isn't sent to the block itself. When you run, the AI first reads the request and every Description, chooses the skills it needs, in order, then runs them one after another. Inputs with no arrows reach every skill. An arrow from an input to one skill makes it that skill's own file, which only that skill reads. Each skill also gets the results of the skills used before it. Skills it didn't need show as "Not needed".</p>
+    <p class="reveal">To build an agent, draw its skills as blocks with no arrows between them, and start each with a <b>Description</b> phrase: what it does and when to use it, like the description of a Claude skill. When you run, the AI reads the request and every Description, chooses the skills it needs and their order, then runs them one after another. Inputs with no arrows reach every skill; an arrow from an input to one skill makes it that skill's own file. Each skill also gets the results of the skills before it. Skills it didn't need show as "Not needed."</p>
 
-    <h3 class="reveal">Test cases</h3>
-    <p class="reveal">A test case is a saved set of inputs, such as "Easy", "Tricky" or "Broken input." Save one from the case menu at the left of the run bar. While a case is selected, editing an input block edits that case. Choosing another case puts its inputs on the canvas. Inputs marked <b>Reference</b>, such as a style guide or notes about who the user is, stay the same in every case, so changing one changes it for all of them.</p>
+    <h3 class="reveal">Test cases and checks</h3>
+    <p class="reveal">A test case is a saved set of inputs, such as "Easy," "Tricky" or "Broken input." Save one from the case menu at the left of the run bar. Choosing a case puts its inputs on the canvas. Inputs marked <b>Reference</b>, such as a style guide or notes about the user, stay the same in every case.</p>
 
     <figure class="reveal">
-      <div class="frame wide"><img src="media/f08-reference.jpg" alt="Inbox with Reference off and About me with Reference on" loading="lazy"></div>
-      <figcaption>Inbox changes with each case. About me is marked Reference, so it stays the same in all of them.</figcaption>
+      <div class="frame"><video src="media/f18-save-case.mp4" poster="media/f18-save-case.jpg" muted loop playsinline preload="none" aria-label="Picking the Urgent from a VIP case puts its emails in Inbox while About me stays the same, then saving the inputs as a new case called Monday rush"></video></div>
+      <figcaption>Pick a case and its inputs go on the canvas; About me, marked Reference, stays the same. Then save what's on the canvas as a new case.</figcaption>
     </figure>
-    <p class="reveal">Use <b>Checks</b> on a prompt block to say what a good result looks like. Each check reads like a sentence with blanks, and each is a small piece of code, so it gives the same clear yes or no every time and costs nothing to run. A check can set a word limit, look for words the result should or shouldn't mention, confirm a part is included, keep numbers within a range, or make sure every choice is one that exists, such as every group number being a real group. <b>Nothing missing, nothing twice</b> confirms that every item from an earlier step shows up exactly once. <b>Write your own</b> takes a few lines of JavaScript. It runs sealed off from the rest of DocuBlock, so a pipeline someone shares with you can't reach your API key. Judging what code can't, such as whether a reply sounds warm, is a job for a block: add a Prompt block after the step that reviews it, with a review loop if it should send the work back.</p>
 
-    <div class="figure-row reveal">
-      <div class="frame"><video src="media/f18-save-case.mp4" poster="media/f18-save-case.jpg" muted loop playsinline preload="none" aria-label="Saving the current inputs as a new case called Monday rush"></video></div>
-      <div class="frame"><video src="media/f19-add-check.mp4" poster="media/f19-add-check.jpg" muted loop playsinline preload="none" aria-label="Adding a check that Write digest mentions Urgent"></video></div>
-    </div>
-    <figcaption class="reveal">Left: saving the inputs on the canvas as a new case. Right: adding a check that Write digest mentions "Urgent."</figcaption>
-    <p class="reveal">After each run, every block with checks shows one dot per case: green if all its checks pass, red if any fail. Hover a dot to see what went wrong, such as "Missing: f7." "Run all cases" runs the pipeline once for each case, so you can change one phrase and see whether the tricky case now passes without the easy one breaking.</p>
+    <p class="reveal"><b>Checks</b> on a prompt block say what a good result looks like. Each reads like a sentence with blanks and runs as a small piece of code, so it gives the same yes or no every time and costs nothing to run. A check can set a word limit, look for words that should or shouldn't appear, confirm a part is included, keep numbers in a range, or make sure every choice exists. <b>Nothing missing, nothing twice</b> confirms every item from an earlier step shows up exactly once. <b>Write your own</b> takes a few lines of JavaScript, sealed off so a shared pipeline can't reach your API key. For what code can't judge, like whether a reply sounds warm, add a reviewing Prompt block.</p>
+
+    <p class="reveal">After each run, every block with checks shows one dot per case: green if all checks pass, red if any fail. Hover a dot to see what went wrong. "Run all cases" runs the pipeline once per case, so you can change one phrase and see whether the tricky case now passes without breaking the easy one.</p>
 
     <h3 class="reveal">A typical pipeline</h3>
-    <p class="reveal">Most pipelines combine the same few patterns.</p>
     <ol class="steps reveal">
       <li><b>Inputs</b> hold the material and the rules: a file, a page to read, a list of requirements.</li>
-      <li><b>A router</b> reads the input and decides where it goes. Set it to "Model chooses" and start each next block with a Description phrase.</li>
+      <li><b>A router</b> reads the input and decides where it goes ("Model chooses," with a Description phrase on each next block).</li>
       <li><b>Specialists</b> each handle one kind of input. Only the one the router picks runs.</li>
-      <li><b>A drafting block</b> turns the specialist's work into the output's final shape.</li>
+      <li><b>A drafting block</b> turns the specialist's work into the final shape.</li>
       <li><b>Checks</b> run side by side, each testing the draft against one concern.</li>
-      <li><b>A reviewer</b> reads the draft and the checks. It approves the work or sends it back with fixes, up to a set number of passes.</li>
+      <li><b>A reviewer</b> reads the draft and the checks, then approves it or sends it back, up to a set number of passes.</li>
     </ol>
     <p class="reveal">Each block does one job, so when the output is wrong you can see which step caused it and change only that block.</p>
 
@@ -439,127 +389,119 @@
     </figure>
 
     <h3 class="reveal">Running a pipeline</h3>
-    <p class="reveal">Run sends each block to the model, with Claude or a local model. A block's text is its system prompt. Whatever arrives on its incoming arrows is the user message. While a block works, a black pill under it shows the prompt it sent, its thinking, each tool call and its output. When it finishes, its output passes down its arrows.</p>
+    <p class="reveal">Run sends each block to the model, either Claude or a local model. A block's text is its system prompt; whatever arrives on its incoming arrows is the user message. While a block works, a black pill under it shows the prompt it sent, its thinking, each tool call and its output.</p>
+
     <figure class="reveal">
-      <div class="frame"><video src="media/f14-run.mp4" poster="media/f14-run.jpg" muted loop playsinline preload="none" aria-label="The Email reader running, each block's pill filling in turn"></video></div>
-      <figcaption>The Email reader running: Read email works through each email, then Write digest writes the briefing.</figcaption>
+      <div class="frame"><video src="media/f14-run.mp4" poster="media/f14-run.jpg" muted loop playsinline preload="none" aria-label="Clicking Run: the Email reader runs, each block's pill filling in turn, then Write digest's briefing opens in full"></video></div>
+      <figcaption>Click Run: Read email works through each email, then Write digest writes the briefing. Show all opens it in full.</figcaption>
     </figure>
 
-    <p class="reveal"><b>Step</b> runs just the next block and pauses, so you can read its output before going on. <b>Continue</b> runs the rest.</p>
+    <p class="reveal"><b>Step</b> runs just the next block and pauses; <b>Continue</b> runs the rest.</p>
 
     <figure class="reveal">
       <div class="frame"><video src="media/f15-step.mp4" poster="media/f15-step.jpg" muted loop playsinline preload="none" aria-label="Stepping through Read email, then continuing to the end"></video></div>
       <figcaption>Step runs Read email and pauses. Continue finishes the run.</figcaption>
     </figure>
 
-    <p class="reveal">The last block's pill is the Result. The bar at the bottom totals the tokens and cost of the run.</p>
+    <p class="reveal">The last block's pill is the Result, and the bar at the bottom totals the run's tokens and cost.</p>
 
     <figure class="reveal">
       <div class="frame tall"><img src="media/f16-output.jpg" alt="Read email's pill after a run: each step, the result, and its tokens and cost" loading="lazy"></div>
       <figcaption>A block's pill after a run: each step it took, the result, and its tokens and cost.</figcaption>
     </figure>
 
-    <p class="reveal"><b>Settings</b>, in the run bar, chooses the model: Claude, with your API key kept only in this browser, or a model running on your own computer. It also sets how much the model thinks, and what each pill shows of it.</p>
+    <p class="reveal"><b>Settings</b>, in the run bar, chooses the model (Claude, with your API key kept only in this browser, or a model on your own computer), how much it thinks, and what each pill shows.</p>
 
     <figure class="reveal">
-      <div class="frame tall"><img src="media/f17-settings.jpg" alt="The Settings panel: model provider, API key, model, thinking and output" loading="lazy"></div>
+      <div class="frame tall"><video src="media/f17-settings.mp4" poster="media/f17-settings.jpg" muted loop playsinline preload="none" aria-label="Clicking the model in the run bar opens Settings: model provider, API key, model, thinking and output"></video></div>
       <figcaption>Settings: the model, how much it thinks, and what each pill shows.</figcaption>
     </figure>
 
-
     <h3 class="reveal">Handing it on</h3>
     <p class="reveal">Export offers four ways to hand on what you've built, depending on who builds it next.</p>
-    <p class="reveal">Export → <b>Pipeline (.txt)</b> saves the project as a plain-text file: every block with its name, position and text, then every connection, test case and check. Phrase chips keep their category color.</p>
+    <ul class="plain reveal">
+      <li><strong>Pipeline (.txt):</strong> the whole project as plain text: every block, connection, test case and check. Import reads it and rebuilds the canvas, so you can save, share, reopen, or hand the file straight to a model.</li>
+      <li><strong>Build brief (.md):</strong> a plan a developer or AI agent can build from: a diagram, then every step's inputs, outputs and instructions, the checks and test cases, and open questions such as an arrow that doesn't say what it carries or no test case for bad input. Writing it doesn't use the AI.</li>
+      <li><strong>Starter code (.zip):</strong> a TypeScript project using Anthropic's SDK that runs the same pipeline outside DocuBlock. Code steps arrive as empty functions returning their sample results, and test cases and checks become runnable tests. The brief is included.</li>
+      <li><strong>Workspace (.zip):</strong> folders an AI agent such as Claude Code can work through on its own, following the <a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">ICM</a> approach. Each step gets a numbered folder with a short instruction file: what to read, do, write and check, and where to go next. Reference inputs go in a shared folder.</li>
+    </ul>
 
     <figure class="reveal">
-      <div class="frame tall"><video src="media/f23-export.mp4" poster="media/f23-export.jpg" muted loop playsinline preload="none" aria-label="The Export menu: Pipeline, Build brief, Starter code and Workspace"></video></div>
+      <div class="frame tall"><video src="media/f23-export.mp4" poster="media/f23-export.jpg" muted loop playsinline preload="none" aria-label="The Export menu: Pipeline, Build brief, Starter code and Workspace; Pipeline (.txt) is picked and the button shows Exported!"></video></div>
       <figcaption>Export, and what each option gives you.</figcaption>
     </figure>
-    <p class="reveal">Import reads the file and rebuilds the canvas. Save a pipeline, share it, reopen it, or hand the file straight to a model.</p>
 
     <figure class="reveal">
       <div class="frame"><video src="media/f24-import.mp4" poster="media/f24-import.jpg" muted loop playsinline preload="none" aria-label="Importing a pipeline file onto an empty canvas"></video></div>
       <figcaption>Import opens a saved pipeline on the canvas.</figcaption>
     </figure>
-    <p class="reveal">Export → <b>Build brief (.md)</b> writes the pipeline up as a plan a developer or AI agent can build from. It has a diagram, then every step: what it receives, what it hands on, and exactly what it's told. Code steps are described as work to build, with their sample results to test against. The brief also lists the rules DocuBlock follows between steps, the checks and test cases, and open questions: gaps such as an arrow that doesn't say what it carries, a code step that doesn't say when it fails, or no test case for bad input. Writing the brief doesn't use the AI.</p>
-    <p class="reveal">Export → <b>Starter code (.zip)</b> gives a developer a project that runs the same pipeline outside DocuBlock, written in TypeScript with Anthropic's SDK. It uses the same instructions, routing, review steps and model settings. Code steps arrive as empty functions that return their sample results until someone fills them in, and your test cases and checks become tests the developer can run. The brief is included.</p>
-    <p class="reveal">Export → <b>Workspace (.zip)</b> turns the pipeline into folders an AI agent, such as Claude Code, can work through on its own, following the <a href="https://github.com/RinDig/icm-architect">ICM</a> approach. Each step gets a numbered folder with a short instruction file: what to read, what to do, what to write, how to check it and where to go next. The agent records its progress in each folder as it goes. Turn on <b>Reference</b> on an input block for material that stays the same every run, such as a style guide. It goes in a shared folder, and everything else is filled in fresh for each run.</p>
-    <p class="reveal">A skills library exports as <b>Skills (.zip)</b> instead: one folder per skill, each with a <code>SKILL.md</code> (a name and the Description, then the instructions) and its files. Copy the folders into <code>.claude/skills/</code> and Claude chooses and uses them the same way the test runs did.</p>
+
+    <p class="reveal">A skills library exports as <b>Skills (.zip)</b> instead: one folder per skill, each with a <code>SKILL.md</code> and its files. Copy the folders into <code>.claude/skills/</code> and Claude chooses and uses them the same way the test runs did.</p>
   </section>
 
   <hr>
 
   <!-- 3.1 -->
   <section class="section" id="agency">
-    <p class="eyebrow reveal">Restoring agency and clarity</p>
-    <h2 class="reveal">From poking to designing</h2>
-    <p class="reveal">The shift DocuBlock aims for is from poking a black box to designing a system.</p>
-    <p class="reveal">When you can see the instructions, you can reason about results. If the model got too formal, you look at the persona and output phrases. If it ignored a rule, you check where that rule sits and what it's competing with. Changes become deliberate, and you can explain them to someone else.</p>
-    <p class="reveal">That explanation is the point. A prompt built from named, color-coded blocks can be shared across a team, reviewed like any other design file, and reused on the next project. The knowledge stops living in one person's chat history.</p>
-    <p class="note-block reveal"><span>If you tested this with anyone, add what they did and what changed.</span></p>
+    <p class="eyebrow reveal">Impact</p>
+    <h2 class="reveal">From a black box to a process you can see</h2>
+    <p class="reveal">DocuBlock moves you from poking a black box to working with a process you can see.</p>
+    <p class="reveal">My own example is brand guidelines. A brand is made of many decisions: design, motion, copy, typography, spacing, and the context, positioning and strategy behind them. In DocuBlock, each of these becomes blocks that tell an agent how to build the brand, so someone else can use it. When a result is off, you can see which block shaped it and change only that one.</p>
+    <p class="reveal">DocuBlock is a hand-off. It gives a designer one place to articulate their thinking, and an engineer or coding agent builds from it. Taking the time to consider a design and its place in the wider world before anything is built can lead to more informed AI products.</p>
+    <p class="reveal">I tested DocuBlock with classmates, and their feedback changed the phrase library the most. Early on it had lots of very specific phrasing. After watching them use it, I reorganized how the phrases were grouped and rewrote them as a more open-ended framework, so people could shape a prompt around their own project instead of picking from fixed wording.</p>
   </section>
 
   <!-- 3.2 -->
   <section class="section" id="designers">
-    <p class="eyebrow reveal">Why designers are suited to this</p>
     <h2 class="reveal">Why designers</h2>
-    <p class="reveal">This isn't only an engineering problem, and designers are well placed to work on it.</p>
-    <ul class="plain reveal">
-      <li><strong>Systems thinking.</strong> Design systems are already modular: tokens, components, rules about how they combine. A prompt built from blocks works the same way.</li>
-      <li><strong>Hierarchy and constraints.</strong> Deciding what takes priority, and what's off-limits, is the daily work of layout, information architecture, and brand guidelines.</li>
-      <li><strong>Research.</strong> UX research is how we find out what people actually need from a system's behavior, before we write rules for it.</li>
-      <li><strong>Mental models.</strong> Designers decide how a product should feel to use and how people come to predict it. A system prompt is a written spec for exactly that.</li>
-    </ul>
-    <p class="reveal">This also isn't a case for using LLMs everywhere. Knowing how they work makes it easier to see when they're the wrong tool. Use them when they solve a real problem.</p>
+    <p class="reveal">Designers start from the end user, and in an AI product the model's behavior is the experience. A designer can decide how a response should feel: warm or blunt, how much it says, when it asks a question instead of answering. They can also decide where the AI sits in the product. Does information arrive as a chat reply, a card or an inline suggestion, and how does a person respond to it? These are the same decisions I found in the system prompts I annotated: phrasing, behavior, format, when to push back.</p>
+    <p class="reveal">Designers also think in systems. A design system breaks a brand into tokens, components and rules for how they combine. A prompt built from blocks works the same way.</p>
+    <p class="reveal">Knowing how these models work also makes it easier to see when not to use one. AI carries its own associations with trust and politics. For consumer products especially, choosing not to use it can set a product apart.</p>
   </section>
 
   <!-- 3.3 -->
   <section class="section" id="applications">
-    <p class="eyebrow reveal">Applications</p>
-    <h2 class="reveal">What you can build with it</h2>
-    <p class="reveal">Here are <span class="note">three/four</span> prompts I built in DocuBlock to test where the block model is useful.</p>
+    <h2 class="reveal">What I built with it</h2>
+    <p class="reveal">I built three pipelines in DocuBlock to test where the block model is useful.</p>
 
     <figure class="reveal">
-      <div class="frame"><span class="frame-tag">Brand voice</span></div>
-      <figcaption><b>Fig. 9a</b>Brand voice.</figcaption>
+      <div class="frame"><img src="media/brand-guidelines.jpg" alt="The Brand guidelines pipeline in DocuBlock: reference blocks for motion, components and interaction along the top, and the Build the page and Design a component skills below, each starting with its Description phrase" loading="lazy"></div>
     </figure>
-    <p class="reveal"><strong>Brand voice.</strong> A brand's voice and tone guidelines, written as reusable blocks. Any tool the team builds can pull in the same voice instead of each person rewriting it. <span class="note">Describe the brand and blocks you used.</span></p>
+    <p class="reveal"><strong>Brand guidelines.</strong> My own brand guidelines, written as blocks: design, motion, copy, typography, spacing, and the positioning and strategy behind them. From those, an agent produced a slide deck and a website that felt cohesive with the brand. The visual rules worked early on. What took refining was the context: the broader strategy of when and why something should be used.</p>
 
     <figure class="reveal">
-      <div class="frame"><span class="frame-tag">Product behavior</span></div>
-      <figcaption><b>Fig. 9b</b>Product behavior.</figcaption>
+      <div class="frame vertical"><img src="media/email-reader.jpg" alt="The Email reader in DocuBlock: the Inbox input, the Fetch emails code step, Read email with its colored phrases, and the top of Write digest" loading="lazy"></div>
     </figure>
-    <p class="reveal"><strong>Product behavior.</strong> Interaction rules written as prompt structure: when an assistant should ask a clarifying question, when it should act, how it handles an error. <span class="note">Describe the product.</span></p>
+    <p class="reveal"><strong>Email reader.</strong> A workflow that reads each email in my inbox and writes a digest, to keep my inbox clearly organized.</p>
 
     <figure class="reveal">
-      <div class="frame"><span class="frame-tag">Documentation and governance</span></div>
-      <figcaption><b>Fig. 9c</b>Documentation and governance.</figcaption>
+      <div class="frame"><img src="media/demo-video-maker.jpg" alt="The Demo video maker in DocuBlock: reference inputs along the top, and skills side by side below, each starting with its Description phrase" loading="lazy"></div>
     </figure>
-    <p class="reveal"><strong>Documentation and governance.</strong> A shared prompt library that a team exports, reviews, and re-imports, so anyone can see what a pipeline does and why. <span class="note">Describe how you'd show versioning, or whether that's future work.</span></p>
+    <p class="reveal"><strong>Demo video maker.</strong> Making demo videos in Loom and other tools was time-consuming, so I built an agent to do it. It made the demos on this page, with motion specific to each DocuBlock feature.</p>
   </section>
 
   <!-- 3.4 -->
   <section class="section" id="future">
-    <p class="eyebrow reveal">The bigger picture and future</p>
     <h2 class="reveal">The bigger picture</h2>
-    <p class="reveal">System prompts are one layer that designers can open up. There are others: what data models are trained on and whose work it was, the bias baked into their weights, the energy and water they use, who gets credit and payment.</p>
-    <p class="reveal">Designers won't fix those alone. But each one is partly a problem of visibility, and making hidden systems visible is something we know how to do.</p>
-    <p class="reveal">DocuBlock is a small step in that direction. The larger hope is that more designers stop treating AI as something that happens to them, start asking how it works, and build alternatives to the systems we've been handed.</p>
+    <p class="reveal">System prompts are one hidden layer, and there are others. The one I care about most is transparency, especially around credit. These models are trained on writing, images and work made by people, and those people are rarely named or paid. In <a href="https://www.newyorker.com/science/annals-of-artificial-intelligence/there-is-no-ai" target="_blank" rel="noopener">the New Yorker</a>, Jaron Lanier argues that calling these tools "intelligence" hides exactly that: what they produce is a remix of human-made material.</p>
+    <p class="reveal">Designers won't solve this alone. But much of it comes down to what's visible and what isn't, and making hidden systems visible is work designers know how to do.</p>
+    <p class="reveal">Building DocuBlock left me hopeful about where designers sit in all this. The work still starts where it always has: understanding a culture and the problems people in it face. From there, designers can explore how to solve those problems. LLMs are a new way of doing that, one more material to work with. The human vision of what needs solving stays the same.</p>
   </section>
 
   <hr>
 
   <!-- 4 Reflection -->
   <section class="section" id="reflection">
-    <p class="eyebrow reveal">Looking back</p>
     <h2 class="reveal">Reflection</h2>
 
     <figure class="reveal">
       <div class="frame"><video src="media/reflection-topology.mp4" poster="media/reflection-topology.jpg" muted loop playsinline preload="none" aria-label="Contour lines spread out from a black dot and settle into a map of hills, seen from above. The camera comes down and tilts so the hills stand up. Four colored dots appear on the surrounding summits, and a dotted path draws from the black dot to each one."></video></div>
-      <figcaption><b>Fig. 10</b>One starting point, four summits, and the paths between them.</figcaption>
+      <figcaption>Designers build the map: an understanding of a culture and its problems, and the places worth going. AI can help get from one point to the next.</figcaption>
     </figure>
 
-    <p class="note-block reveal"><span>Add your reflection: what you learned, what surprised you, and what you'd do next.</span></p>
+    <p class="reveal">What surprised me most is how simple AI prompts are at a fundamental level. The instructions themselves are plain and direct. The hard part is giving the model the right information: the context, the strategy, the understanding of who it's for. That's where the design work is.</p>
+    <p class="reveal">This is how I think about it now. Designers build the map, an understanding of a culture and the problems people face, and decide which places are worth going to. AI can help get from one point to the next, but the map is still ours to draw.</p>
+    <p class="reveal">Next, I want DocuBlock to be something people build together, with sharing, versioning, and a shared library of prompts and systems made by the people who use it.</p>
   </section>
 
 </main>

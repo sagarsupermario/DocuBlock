@@ -23,8 +23,9 @@ List the shots in order, or leave them out and Find the shots will propose some.
 1. [Shot name]
    Start: [the page, data and scroll position the shot opens on].
    Action: [what the cursor does: click, type, drag or scroll].
-   Focus: [what must be readable on screen].
+   Focus: [what needs attention, whole and readable on screen: a menu, the result as it lands, an output filling in].
    End: [what the viewer has understood].
+   Background: [the film's background, or this shot's own colour].
    Length: about [seconds] s.
 2. [Next shot, in the same form]
 3. End card: [the product's logo or wordmark].
@@ -66,13 +67,14 @@ row: 0
 slot: 3
 reference: yes
 ---
-Background: soft neutral #ECECEA, filling the frame.
-Window: a browser window, 1440 × 900 CSS px, traffic lights and a subtle URL in the address bar: [the product's domain].
+Background: soft neutral #ECECEA, filling the frame. Or one colour per shot, such as the product's brand or category colours, so each feature reads as its own moment; pick colours the interface sits well on, and use white for a mostly white screen.
+Window: a browser window, 1440 × 900 CSS px, traffic lights and a subtle URL in the address bar: [the product's domain]. Check the site's narrowest supported width before shrinking it: below it, many apps swap in a "use a desktop" notice.
 Frame: no border; a soft shadow on the background.
 Theme: [light or dark] (what prefers-color-scheme reports).
+Scale: 2 (SCALE = 2, or scale: 2 in a scene), so text and icons stay crisp when the film plays large. 1 is fine for small embeds.
 End card: [the product's logo or wordmark, and its font] on white. Fade to white first, then fade the logo in. [Optional: a small animation on the card, such as stepping the logo through the brand colours].
-Format: 1920 × 1080, 60 fps, H.264, silent. Clips plus a master joined with hard cuts.
-For docs or web embeds: re-encode at 1440 × 810, 30 fps, crf 26, with a JPG poster.
+Format: 1920 × 1080 frame, 60 fps, H.264, silent. Clips plus a master joined with hard cuts. Other ratios through FRAME: 1440 × 1080 (4:3) for a tall subject, 2520 × 1080 (21:9) for something wide, 1080 × 1440 (3:4) for two menus side by side.
+For docs or web embeds: re-encode at the frame's ratio and 1440 px tall (2560 × 1440 for 16:9), 60 fps, crf 20, with a JPG poster from the first frame. Loop silently, with no controls.
 [/BLOCK]
 
 [BLOCK]
@@ -83,28 +85,34 @@ row: 1
 slot: 0
 reference: yes
 ---
+Attention
+- Before any camera choice, decide what needs attention in the shot, and what's beautiful about it: a menu opening, the result landing, an output box filling. Every framing serves that.
+
 Camera
-- One move per change of shot. Zoom (in log space) and position travel together on a quintic curve that starts from the camera's current velocity and comes to rest.
-- Every camera move takes 1.6 to 2.4 seconds; about 2.2 feels gentle. Faster reads as springy.
-- Zoom 1.3 to 2.4 on a subject is enough to read interface text at 1080p; 1 is the wide shot. Use about 1.3 for the working shots and 1.9 to 2 for close-ups of small text (a title being typed, an output filling in). Push further only for very small detail.
-- After a move, track smoothly (critically damped, no overshoot). Slow into the world's edges; never stop dead.
-- Never push into a corner of the window. End on the end card instead.
+- Each shot has a few focus framings. The camera either holds still on one, or makes one smooth, obvious move to the next. Never chase the cursor (cam.follow): it starts and stops with every hand movement and reads as nervous.
+- A framing holds what needs attention whole and centred: the whole menu, the whole new block, the button and the labels it creates. Fit the zoom to the subject with a little padding rather than choosing a number.
+- Move on a clear action: a click that opens something, a result landing. If the next result will need a pull back, frame it in advance: one framing that holds the menu and where the new block will land, so the camera doesn't zoom in and out again.
+- Zoom in only when there's something small to focus on (a menu, a small button, a counter). Never zoom for its own sake.
+- A drag gets one continuous move, from the grab to just after the drop, ending on what landed. Start it with the grab: a camera already moving when the mouse goes down can lose the pick-up.
+- Moves take 1.1 to 2.4 seconds: about 1.1 in a fast-paced hero cut, about 1.8 in a feature clip. Zoom (in log space) and position travel together on a quintic curve that starts from the camera's current velocity and comes to rest. Faster than 1 second reads as springy.
+- Zoom 1.3 to 2.4 reads interface text at 1080p; up to 3 for a very small control.
+- Open on the whole window, centred, or start already framed when there's nothing to find: a title being renamed, a phrase being dropped, an output filling in.
+- When the background shows, give it an even weight: the same border on every side that shows. Pick the window's size so the opening frame has an even border all round (for a 1440-wide window on a 1920 × 1080 frame with an 84 px border, a window 750 tall). In close framings, keep window edges out of frame unless the background is meant to show.
 
 Shot shape
-- Every shot runs 2 to 10 seconds.
-1. A beat on the wide shot. 2. A push in on the subject. 3. The cursor travels and acts. 4. A hold so the result reads. 5. A pull back or settle. 6. A final hold of 1 to 1.5 seconds.
-A short film cut tight may use single-action shots of 2 to 3 seconds. Each then opens already framed, with no wide beat.
+- Feature clips run 4 to 10 seconds: a beat on the opening frame, a move on the action, the cursor acts, a hold so the result reads, a final hold of 1 to 1.5 seconds.
+- A hero or teaser cut runs shots of 2 to 4 seconds with hard cuts, quick cursor hops and a short final hold; the energy comes from the pace and the cuts, not from extra camera moves.
 Long distances: scroll as a user would, rather than shrinking the page.
 
 Cuts
-- Hard cuts between shots, but keep the frames on either side alike: the same zoom (one shared zoom, such as 1.3, for every cut) and the subject in a similar place. A cut between very different frames reads as dramatic.
-- Actions that flow into each other (open a menu, then pick an item) stay in one continuous take, split into clips with cut(), so they join seamlessly.
+- Hard cuts between shots. Actions that flow into each other (open a menu, then pick an item) stay in one continuous take, split into clips with cut(), so they join seamlessly.
 - When a click makes the layout jump (a panel opening pushes content down), don't film the jump: click in setup, skip past it, and open the shot after it.
 
 Cursor
 - Human, slightly arced paths, timed by distance: about 0.2 to 0.5 seconds for a hop to a nearby menu item or a double-click, up to 1.5 seconds (arc 0.06) for a path across the screen. Short moves that crawl and long moves that rush both read as wrong.
-- Typing at about 22 characters a second; the default 16 reads slow.
+- Typing at about 22 to 30 characters a second; the default 16 reads slow.
 - A short pause before each click, with a subtle ripple.
+- After an action, park the cursor on empty space: hovering an element can dim or highlight others.
 - True macOS size. Grab or crosshair only where the site itself shows one.
 [/BLOCK]
 
@@ -153,6 +161,7 @@ film.config.mjs fields
 - The site: APP_ROOT (absolute path) + APP_PATH to serve a folder, or APP_URL for a running dev server or live URL.
 - READY: a JS expression that's true once the page has loaded and its fonts are ready.
 - COLOR_SCHEME: "light" or "dark".
+- FRAME { w, h }: the frame filmed (1920 × 1080 is 16:9). SCALE: output px per frame px (2 for crisp 4K).
 - WINDOW { w, h } in CSS px; BAR: 40 for browser chrome with traffic lights, 0 for none; URL_TEXT; BORDER: 0 for none.
 - BACKGROUND: any CSS background (a colour, a gradient, or image(path)).
 - END_CARD: HTML for the closing card.
@@ -162,12 +171,16 @@ film.config.mjs fields
 Render
 - cd demo-film && node render.mjs: every scene, then the master and stills.
 - node render.mjs 03 07: only scenes whose file names start with 03 or 07.
+- node render.mjs --set features 14: scenes from another folder (features/ here), into out/features/. Keep one folder per film: a hero cut, the feature clips.
 - Outputs: out/clips/NN-name.mp4, out/film.mp4 (hard cuts), out/stills/NN-name.png.
+- The master is only joined when every scene shares the config's frame and window. Otherwise join the clips yourself with ffmpeg's concat demuxer (all clips the same size), then re-encode.
 
 Looking at a clip (never call a clip done without this)
 - ffmpeg is node_modules/ffmpeg-static/ffmpeg inside demo-film.
 - Contact sheet: ffmpeg -i out/clips/NN-name.mp4 -vf "fps=1.5,scale=480:-1,tile=4x4" -frames:v 1 out/sheets/NN-name.png
 - Exact frame: ffmpeg -ss T -i out/clips/NN-name.mp4 -frames:v 1 out/frames/NN-name-T.png (put -ss before -i; -sseof can land on an earlier keyframe).
+- For a short, fast cut, look at each clip on its own sheet at 4 frames a second (fps=4,tile=5x4): a whole-film sheet at 1.5 fps skips past a drag or a click.
+- Check each shot's focus framing on a full-size frame: the subject whole, centred and readable.
 - Say which clips were checked only on stills rather than watched at full speed.
 
 Live services (optional)
@@ -195,7 +208,8 @@ slot: 3
 reference: yes
 ---
 A scene file is export default { setup(d) {...}, shoot(d) {...}, pace(call) {...} }. setup isn't filmed; shoot is; pace is optional and times the recorded replies. d is the take.
-A target is a CSS selector, { sel, text }, or a world point { x, y }. Positions are world px; the wide shot is 1920 × 1080.
+A scene may also set its own background, scale, frame { w, h } and window { w, h }; each overrides film.config.mjs for that take.
+A target is a CSS selector, { sel, text }, or a world point { x, y }. Positions are world px. d.size is the frame filmed; d.WIN is the window's rect and d.APP the site's top-left corner, in world px.
 
 Geometry
 - await d.rect(target), await d.point(target, { fx, fy, dx, dy }), d.toScreen(p)
@@ -203,6 +217,7 @@ Geometry
 
 Output
 - d.startClip("NN-name") starts a clip; await d.cut("NN-next") ends it and starts the next in the same take; await d.endClip().
+- await d.still("name"): a full-resolution PNG of the current frame, for a figure that needs no motion.
 
 Time (60 fps)
 - await d.frame(), await d.frames(n, k => {...}), await d.hold(seconds)
@@ -227,6 +242,8 @@ Camera
 - await d.cam.focus(target, z, { dur = 1.6, track, fx, fy, dx, dy }): push in on a target (the await only finds the target). Use track: true on anything that may move.
 - d.cam.follow(z, { dur }): track the cursor. d.cam.wide({ dur }): back to the wide shot. d.cam.zoomTo(z, dur).
 - d.cam.free(): drop the edge limits. await d.cam.snap(): jump, between cuts only. d.cam.place({ x, y, z }): exact, frame by frame.
+- To frame several things whole and centred: take the box around their rects, then z = min(d.size.w / (box.w × 1.3), d.size.h / (box.h × 1.3)) and focus on the box's centre.
+- A camera path that must hold an exact property (a window corner pinned while zooming) can run as a per-frame tween: push { step: async dt => {...; d.cam.place(...); return stillRunning; } } onto d.tweens.
 
 End
 - d.fade from 0 to 1 fades to white; d.card from 0 to 1 sets the end card's opacity (animate with d.frames).
@@ -236,12 +253,13 @@ export default {
   async setup(d) { await d.settle(1); d.cursor.x = 1240; d.cursor.y = 780; },
   async shoot(d) {
     d.startClip("02-share");
-    await d.hold(0.5);
-    await d.cam.focus("#share-btn", 1.8, { dur: 1.6 }); // the push in starts…
-    await d.click("#share-btn", { dur: 0.8 });         // …while the cursor travels
-    await d.hold(1.4);                                 // the move finishes; the menu reads
-    d.cam.wide({ dur: 1.8 });
-    await d.hold(1.8 + 1.2);                           // the pull back, then the final hold
+    await d.hold(0.5);                                 // the opening frame
+    await d.click("#share-btn", { dur: 0.6 });         // the action that opens something…
+    await d.hold(0.2);
+    d.cam.focus(".share-menu", 1.8, { dur: 1.4 });     // …then one move to frame the menu whole
+    await d.hold(1.4 + 0.6);                           // the move finishes; the menu reads
+    await d.click({ sel: ".share-menu li", text: "Copy link" }, { dur: 0.4 });
+    await d.hold(1.2);                                 // the result, then the final hold
   },
 };
 
@@ -255,6 +273,12 @@ Pitfalls
 - d.app is the site's Playwright Frame: read state with d.app.evaluate(() => ...), never change it. d.page is the stage, where only the end card may be animated.
 - A take that needs a different starting file imports a prepared copy from demo-film/assets/, rather than editing the project in setup.
 - zsh doesn't word-split $var in loops: use arrays.
+- A camera move that starts before a drag's mouse-down can make the drag miss its pick-up: start the move with the grab.
+- A menu can stay open after an item is picked: click its next item directly rather than reopening it, or the second click closes it.
+- Hovering an element can dim or restyle its neighbours: park the cursor on empty space before a held frame.
+- A focus ring or selection left from a setup click shows on film: click empty space in setup to clear it, then clear d.ripples.
+- To frame where something will appear before it exists, make it in setup, measure it, then undo it through the real UI (its delete button), and wait for the empty state to return.
+- Measure an element after the site's own animations or auto-scroll finish, or the framing lands on where it was.
 [/BLOCK]
 
 [BLOCK]
@@ -303,6 +327,11 @@ export const READY = "document.readyState === 'complete' && document.fonts.statu
 export const COLOR_SCHEME = "light";               // what prefers-color-scheme reports
 
 // ── The set ─────────────────────────────────────────────────────────────────
+// The frame filmed, in px: 1920×1080 is 16:9, 1440×1080 is 4:3, 1080×1920 is 9:16.
+// SCALE: output px per frame px; 2 renders 1920×1080 as 3840×2160, crisp at any size.
+// A scene can set its own frame, scale, window and background.
+export const FRAME = { w: 1920, h: 1080 };
+export const SCALE = 1;
 export const WINDOW = { w: 1440, h: 900 };         // browser window in CSS px, title bar included
 export const BAR = 40;                             // title bar with traffic lights + URL; 0 = no browser chrome
 export const URL_TEXT = "www.example.com";         // shown, subtly, in the address bar
@@ -335,6 +364,8 @@ function image(path) {
 // Renders the film.
 //   node render.mjs           → every clip, the master and stills
 //   node render.mjs 03 07     → only scenes whose file name starts with 03 or 07
+//   node render.mjs --set features 14   → scenes from features/ into out/features/
+// A scene may set its own frame ({ w, h }: the ratio filmed) and window.
 import { chromium } from "playwright-core";
 import { readdirSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -347,9 +378,14 @@ import { loadReplay, fetchShim } from "./lib/replay.mjs";
 import * as C from "./film.config.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OUT = join(HERE, "out");
-const only = process.argv.slice(2);
-const sceneFiles = readdirSync(join(HERE, "scenes")).filter(f => /^\d.*\.mjs$/.test(f)).sort()
+const args = process.argv.slice(2);
+const setAt = args.indexOf("--set");
+const SET = setAt >= 0 ? args.splice(setAt, 2)[1] : null;
+const SCENES = join(HERE, SET ?? "scenes");
+const OUT = join(HERE, "out", SET ?? "");
+const only = args;
+let mixed = false;   // clips of different sizes can't be joined into one master
+const sceneFiles = readdirSync(SCENES).filter(f => /^\d.*\.mjs$/.test(f)).sort()
   .filter(f => !only.length || only.some(p => f.startsWith(p)));
 
 const server = await startServer(C.APP_ROOT);
@@ -362,7 +398,8 @@ const replay = C.RECORDING ? loadReplay(C.RECORDING, C.KEY_OPTS) : null;
 mkdirSync(OUT, { recursive: true });
 
 for (const f of sceneFiles) {
-  const scene = (await import(pathToFileURL(join(HERE, "scenes", f)))).default;
+  const scene = (await import(pathToFileURL(join(SCENES, f)))).default;
+  if (scene.frame || scene.window) mixed = true;
   console.log(`▶ ${f}`);
   const started = Date.now();
   const get = replay?.session(scene.pace);
@@ -372,7 +409,8 @@ for (const f of sceneFiles) {
     initScript: C.INIT + (replay ? fetchShim(C.HOSTS) : ""),
     expose: replay ? { __replayGet: (m, u, b) => get(m, u, b) } : {},
     ready: C.READY, url: C.URL_TEXT, endCard: C.END_CARD, colorScheme: C.COLOR_SCHEME,
-    win: C.WINDOW, bar: C.BAR, border: C.BORDER, background: C.BACKGROUND,
+    win: scene.window ?? C.WINDOW, bar: C.BAR, border: C.BORDER, background: scene.background ?? C.BACKGROUND, frame: scene.frame ?? C.FRAME,
+    scale: scene.scale ?? C.SCALE ?? 1,
   });
   try {
     await scene.setup?.(take);
@@ -388,7 +426,7 @@ server.close();
 // Master (hard cuts, in file order) and a still from near each clip's end.
 const clipsDir = join(OUT, "clips");
 const clips = existsSync(clipsDir) ? readdirSync(clipsDir).filter(f => f.endsWith(".mp4")).sort() : [];
-if (!only.length && clips.length) {
+if (!only.length && !mixed && !SET && clips.length) {
   const list = join(OUT, "clips.txt");
   writeFileSync(list, clips.map(c => `file '${join(clipsDir, c)}'`).join("\n"));
   execFileSync(ffmpegPath, ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", join(OUT, "film.mp4")]);
@@ -422,7 +460,8 @@ import { APP_ROOT, APP_PATH, APP_URL, HOSTS, KEY_OPTS, WINDOW, BAR } from "./fil
 const HERE = dirname(fileURLToPath(import.meta.url));
 const recDir = join(HERE, "recordings");
 mkdirSync(recDir, { recursive: true });
-const out = join(recDir, `run-${readdirSync(recDir).filter(d => d.startsWith("run-")).length + 1}`);
+const runs = readdirSync(recDir).map(d => +d.match(/^run-(\d+)$/)?.[1]).filter(n => n > 0);
+const out = join(recDir, `run-${Math.max(0, ...runs) + 1}`);   // the next number, even if one was deleted
 mkdirSync(out);
 
 const server = await startServer(APP_ROOT);
@@ -670,7 +709,8 @@ server.close();
   let APP_X = 0, APP_Y = 0;
   const HOTSPOT = { arrow: [5, 2.5], hand: [10.1, 2.4], grab: [12.5, 13], text: [12.5, 12], cross: [12, 12] };
   const app = document.getElementById("app");
-  const world = document.getElementById("world");
+  const world = document.getElementById("world"), world_ = world;
+  let FRAME = { w: 1920, h: 1080 };
   const cursor = document.getElementById("cursor");
   const ripples = document.getElementById("ripples");
   const px = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, `${v}px`]));
@@ -678,7 +718,12 @@ server.close();
   window.stage = {
     // win: window rect; border: frame width (0 = none); bar: title bar height (0 = no chrome);
     // url: address bar text; background: any CSS background.
-    layout({ win, border, bar, url, endCard, background }) {
+    // size: the frame filmed; set: the world the window sits in.
+    layout({ win, border, bar, url, endCard, background, frame: size, world: set }) {
+      FRAME = size;
+      Object.assign(document.documentElement.style, px({ width: size.w, height: size.h }));
+      Object.assign(document.body.style, px({ width: size.w, height: size.h }));
+      Object.assign(world_.style, px({ width: set.w, height: set.h }));
       const frame = document.getElementById("frame");
       Object.assign(frame.style, px({
         left: win.x - border, top: win.y - border, width: win.w + 2 * border, height: win.h + 2 * border,
@@ -713,7 +758,7 @@ server.close();
     async step(s) {
       if (s.dt) await app.contentWindow.__vclock.advance(s.dt);
       else app.contentWindow.__vclock.seekAnimations();
-      world.style.transform = `translate(960px, 540px) scale(${s.cam.z}) translate(${-s.cam.x}px, ${-s.cam.y}px)`;
+      world.style.transform = `translate(${FRAME.w / 2}px, ${FRAME.h / 2}px) scale(${s.cam.z}) translate(${-s.cam.x}px, ${-s.cam.y}px)`;
       const shape = s.cursor.shape ?? this.shapeAt(s.cursor.x - APP_X, s.cursor.y - APP_Y);
       const [hx, hy] = HOTSPOT[shape];
       cursor.dataset.shape = shape;
@@ -744,7 +789,7 @@ server.close();
 // renders frames at exactly 60 fps of virtual time; the camera and cursor are
 // updated, the app's clock is advanced by 1/60 s, and the frame is captured.
 import { spawn } from "node:child_process";
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ffmpegPath from "ffmpeg-static";
@@ -754,7 +799,6 @@ const CLOCK = readFileSync(join(HERE, "clock.js"), "utf8");
 
 export const FPS = 60;
 const DT = 1000 / FPS;
-const W = 1920, H = 1080;
 // The browser window is centred in the 1920×1080 world. At camera zoom 1 the
 // site is drawn 1:1 and the cursor is its true size next to it.
 
@@ -779,9 +823,14 @@ const qVel = t => t - 6 * t ** 3 + 8 * t ** 4 - 3 * t ** 5;
 //   colorScheme: "light" | "dark", as the site would see it
 export async function openTake(browser, { serverUrl, appUrl, outDir, epoch = Date.parse("2026-01-01T09:00:00Z"),
   initScript = "", expose = {}, ready = "document.readyState === 'complete'", url = "", endCard = "",
-  win = { w: 1440, h: 900 }, bar = 40, border = 0, background = "#ECECEA", colorScheme = "light" }) {
-  const WIN = { x: Math.round((W - win.w) / 2), y: Math.round((H - win.h) / 2), w: win.w, h: win.h };
-  const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, colorScheme });
+  win = { w: 1440, h: 900 }, bar = 40, border = 0, background = "#ECECEA", colorScheme = "light", frame = { w: 1920, h: 1080 }, scale = 1 }) {
+  // frame: what is filmed, in px (1920×1080 is 16:9; 1440×1080 is 4:3, and so on).
+  // scale: pixels per frame px in the output. 2 renders a 1920×1080 frame as
+  // 3840×2160, the same layout and camera with twice the detail.
+  // world: the set the window sits in, centred. 1920×1080 unless the window needs more.
+  const world = { w: Math.max(1920, win.w + 480), h: Math.max(1080, win.h + 180) };
+  const WIN = { x: Math.round((world.w - win.w) / 2), y: Math.round((world.h - win.h) / 2), w: win.w, h: win.h };
+  const context = await browser.newContext({ viewport: { width: frame.w, height: frame.h }, deviceScaleFactor: scale, colorScheme });
   await context.addInitScript(`window.__VCLOCK_EPOCH = ${epoch};\n${CLOCK}\n${initScript}`);
   // A dev server or live site is cross-origin to the stage. Chrome is launched
   // with web security off so the stage can reach the site's clock and cursor
@@ -805,20 +854,22 @@ export async function openTake(browser, { serverUrl, appUrl, outDir, epoch = Dat
   const cdp = await context.newCDPSession(page);
 
   await page.goto(`${serverUrl}/__stage/stage.html`);
-  await page.evaluate(g => window.stage.layout(g), { win: WIN, border, bar, url, endCard, background });
+  await page.evaluate(g => window.stage.layout(g), { win: WIN, border, bar, url, endCard, background, frame, world });
   await page.evaluate(u => window.stage.load(u), appUrl);
   const app = page.frames().find(f => f !== page.mainFrame());
   await app.waitForFunction(ready);
 
-  const take = new Take({ page, app, cdp, context, outDir });
+  const take = new Take({ page, app, cdp, context, outDir, frame, world });
   take.WIN = WIN;
+  take.scale = scale;
   take.APP = { x: WIN.x, y: WIN.y + bar };            // site viewport origin, world px
   return take;
 }
 
 class Take {
-  constructor({ page, app, cdp, context, outDir }) {
-    Object.assign(this, { page, app, cdp, context, outDir });
+  constructor({ page, app, cdp, context, outDir, frame, world }) {
+    Object.assign(this, { page, app, cdp, context, outDir, size: frame, world });
+    const W = world.w, H = world.h;
     this.capturing = false;
     this.ffmpeg = null;
     this.frameCount = 0;
@@ -870,7 +921,7 @@ class Take {
     await this.skip(0.3);
   }
   toScreen(p, cam = this.camState) {
-    return { x: (p.x - cam.x) * cam.z + W / 2, y: (p.y - cam.y) * cam.z + H / 2 };
+    return { x: (p.x - cam.x) * cam.z + this.size.w / 2, y: (p.y - cam.y) * cam.z + this.size.h / 2 };
   }
 
   // ── Output ──────────────────────────────────────────────────────────────────
@@ -896,6 +947,14 @@ class Take {
     console.log(`    ${name}: ${frames} frames (${(frames / FPS).toFixed(2)} s)`);
   }
   async cut(name) { await this.endClip(); this.startClip(name); }
+  // A screenshot of the current frame at 2×, to out/stills/<name>.png.
+  async still(name) {
+    await this.frame();
+    mkdirSync(join(this.outDir, "stills"), { recursive: true });
+    const { data } = await this.cdp.send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: this.size.w, height: this.size.h, scale: 2 } });
+    writeFileSync(join(this.outDir, "stills", `${name}.png`), Buffer.from(data, "base64"));
+    console.log(`  ▣ ${name}`);
+  }
 
   // ── The frame loop ──────────────────────────────────────────────────────────
   async frame({ advance = true } = {}) {
@@ -919,7 +978,10 @@ class Take {
       await this.page.mouse.move(scr.x, scr.y);
     }
     if (this.capturing) {
-      const { data } = await this.cdp.send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true });
+      // The clip's scale sets the output size: frame px × scale, drawn at that
+      // density (the context's deviceScaleFactor matches), not upscaled.
+      const { data } = await this.cdp.send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true,
+        ...(this.scale > 1 ? { clip: { x: 0, y: 0, width: this.size.w, height: this.size.h, scale: this.scale } } : {}) });
       const buf = Buffer.from(data, "base64");
       if (!this.ffmpeg.proc.stdin.write(buf)) await new Promise(r => this.ffmpeg.proc.stdin.once("drain", r));
       this.ffmpeg.frames++;
@@ -1091,7 +1153,7 @@ class Camera {
   }
   zoomTo(z, dur = 1.6) { this.move(z, dur); }
   // The whole window, floating on the background.
-  wide({ dur = 1.6 } = {}) { this.aim(() => ({ x: W / 2, y: H / 2 })); this.s.bounded = true; this.move(1, dur); }
+  wide({ dur = 1.6 } = {}) { const { w, h } = this.t.world; this.aim(() => ({ x: w / 2, y: h / 2 })); this.s.bounded = true; this.move(1, dur); }
   // Push in on a point or element. track: re-measure the element every frame.
   async focus(target, z, { dur = 1.6, track = false, fx = 0.5, fy = 0.5, dx = 0, dy = 0 } = {}) {
     this.s.bounded = true;
@@ -1126,8 +1188,8 @@ class Camera {
   // Soft clamp of a centre to the world at zoom z: unchanged in the middle,
   // easing (tanh) into the limit over a margin near each edge.
   margins(z) {
-    const hw = W / 2 / z, hh = H / 2 / z;
-    return [[hw, W - hw], [hh, H - hh]].map(([lo, hi]) => ({ lo, hi, m: Math.min(220 / z, Math.max(0, (hi - lo) / 2)) }));
+    const { size: F, world: Wd } = this.t, hw = F.w / 2 / z, hh = F.h / 2 / z;
+    return [[hw, Wd.w - hw], [hh, Wd.h - hh]].map(([lo, hi]) => ({ lo, hi, m: Math.min(220 / z, Math.max(0, (hi - lo) / 2)) }));
   }
   show() {
     const s = this.s;
@@ -1403,7 +1465,7 @@ check: has beats
 §[#FF7A27|Stay within these constraints: every camera move, zoom, cut and hold as the Motion rules set them.]§
 §[#FF7A27|Only plan the camera. Leave the cursor's actions and the scene code to later steps.]§
 §[#FF1D33|Never invent a feature, screen, button or selector the site doesn't have, because the film shows the real site exactly as it is.]§
-§[#FF76F8|Respond with valid JSON only, matching this shape: {"shots": [{"id": "02-share", "beats": [{"move": "wide, focus, follow or hold", "target": "a selector from the Site notes, or none", "zoom": "camera zoom, within the Motion rules", "dur": "seconds, for a move", "hold": "seconds, for a hold", "track": "true for anything that may move"}]}]}. No text before or after it.]§
+§[#FF76F8|Respond with valid JSON only, matching this shape: {"shots": [{"id": "02-share", "beats": [{"move": "open, frame, drag or hold", "target": "the selectors from the Site notes to frame whole and centred, or none", "zoom": "camera zoom that fits them, within the Motion rules", "dur": "seconds, for a move", "hold": "seconds, for a hold", "track": "true for anything that may move"}]}]}. No text before or after it.]§
 §[#00DB69|Check that every camera move, zoom, cut and hold meets the Motion rules.]§
 [/BLOCK]
 
@@ -1444,7 +1506,7 @@ check: contains BACKGROUND
 §[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
 §[#FFEE00|Make the changes directly rather than only suggesting them. If the intent is unclear, take the most useful likely action.]§
 §[#00A6FF|Your task: turn the Look and the request into new values for demo-film/film.config.mjs, and write them into the file.]§
-§[#FF7A27|Stay within these constraints: a solid colour, gradient or image background; a browser window or none; no border unless asked; one end card.]§
+§[#FF7A27|Stay within these constraints: a solid colour, gradient or image background, one for the film or one per shot; a browser window or none; no border unless asked; scale 2 for anything shown large; one end card.]§
 §[#FF1D33|Never invent a feature, screen, button or selector the site doesn't have, because the film shows the real site exactly as it is.]§
 §[#FF76F8|Respond with only the code, in a single JavaScript code block.]§
 [/BLOCK]
@@ -1490,7 +1552,7 @@ check: has pass
 §[#FF5096|Your input combines the outputs of several blocks, each labelled with its source. Keep track of which claim came from where.]§
 §[#7758FF|The overall goal is a short, silent product demo film that highlights features with smooth camera motion and zoom. Make choices at this step that serve it.]§
 §[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
-§[#C1F62E|Approve the work only if it meets all of these: every camera move, zoom, cut, hold and shot length within the Motion rules, no voiceover or captions, nothing on screen that the real site doesn't show.]§
+§[#C1F62E|Approve the work only if it meets all of these: every camera move, zoom, cut, hold and shot length within the Motion rules, a focus framing for every action and no camera chasing the cursor, no voiceover or captions, nothing on screen that the real site doesn't show.]§
 §[#C1F62E|List each problem with the exact fix, most important first, so the next attempt can apply them in order.]§
 §[#FF76F8|Respond with valid JSON only, matching this shape: {"pass": "true or false", "fixes": [{"shot": "02-share", "problem": "what breaks a rule", "fix": "the exact change"}]}. No text before or after it.]§
 [/BLOCK]
@@ -1532,7 +1594,7 @@ check: has checked
 §[#7758FF|Use this as your reference: the Kit, the Scene API, the Motion rules, the Fidelity rules, the Look and the Site notes. Where it differs from general knowledge, follow it.]§
 §[#00A6FF|Your task: turn each rendered clip into a contact sheet and exact frames at its key moments, using the Kit's ffmpeg commands, and look at every one.]§
 §[#81EEFF|Read each clip's contact sheet and key frames before making claims about it. Don't speculate about what you haven't opened.]§
-§[#C1F62E|Approve the work only if it meets all of these: the subject centred and readable, the cursor true size and on target, hover states where the cursor is, the camera and cursor moving as the Motion rules set them, nothing on screen that differs from the real site.]§
+§[#C1F62E|Approve the work only if it meets all of these: what needs attention whole, centred and readable in every framing, no zoom without something to focus on, the cursor true size and on target, hover states where the cursor is, the camera and cursor moving as the Motion rules set them, nothing on screen that differs from the real site.]§
 §[#C1F62E|List each problem with the exact fix, most important first, so the next attempt can apply them in order.]§
 §[#FF76F8|Respond with valid JSON only, matching this shape: {"pass": "true or false", "checked": [{"clip": "02-share", "how": "contact sheet and frames, or watched at full speed"}], "fixes": [{"clip": "02-share", "problem": "what you saw", "fix": "the exact change"}]}. No text before or after it.]§
 [/BLOCK]
@@ -1564,6 +1626,12 @@ Cut a 10-second teaser from shots 3 and 4.
 name: Too fast
 --- input request ---
 Make it fast and punchy: 0.3-second zooms and quick cuts.
+[/CASE]
+
+[CASE]
+name: Hero cut
+--- input request ---
+Cut a [20]-second hero film for [the top of the docs page]: [6] shots of 2 to 4 seconds, each on its own background colour, ending on the logo.
 [/CASE]
 
 [CASE]

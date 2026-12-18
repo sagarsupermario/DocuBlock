@@ -89,10 +89,23 @@ function initDragConnect(wrapper, id) {
 }
 
 document.addEventListener("dragover", (e) => {
-  if (window.__dragClone) {
-    window.__dragClone.style.left = (e.clientX + 12) + "px";
-    window.__dragClone.style.top  = (e.clientY + 12) + "px";
+  if (!window.__dragClone) return;
+  window.__dragClone.style.left = (e.clientX + 12) + "px";
+  window.__dragClone.style.top  = (e.clientY + 12) + "px";
+  // Anywhere a block doesn't take the phrase, accept the drop as a "move"
+  // anyway, so letting go ends the drag at once. The chip then springs back
+  // to the library (library.js) instead of waiting out the browser's slow
+  // cancel animation.
+  if (!e.defaultPrevented) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
   }
+});
+
+// A phrase let go anywhere but a block's text: nothing is inserted, not even
+// as plain text into a field.
+document.addEventListener("drop", (e) => {
+  if (window.__dragClone && !e.defaultPrevented) e.preventDefault();
 });
 
 document.addEventListener("mousemove", (e) => {

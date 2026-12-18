@@ -107,6 +107,7 @@ function roundPath(d, r) {
 const PORT_GAP  = 16;   // px between arrow ends on one block edge
 const LANE_GAP  = 14;   // px between side lanes
 const SIDE_BASE = 72;   // first side lane's distance from the outermost block
+const ARROW_DRAW_MS = 500;   // a new arrow drawing itself on
 
 let connFocus    = null;  // { id } block hovered — its arrows stand out
 let hoverConn    = null;  // connection hovered
@@ -266,22 +267,27 @@ function renderConnections() {
     hit.addEventListener('click', (ev) => { ev.stopPropagation(); openArrowPanel(c, label); });
 
 
-    if (c.isNew) {
-      c.isNew = false;
+    // A new arrow draws itself on. The draw keeps its start time on the
+    // connection, so a redraw mid-way (a loop arrow adds Critic's loop
+    // control, which moves everything) picks it up where it was instead of
+    // showing the finished arrow at once.
+    if (c.isNew) { c.isNew = false; c.drawnAt = performance.now(); }
+    if (c.drawnAt != null && performance.now() - c.drawnAt < ARROW_DRAW_MS) {
       const marker = vis.getAttribute('marker-end');
       vis.removeAttribute('marker-end');
       requestAnimationFrame(()=>{
+        if (!vis.isConnected) return;
         const len=vis.getTotalLength();
-        vis.style.strokeDasharray=vis.style.strokeDashoffset=len;
-        vis.style.transition='none';
-        requestAnimationFrame(()=>{
-          vis.style.transition='stroke-dashoffset 0.5s cubic-bezier(0.22,1,0.36,1)';
-          vis.style.strokeDashoffset=0;
-          vis.addEventListener('transitionend',()=>{
-            vis.setAttribute('marker-end',marker);
-            vis.style.strokeDasharray=vis.style.strokeDashoffset=vis.style.transition='';
-          },{once:true});
-        });
+        const age=performance.now()-c.drawnAt;
+        if (age >= ARROW_DRAW_MS) { vis.setAttribute('marker-end',marker); return; }
+        vis.style.strokeDasharray=`${len} ${len}`;
+        const anim=vis.animate([{strokeDashoffset:len},{strokeDashoffset:0}],
+          { duration:ARROW_DRAW_MS, delay:-age, easing:'cubic-bezier(0.22,1,0.36,1)', fill:'forwards' });
+        anim.onfinish=()=>{
+          anim.cancel();
+          vis.style.strokeDasharray='';
+          vis.setAttribute('marker-end',marker);
+        };
       });
     }
   });

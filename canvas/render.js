@@ -6,6 +6,8 @@ function render() {
   const main = getMain();
   const scrollLeft = main.scrollLeft;
   const scrollTop  = main.scrollTop;
+  // Keep the view where it was unless this render is meant to recentre it.
+  const keepScroll = !recentreNext;
 
   closeAddMenu();
 
@@ -97,6 +99,11 @@ function render() {
     });
     if (bottom + PAD * 3 > canvasH) canvas.style.height = (bottom + PAD * 3) + "px";
     updateSpacerSize();
+    // Until rows are measured the canvas is drawn at default heights, which can
+    // be shorter than the real one, and the browser clips the scroll to fit it.
+    // Now that the spacer has its true size, put the view back so adding a
+    // block never moves what's on screen.
+    if (keepScroll) { main.scrollLeft = scrollLeft; main.scrollTop = scrollTop; }
     repositionRowAddButtons();
     renderConnections();
 

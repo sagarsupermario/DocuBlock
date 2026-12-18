@@ -61,7 +61,10 @@ function addSibling(row, kind = "prompt") {
   newPromptId = p.id;
   newBtnKey   = null;
   prompts.push(p);
-  measuredRowH = {};
+  // Rows keep their measured heights, as they do when adding a row below:
+  // forgetting them drew every row at the default height for a frame, which
+  // shrank the canvas and moved the view. The new row height is measured
+  // after render.
   render();
 }
 

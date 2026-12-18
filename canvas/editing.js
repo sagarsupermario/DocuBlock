@@ -121,6 +121,7 @@ function initPrompt(wrapper) {
     removeDropIndicator();
     const phrase = e.dataTransfer.getData("application/x-docublock-phrase");
     if (!phrase) return;
+    window.__phraseLanded = true;
 
     const range = getDropRange(e.clientX, e.clientY);
     const span  = document.createElement("span");
